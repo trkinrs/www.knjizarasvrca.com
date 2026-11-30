@@ -412,7 +412,7 @@
     "image": "/assets/images/100/pp-ptice-1.jpg",
     "price": 199.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -1452,7 +1452,7 @@
     "image": null,
     "price": 1340.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -11532,7 +11532,7 @@
     "image": null,
     "price": 620.0,
     "jeusluga": 0,
-    "srbobran": 10
+    "srbobran": 0
   }
     
   ,
@@ -12252,7 +12252,7 @@
     "image": null,
     "price": 110.0,
     "jeusluga": 0,
-    "srbobran": 7
+    "srbobran": 0
   }
     
   ,
@@ -12588,7 +12588,7 @@
     "image": "/assets/images/181/nedeljni-planer-a-5-1.jpg",
     "price": 399.0,
     "jeusluga": 0,
-    "srbobran": 7
+    "srbobran": 2
   }
     
   ,
@@ -12940,7 +12940,7 @@
     "image": "/assets/images/186/set-ho-penkalo-tto-1.jpg",
     "price": 1865.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -14188,7 +14188,7 @@
     "image": null,
     "price": 1865.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -17596,7 +17596,7 @@
     "image": "/assets/images/217/pp-voce-1.jpg",
     "price": 199.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -20796,7 +20796,7 @@
     "image": "/assets/images/235/pp-vozimo-se-1.jpg",
     "price": 199.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -22044,7 +22044,7 @@
     "image": "/assets/images/242/pp-zivotinje-u-sumi-1.jpg",
     "price": 199.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -31868,7 +31868,7 @@
     "image": "/assets/images/298/pp-veseli-mladunci-1.jpg",
     "price": 2790.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -33660,7 +33660,7 @@
     "image": "/assets/images/308/pp-domace-zivotinje-1.jpg",
     "price": 300.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -34380,7 +34380,7 @@
     "image": "/assets/images/312/pp-montesori-otkrivanje-sveta-1.jpg",
     "price": 880.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45292,7 +45292,7 @@
     "image": null,
     "price": 1499.04,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45308,7 +45308,7 @@
     "image": null,
     "price": 199.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45356,7 +45356,7 @@
     "image": "/assets/images/3738/kutija-sa-tacnom-6602-1.jpg",
     "price": 195.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45372,7 +45372,7 @@
     "image": null,
     "price": 199.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45420,7 +45420,7 @@
     "image": null,
     "price": 1999.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45436,7 +45436,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45452,7 +45452,7 @@
     "image": null,
     "price": 1299.03,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45468,7 +45468,7 @@
     "image": "/assets/images/3744/l-1.jpg",
     "price": 1999.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45484,7 +45484,7 @@
     "image": null,
     "price": 210.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45500,7 +45500,7 @@
     "image": null,
     "price": 165.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45516,7 +45516,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45532,7 +45532,7 @@
     "image": null,
     "price": 699.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45548,7 +45548,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45580,7 +45580,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45644,7 +45644,7 @@
     "image": null,
     "price": 1199.02,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45660,7 +45660,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45676,7 +45676,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45692,7 +45692,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45708,7 +45708,7 @@
     "image": null,
     "price": 1499.04,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45724,7 +45724,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45756,7 +45756,7 @@
     "image": null,
     "price": 1390.03,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45772,7 +45772,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45788,7 +45788,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45804,7 +45804,7 @@
     "image": null,
     "price": 1390.03,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45820,7 +45820,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45836,7 +45836,7 @@
     "image": null,
     "price": 1099.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -45868,7 +45868,7 @@
     "image": null,
     "price": 1199.02,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -46442,9 +46442,9 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/38/pp-zivotinje-u-africi-1.jpg",
-    "price": 199.0,
+    "price": 3890.08,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -53228,7 +53228,7 @@
     "image": null,
     "price": 515.0,
     "jeusluga": 0,
-    "srbobran": 3
+    "srbobran": 0
   }
     
   ,
@@ -57644,7 +57644,7 @@
     "image": null,
     "price": 845.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -58652,7 +58652,7 @@
     "image": "/assets/images/3.jpg",
     "price": 295.0,
     "jeusluga": 0,
-    "srbobran": 3
+    "srbobran": 0
   }
     
   ,
@@ -58796,7 +58796,7 @@
     "image": "/assets/images/78/pp-zivotinje-u-basti-1.jpg",
     "price": 199.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -59692,7 +59692,7 @@
     "image": null,
     "price": 850.0,
     "jeusluga": 0,
-    "srbobran": 10
+    "srbobran": 0
   }
     
   ,
@@ -60604,7 +60604,7 @@
     "image": null,
     "price": 130.0,
     "jeusluga": 0,
-    "srbobran": 6
+    "srbobran": 0
   }
     
   ,
