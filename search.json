@@ -2604,7 +2604,7 @@
     "image": "/assets/images/1123/heft-masina-24-6-delta-107-1.jpg",
     "price": 1030.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 1
   }
     
   ,
@@ -9603,16 +9603,16 @@
   
   
   {
-    "title": "FASCIKLA 8 PREGRADA A/4",
+    "title": "FASCIKLA PLASIFICIRANA SA GUMICOM A/4",
     "content": "\n",
     "sku": 1538,
-    "url": "/1538/fascikla-8-pregrada-a-4/",
+    "url": "/1538/fascikla-plasificirana-sa-gumicom-a-4/",
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 365.0,
+    "price": 160.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 15
   }
     
   ,
@@ -11331,16 +11331,16 @@
   
   
   {
-    "title": "OBOSTRANO LEPLJIVA TRAKA 18MM",
+    "title": "OBOSTRANO LEPLJIVA TRAKA 24MM*20M",
     "content": "\n",
     "sku": 167,
-    "url": "/167/obostrano-lepljiva-traka-18mm/",
+    "url": "/167/obostrano-lepljiva-traka-24mm-20m/",
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/167/obostrano-lepljiva-traka-18mm-1.jpg",
-    "price": 180.0,
+    "price": 125.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 2
   }
     
   ,
@@ -13836,7 +13836,7 @@
     "image": null,
     "price": 70.0,
     "jeusluga": 0,
-    "srbobran": 27
+    "srbobran": 26
   }
     
   ,
@@ -16684,7 +16684,7 @@
     "image": null,
     "price": 40.0,
     "jeusluga": 0,
-    "srbobran": 8
+    "srbobran": 58
   }
     
   ,
@@ -24634,9 +24634,9 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/2566/kreda-bela-1-100-m-g-1.jpg",
-    "price": 670.0,
+    "price": 820.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 2
   }
     
   ,
@@ -28332,7 +28332,7 @@
     "image": "/assets/images/2774/marker-0-6-cp-1.jpg",
     "price": 90.0,
     "jeusluga": 0,
-    "srbobran": 91
+    "srbobran": 101
   }
     
   ,
@@ -37564,7 +37564,7 @@
     "image": "/assets/images/33/sundjer-za-belu-tablu-1.jpg",
     "price": 90.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 3
   }
     
   ,
@@ -40412,7 +40412,7 @@
     "image": null,
     "price": 90.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 24
   }
     
   ,
@@ -49868,7 +49868,7 @@
     "image": null,
     "price": 200.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 2
   }
     
   ,
@@ -53516,7 +53516,7 @@
     "image": "/assets/images/482/ho-ah-567-1.jpg",
     "price": 40.0,
     "jeusluga": 0,
-    "srbobran": 85
+    "srbobran": 109
   }
     
   ,
@@ -54284,7 +54284,7 @@
     "image": null,
     "price": 165.0,
     "jeusluga": 0,
-    "srbobran": 3
+    "srbobran": 27
   }
     
   ,
@@ -54474,9 +54474,9 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 410.0,
+    "price": 150.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 2
   }
     
   ,
@@ -54506,9 +54506,9 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 350.0,
+    "price": 395.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 1
   }
     
   ,
@@ -55114,9 +55114,9 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/572/blok-sl-1-400-1.jpg",
-    "price": 190.0,
+    "price": 150.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 5
   }
     
   ,
@@ -55130,9 +55130,9 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/573/blok-kocka-1.jpg",
-    "price": 205.0,
+    "price": 235.0,
     "jeusluga": 0,
-    "srbobran": 4
+    "srbobran": 14
   }
     
   ,
@@ -57130,9 +57130,9 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 264.0,
+    "price": 395.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 15
   }
     
   ,
@@ -57180,7 +57180,7 @@
     "image": "/assets/images/689/registrator-a-4-u-1.jpg",
     "price": 375.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 4
   }
     
   ,
@@ -59500,7 +59500,7 @@
     "image": "/assets/images/819/priznanica-a-6-1.jpg",
     "price": 110.0,
     "jeusluga": 0,
-    "srbobran": 7
+    "srbobran": 17
   }
     
   ,
@@ -59756,7 +59756,7 @@
     "image": null,
     "price": 110.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 2
   }
     
   ,
@@ -60348,7 +60348,7 @@
     "image": "/assets/images/867/specifikacija-cekova-1.jpg",
     "price": 180.0,
     "jeusluga": 0,
-    "srbobran": 4
+    "srbobran": 3
   }
     
   ,
@@ -61548,7 +61548,7 @@
     "image": "/assets/images/934/korektor-cetkica-1.jpg",
     "price": 130.0,
     "jeusluga": 0,
-    "srbobran": 13
+    "srbobran": 12
   }
     
   ,
@@ -62140,7 +62140,7 @@
     "image": "/assets/images/968/ol-hb-noris-1.jpg",
     "price": 90.0,
     "jeusluga": 0,
-    "srbobran": 34
+    "srbobran": 33
   }
     
   ,
@@ -62202,9 +62202,9 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 1135.0,
+    "price": 1360.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": 1
   }
     
   ,
