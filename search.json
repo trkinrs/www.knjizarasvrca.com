@@ -19356,7 +19356,7 @@
     "image": null,
     "price": 1399.0,
     "jeusluga": 0,
-    "srbobran": 0
+    "srbobran": -1
   }
     
   ,
@@ -42044,7 +42044,7 @@
     "image": null,
     "price": 399.01,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -54380,7 +54380,7 @@
     "image": "/assets/images/530/selotejp-50-50-1.jpg",
     "price": 95.0,
     "jeusluga": 0,
-    "srbobran": 16
+    "srbobran": 15
   }
     
   ,
@@ -57564,7 +57564,7 @@
     "image": "/assets/images/71/sveska-a-4-tp-500l-1.jpg",
     "price": 90.0,
     "jeusluga": 0,
-    "srbobran": 574
+    "srbobran": 571
   }
     
   ,
