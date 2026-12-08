@@ -522,7 +522,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 305.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -1082,7 +1082,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/1038/kutija-za-vk-1.jpg",
-    "price": 130.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 4
   }
@@ -3642,7 +3642,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/1182/kravata-fere-1.jpg",
-    "price": 199.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -3738,7 +3738,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/1188/rodjendanska-svecica-love-1.jpg",
-    "price": 80.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 6
   }
@@ -4170,7 +4170,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 2100.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -4234,7 +4234,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/1215/kravata-boss-1.jpg",
-    "price": 4799.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -4250,7 +4250,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 10.0,
+    "price": 0.5,
     "jeusluga": 0,
     "srbobran": 270
   }
@@ -7210,7 +7210,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 10.0,
+    "price": 0.5,
     "jeusluga": 0,
     "srbobran": 300
   }
@@ -12666,7 +12666,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 149.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 8
   }
@@ -12682,7 +12682,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 55.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 15
   }
@@ -12730,7 +12730,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/1818/auto-karta-zapadni-balkan-1.jpg",
-    "price": 325.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -12890,7 +12890,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 595.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -13418,7 +13418,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/1887/ukrasni-papir-100-70-1.jpg",
-    "price": 110.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -15914,7 +15914,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/2050/magnet-sendvic-cup-1.jpg",
-    "price": 135.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -15978,7 +15978,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/2058/magnet-1.jpg",
-    "price": 60.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -24570,7 +24570,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 30.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 3
   }
@@ -25530,7 +25530,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/2616/dosije-11-rupa-90mic-1.jpg",
-    "price": 12.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 9
   }
@@ -26122,7 +26122,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 180.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 42
   }
@@ -29690,7 +29690,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 15.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -30266,7 +30266,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/289/privezak-bova-1.jpg",
-    "price": 59.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 9
   }
@@ -34202,7 +34202,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 160.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -35082,7 +35082,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/316/hamer-a-4-zaglavlje-1.jpg",
-    "price": 15.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 27
   }
@@ -37050,7 +37050,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/3270/magnet-1.jpg",
-    "price": 120.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 22
   }
@@ -41130,7 +41130,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 165.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -43370,7 +43370,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 420.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -43786,7 +43786,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 40.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -46218,7 +46218,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/3787/cd-r-verbatim-1.jpg",
-    "price": 55.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 13
   }
@@ -50122,7 +50122,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 240.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -50778,7 +50778,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/427/dzepni-recnik-1.jpg",
-    "price": 170.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 3
   }
@@ -50874,7 +50874,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 265.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 5
   }
@@ -51530,7 +51530,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/443/vizitar-post-1.jpg",
-    "price": 475.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 14
   }
@@ -52842,7 +52842,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/452/marker-metalik-kohinoor-1.jpg",
-    "price": 199.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -53338,7 +53338,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/472/ho-pom-pom-1.jpg",
-    "price": 130.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -53786,7 +53786,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 180.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 10
   }
@@ -53898,7 +53898,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/503/signir-maped-1.jpg",
-    "price": 110.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -53914,7 +53914,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/504/signir-fc-1.jpg",
-    "price": 130.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -54442,7 +54442,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 80.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -56298,7 +56298,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 25.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -56506,7 +56506,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 59.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 6
   }
@@ -56570,7 +56570,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/6.jpg",
-    "price": 100.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 7
   }
@@ -56586,7 +56586,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/58.jpg",
-    "price": 120.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -57722,7 +57722,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/719/magnet-1.jpg",
-    "price": 110.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 5
   }
@@ -59258,7 +59258,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/1.jpg",
-    "price": 25.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 9
   }
@@ -60234,7 +60234,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/860/racun-a-5-pdv-1.jpg",
-    "price": 160.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -61770,7 +61770,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/17.jpg",
-    "price": 95.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 3
   }
@@ -62042,7 +62042,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/962/ho-winning-2002-1.jpg",
-    "price": 35.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -62234,7 +62234,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/973/spajalice-lg-70788-1.jpg",
-    "price": 310.0,
+    "price": 50.0,
     "jeusluga": 0,
     "srbobran": 8
   }
@@ -62314,7 +62314,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 499.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 3
   }
