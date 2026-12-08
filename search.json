@@ -6970,7 +6970,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 40.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 3
   }
@@ -7690,7 +7690,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/141/rezac-pvc-1.jpg",
-    "price": 20.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -10490,7 +10490,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/159/vr-pm-teg-170g-1.jpg",
-    "price": 230.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -11610,7 +11610,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 215.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -21674,7 +21674,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/24/uvijac-a-4-samolepljiv-1.jpg",
-    "price": 40.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -23450,7 +23450,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 180.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -53466,7 +53466,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 30.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -60394,7 +60394,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/87/gumica-jumbo-1.jpg",
-    "price": 80.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 2
   }
@@ -62346,7 +62346,7 @@
     "collection": "articles",
     "kind": "article",
     "image": "/assets/images/98/ol-staedtler-noris-1.jpg",
-    "price": 99.0,
+    "price": 1.0,
     "jeusluga": 0,
     "srbobran": 1
   }
