@@ -230,7 +230,59 @@
   </header>
 
   <div class="post-content">
-    
+    <nav aria-label="Kategorije">
+  <ul class="category-tabs"><li>
+      <a href="/baloni/" data-category-tab>
+        Baloni <small>72</small>
+      </a>
+    </li><li>
+      <a href="/kancelarijski_materijal/" data-category-tab>
+        Kancelarijski materijal <small>423</small>
+      </a>
+    </li><li>
+      <a href="/komision/" data-category-tab>
+        Komision <small>2262</small>
+      </a>
+    </li><li>
+      <a href="/nakit/" data-category-tab>
+        Nakit <small>18</small>
+      </a>
+    </li><li>
+      <a href="/ostalo/" data-category-tab>
+        Ostalo <small>308</small>
+      </a>
+    </li><li>
+      <a href="/poslovne_knjige/" data-category-tab>
+        Poslovne knjige <small>66</small>
+      </a>
+    </li><li>
+      <a href="/rancevi_i_peratonice/" data-category-tab>
+        Rančevi i peratonice <small>59</small>
+      </a>
+    </li><li>
+      <a href="/skolski_pribor/" data-category-tab aria-current="page">
+        Školski pribor <small>274</small>
+      </a>
+    </li><li>
+      <a href="/sveska/" data-category-tab>
+        Sveska <small>31</small>
+      </a>
+    </li><li>
+      <a href="/udzbenici/" data-category-tab>
+        Udžbenici <small>343</small>
+      </a>
+    </li><li>
+      <a href="/ukrasni_papiri_i_kese/" data-category-tab>
+        Ukrasni papiri i kese <small>29</small>
+      </a>
+    </li><li>
+      <a href="/usluga/" data-category-tab>
+        Usluga <small>10</small>
+      </a>
+    </li></ul>
+</nav>
+
+
 
 
 <style>
@@ -311,15 +363,84 @@
     gap: 0.3rem;
     white-space: nowrap;
   }
+  .category-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+    border-bottom: 1px solid #e0e0e0;
+    scrollbar-width: thin;
+  }
+  .category-tabs li { margin: 0; flex-shrink: 0; }
+  .category-tabs a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    color: #333;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+  }
+  .category-tabs a:hover { border-color: #b9a46a; text-decoration: none; }
+  .category-tabs a[aria-current="page"] {
+    border-color: #292929;
+    background: #292929;
+    color: #fff;
+  }
+  .category-tabs small { color: inherit; opacity: 0.6; font-size: 0.72rem; }
+  .category-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .category-toolbar label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .category-toolbar select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  .category-count { margin-left: auto; color: #888; font-size: 0.8rem; }
+  .product-card-item[hidden] { display: none; }
+  .category-empty { margin-top: 1.5rem; color: #666; }
 </style>
 
-<div class="product-grid">
+<form class="category-toolbar" data-category-toolbar>
+  <label><input type="checkbox" name="slika" value="1"> Sa slikom</label>
+  <label><input type="checkbox" name="stanje" value="1"> Na stanju</label>
+  <label>
+    Redosled:
+    <select name="sort">
+      <option value="">Podrazumevano</option>
+      <option value="cena">Cena: od najniže</option>
+      <option value="cena-desc">Cena: od najviše</option>
+      <option value="prodato">Nedavno kupljeno</option>
+    </select>
+  </label>
+  <span class="category-count" data-category-count aria-live="polite"></span>
+</form>
+
+<div class="product-grid" data-product-grid>
   
   
   
   
   
-  <a class="product-card-item" href="/999/set-lenjira-maped/">
+  <a class="product-card-item" href="/999/set-lenjira-maped/"
+     data-image="1"
+     data-stock="1"
+     data-price="295.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1.jpg" alt="SET LENJIRA MAPED" loading="lazy">
     
@@ -343,7 +464,12 @@
   
   
   
-  <a class="product-card-item" href="/998/plastelin-1-10/">
+  
+  <a class="product-card-item" href="/998/plastelin-1-10/"
+     data-image="1"
+     data-stock="1"
+     data-price="220.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2.jpg" alt="PLASTELIN 1/10" loading="lazy">
     
@@ -367,7 +493,12 @@
   
   
   
-  <a class="product-card-item" href="/997/glina-500g/">
+  
+  <a class="product-card-item" href="/997/glina-500g/"
+     data-image="1"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/997/glina-500g-1.jpg" alt="GLINA 500G" loading="lazy">
     
@@ -391,7 +522,12 @@
   
   
   
-  <a class="product-card-item" href="/993/gumica-pisi-brisi/">
+  
+  <a class="product-card-item" href="/993/gumica-pisi-brisi/"
+     data-image="1"
+     data-stock="1"
+     data-price="55.0"
+     data-sold="1794808809">
     
       <img class="product-card-img" src="/assets/images/993/gumica-pisi-brisi-1.jpg" alt="GUMICA PIŠI-BRIŠI" loading="lazy">
     
@@ -415,7 +551,12 @@
   
   
   
-  <a class="product-card-item" href="/991/blok-iii/">
+  
+  <a class="product-card-item" href="/991/blok-iii/"
+     data-image="1"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/991/blok-iii-1.jpg" alt="BLOK III" loading="lazy">
     
@@ -439,7 +580,12 @@
   
   
   
-  <a class="product-card-item" href="/99/ol-hb-stabilo-neon/">
+  
+  <a class="product-card-item" href="/99/ol-hb-stabilo-neon/"
+     data-image="0"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="1795863608">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OL HB STABILO NEON" loading="lazy">
     
@@ -463,7 +609,12 @@
   
   
   
-  <a class="product-card-item" href="/988/matematicki-lenjir/">
+  
+  <a class="product-card-item" href="/988/matematicki-lenjir/"
+     data-image="1"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/988/matematicki-lenjir-1.jpg" alt="MATEMATIČKI LENJIR" loading="lazy">
     
@@ -487,7 +638,12 @@
   
   
   
-  <a class="product-card-item" href="/98/ol-staedtler-noris/">
+  
+  <a class="product-card-item" href="/98/ol-staedtler-noris/"
+     data-image="1"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/98/ol-staedtler-noris-1.jpg" alt="OL STAEDTLER NORIS" loading="lazy">
     
@@ -511,7 +667,12 @@
   
   
   
-  <a class="product-card-item" href="/97/patrona-1-1/">
+  
+  <a class="product-card-item" href="/97/patrona-1-1/"
+     data-image="1"
+     data-stock="1"
+     data-price="10.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/97/patrona-1-1-1.jpg" alt="PATRONA 1/1" loading="lazy">
     
@@ -535,7 +696,12 @@
   
   
   
-  <a class="product-card-item" href="/968/ol-hb-noris/">
+  
+  <a class="product-card-item" href="/968/ol-hb-noris/"
+     data-image="1"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="1796317208">
     
       <img class="product-card-img" src="/assets/images/968/ol-hb-noris-1.jpg" alt="OL HB NORIS" loading="lazy">
     
@@ -559,7 +725,12 @@
   
   
   
-  <a class="product-card-item" href="/967/set-cetkica-1-4/">
+  
+  <a class="product-card-item" href="/967/set-cetkica-1-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SET ČETKICA 1/4" loading="lazy">
     
@@ -582,7 +753,12 @@
   
   
   
-  <a class="product-card-item" href="/96/tus-crni-kohinoor/">
+  
+  <a class="product-card-item" href="/96/tus-crni-kohinoor/"
+     data-image="0"
+     data-stock="0"
+     data-price="150.0"
+     data-sold="1796144409">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TUŠ CRNI KOHINOOR" loading="lazy">
     
@@ -605,7 +781,12 @@
   
   
   
-  <a class="product-card-item" href="/958/cetkica-pl-0-2/">
+  
+  <a class="product-card-item" href="/958/cetkica-pl-0-2/"
+     data-image="0"
+     data-stock="1"
+     data-price="35.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-0/2" loading="lazy">
     
@@ -629,7 +810,12 @@
   
   
   
-  <a class="product-card-item" href="/955/flomasteri-1-12-sc/">
+  
+  <a class="product-card-item" href="/955/flomasteri-1-12-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/955/flomasteri-1-12-sc-1.png" alt="FLOMASTERI 1/12 SC" loading="lazy">
     
@@ -653,7 +839,12 @@
   
   
   
-  <a class="product-card-item" href="/95/drvena-boja-1-12-sc/">
+  
+  <a class="product-card-item" href="/95/drvena-boja-1-12-sc/"
+     data-image="1"
+     data-stock="0"
+     data-price="220.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/95/drvena-boja-1-12-sc-1.jpg" alt="DRVENA BOJA 1/12 SC" loading="lazy">
     
@@ -676,7 +867,12 @@
   
   
   
-  <a class="product-card-item" href="/949/rezac-igloo-1/">
+  
+  <a class="product-card-item" href="/949/rezac-igloo-1/"
+     data-image="1"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="1794985208">
     
       <img class="product-card-img" src="/assets/images/949/rezac-igloo-1-1.jpg" alt="REZAČ IGLOO 1" loading="lazy">
     
@@ -700,7 +896,12 @@
   
   
   
-  <a class="product-card-item" href="/946/rezac-metalni-maped-satelit/">
+  
+  <a class="product-card-item" href="/946/rezac-metalni-maped-satelit/"
+     data-image="0"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="REZAČ METALNI MAPED SATELIT" loading="lazy">
     
@@ -724,7 +925,12 @@
   
   
   
-  <a class="product-card-item" href="/94/drvena-boja-1-12-maped/">
+  
+  <a class="product-card-item" href="/94/drvena-boja-1-12-maped/"
+     data-image="1"
+     data-stock="1"
+     data-price="440.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/94/drvena-boja-1-12-maped-1.jpg" alt="DRVENA BOJA 1/12 MAPED" loading="lazy">
     
@@ -748,7 +954,12 @@
   
   
   
-  <a class="product-card-item" href="/939/lepak-stick-9g-oho-zoo/">
+  
+  <a class="product-card-item" href="/939/lepak-stick-9g-oho-zoo/"
+     data-image="0"
+     data-stock="1"
+     data-price="110.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LEPAK STICK 9G OHO ZOO" loading="lazy">
     
@@ -772,7 +983,12 @@
   
   
   
-  <a class="product-card-item" href="/938/patrone-za-np-1-6/">
+  
+  <a class="product-card-item" href="/938/patrone-za-np-1-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PATRONE ZA NP 1/6" loading="lazy">
     
@@ -795,7 +1011,12 @@
   
   
   
-  <a class="product-card-item" href="/93/flomasteri-giotto-1-12/">
+  
+  <a class="product-card-item" href="/93/flomasteri-giotto-1-12/"
+     data-image="1"
+     data-stock="1"
+     data-price="360.0"
+     data-sold="1796032808">
     
       <img class="product-card-img" src="/assets/images/93/flomasteri-giotto-1-12-1.jpg" alt="FLOMASTERI GIOTTO 1/12" loading="lazy">
     
@@ -819,7 +1040,12 @@
   
   
   
-  <a class="product-card-item" href="/925/kecelja-za-likovno/">
+  
+  <a class="product-card-item" href="/925/kecelja-za-likovno/"
+     data-image="1"
+     data-stock="1"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/925/kecelja-za-likovno-1.jpg" alt="KECELJA ZA LIKOVNO" loading="lazy">
     
@@ -843,7 +1069,12 @@
   
   
   
-  <a class="product-card-item" href="/924/flasica-za-vodu-pvc/">
+  
+  <a class="product-card-item" href="/924/flasica-za-vodu-pvc/"
+     data-image="1"
+     data-stock="1"
+     data-price="425.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/924/flasica-za-vodu-pvc-1.jpg" alt="FLAŠICA ZA VODU PVC" loading="lazy">
     
@@ -867,7 +1098,12 @@
   
   
   
-  <a class="product-card-item" href="/92/to-megapolis-0-5/">
+  
+  <a class="product-card-item" href="/92/to-megapolis-0-5/"
+     data-image="0"
+     data-stock="1"
+     data-price="95.0"
+     data-sold="1796137208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TO MEGAPOLIS 0,5" loading="lazy">
     
@@ -891,7 +1127,12 @@
   
   
   
-  <a class="product-card-item" href="/917/flomasteri-obostrani-sc/">
+  
+  <a class="product-card-item" href="/917/flomasteri-obostrani-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="360.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/917/flomasteri-obostrani-sc-1.jpg" alt="FLOMASTERI OBOSTRANI SC" loading="lazy">
     
@@ -915,7 +1156,12 @@
   
   
   
-  <a class="product-card-item" href="/91/mine-0-7-hb-megapolis/">
+  
+  <a class="product-card-item" href="/91/mine-0-7-hb-megapolis/"
+     data-image="1"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="1796317208">
     
       <img class="product-card-img" src="/assets/images/91/mine-0-7-hb-megapolis-1.jpg" alt="MINE 0,7 HB MEGAPOLIS" loading="lazy">
     
@@ -939,7 +1185,12 @@
   
   
   
-  <a class="product-card-item" href="/909/gumica-za-akta-50g/">
+  
+  <a class="product-card-item" href="/909/gumica-za-akta-50g/"
+     data-image="1"
+     data-stock="1"
+     data-price="120.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/909/gumica-sc-1.jpg" alt="GUMICA ZA AKTA 50G" loading="lazy">
     
@@ -963,7 +1214,12 @@
   
   
   
-  <a class="product-card-item" href="/898/gumica-b-40/">
+  
+  <a class="product-card-item" href="/898/gumica-b-40/"
+     data-image="1"
+     data-stock="1"
+     data-price="70.0"
+     data-sold="1796396409">
     
       <img class="product-card-img" src="/assets/images/898/gumica-b-40-1.jpg" alt="GUMICA B-40" loading="lazy">
     
@@ -987,7 +1243,12 @@
   
   
   
-  <a class="product-card-item" href="/893/drvena-boja-1-24-sc/">
+  
+  <a class="product-card-item" href="/893/drvena-boja-1-24-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="365.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/893/drvena-boja-1-24-sc-1.jpg" alt="DRVENA BOJA 1/24 SC" loading="lazy">
     
@@ -1011,7 +1272,12 @@
   
   
   
-  <a class="product-card-item" href="/892/rezac-maped-metalni/">
+  
+  <a class="product-card-item" href="/892/rezac-maped-metalni/"
+     data-image="1"
+     data-stock="1"
+     data-price="120.0"
+     data-sold="1795708809">
     
       <img class="product-card-img" src="/assets/images/892/rezac-maped-metalni-1.jpg" alt="REZAČ MAPED METALNI" loading="lazy">
     
@@ -1035,7 +1301,12 @@
   
   
   
-  <a class="product-card-item" href="/89/das-masa-500g/">
+  
+  <a class="product-card-item" href="/89/das-masa-500g/"
+     data-image="1"
+     data-stock="1"
+     data-price="435.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/89/das-masa-500g-1.jpg" alt="DAS MASA 500G" loading="lazy">
     
@@ -1059,7 +1330,12 @@
   
   
   
-  <a class="product-card-item" href="/889/dnevnik-prakse/">
+  
+  <a class="product-card-item" href="/889/dnevnik-prakse/"
+     data-image="1"
+     data-stock="1"
+     data-price="220.0"
+     data-sold="1796284808">
     
       <img class="product-card-img" src="/assets/images/889/dnevnik-prakse-1.jpg" alt="DNEVNIK PRAKSE" loading="lazy">
     
@@ -1083,7 +1359,12 @@
   
   
   
-  <a class="product-card-item" href="/880/rezac-gumica-sc2724/">
+  
+  <a class="product-card-item" href="/880/rezac-gumica-sc2724/"
+     data-image="0"
+     data-stock="1"
+     data-price="110.0"
+     data-sold="1795676408">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="REZAČ GUMICA SC2724" loading="lazy">
     
@@ -1107,7 +1388,12 @@
   
   
   
-  <a class="product-card-item" href="/87/gumica-jumbo/">
+  
+  <a class="product-card-item" href="/87/gumica-jumbo/"
+     data-image="1"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/87/gumica-jumbo-1.jpg" alt="GUMICA JUMBO" loading="lazy">
     
@@ -1131,7 +1417,12 @@
   
   
   
-  <a class="product-card-item" href="/85/sestar-robot/">
+  
+  <a class="product-card-item" href="/85/sestar-robot/"
+     data-image="1"
+     data-stock="1"
+     data-price="160.0"
+     data-sold="1796634009">
     
       <img class="product-card-img" src="/assets/images/85/sestar-blue-pink-1.jpg" alt="ŠESTAR ROBOT" loading="lazy">
     
@@ -1155,7 +1446,12 @@
   
   
   
-  <a class="product-card-item" href="/84/drvena-boja-1-12-staedtler/">
+  
+  <a class="product-card-item" href="/84/drvena-boja-1-12-staedtler/"
+     data-image="0"
+     data-stock="0"
+     data-price="465.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DRVENA BOJA 1/12 STAEDTLER" loading="lazy">
     
@@ -1178,7 +1474,12 @@
   
   
   
-  <a class="product-card-item" href="/826/drvena-boja-1-12-staedtler/">
+  
+  <a class="product-card-item" href="/826/drvena-boja-1-12-staedtler/"
+     data-image="0"
+     data-stock="1"
+     data-price="295.0"
+     data-sold="1794330008">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DRVENA BOJA 1/12 STAEDTLER" loading="lazy">
     
@@ -1202,7 +1503,12 @@
   
   
   
-  <a class="product-card-item" href="/807/ol-hb-sc/">
+  
+  <a class="product-card-item" href="/807/ol-hb-sc/"
+     data-image="0"
+     data-stock="0"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OL HB SC" loading="lazy">
     
@@ -1225,7 +1531,12 @@
   
   
   
-  <a class="product-card-item" href="/798/uglomer/">
+  
+  <a class="product-card-item" href="/798/uglomer/"
+     data-image="1"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/798/uglomer-1.jpg" alt="UGLOMER" loading="lazy">
     
@@ -1249,7 +1560,12 @@
   
   
   
-  <a class="product-card-item" href="/77/vezbanka/">
+  
+  <a class="product-card-item" href="/77/vezbanka/"
+     data-image="1"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="1796378408">
     
       <img class="product-card-img" src="/assets/images/77/vezbanka-1.jpg" alt="VEŽBANKA" loading="lazy">
     
@@ -1273,7 +1589,12 @@
   
   
   
-  <a class="product-card-item" href="/76/drvena-boja-pastel-1-12/">
+  
+  <a class="product-card-item" href="/76/drvena-boja-pastel-1-12/"
+     data-image="1"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/76/drvena-boja-pastel-1-12-1.jpg" alt="DRVENA BOJA PASTEL 1/12" loading="lazy">
     
@@ -1297,7 +1618,12 @@
   
   
   
-  <a class="product-card-item" href="/749/uvijac-a5-sl/">
+  
+  <a class="product-card-item" href="/749/uvijac-a5-sl/"
+     data-image="1"
+     data-stock="1"
+     data-price="20.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/749/uvijac-a5-sl-1.jpg" alt="UVIJAČ A5 SL" loading="lazy">
     
@@ -1321,7 +1647,12 @@
   
   
   
-  <a class="product-card-item" href="/745/poster/">
+  
+  <a class="product-card-item" href="/745/poster/"
+     data-image="1"
+     data-stock="1"
+     data-price="99.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/745/poster-1.jpg" alt="POSTER" loading="lazy">
     
@@ -1345,7 +1676,12 @@
   
   
   
-  <a class="product-card-item" href="/73/tempera-1-10-16ml/">
+  
+  <a class="product-card-item" href="/73/tempera-1-10-16ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="455.0"
+     data-sold="1796032808">
     
       <img class="product-card-img" src="/assets/images/73/tempera-1-10-16ml-1.png" alt="TEMPERA 1/10 16ML" loading="lazy">
     
@@ -1369,7 +1705,12 @@
   
   
   
-  <a class="product-card-item" href="/726/cetkica-pl-6/">
+  
+  <a class="product-card-item" href="/726/cetkica-pl-6/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-6" loading="lazy">
     
@@ -1390,7 +1731,12 @@
   
   
   
-  <a class="product-card-item" href="/72/drvena-boja-1-14/">
+  
+  <a class="product-card-item" href="/72/drvena-boja-1-14/"
+     data-image="1"
+     data-stock="1"
+     data-price="195.0"
+     data-sold="1795186808">
     
       <img class="product-card-img" src="/assets/images/72/drvena-boja-1-14-1.jpg" alt="DRVENA BOJA 1/14" loading="lazy">
     
@@ -1414,7 +1760,12 @@
   
   
   
-  <a class="product-card-item" href="/71/sveska-a-5-52l/">
+  
+  <a class="product-card-item" href="/71/sveska-a-5-52l/"
+     data-image="1"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="1796374808">
     
       <img class="product-card-img" src="/assets/images/71/sveska-a-4-tp-500l-1.jpg" alt="SVESKA A/5 52L" loading="lazy">
     
@@ -1438,7 +1789,12 @@
   
   
   
-  <a class="product-card-item" href="/704/set-cetkica-1-3/">
+  
+  <a class="product-card-item" href="/704/set-cetkica-1-3/"
+     data-image="1"
+     data-stock="1"
+     data-price="95.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/704/set-cetkica-1-3-1.jpg" alt="SET ČETKICA 1/3" loading="lazy">
     
@@ -1462,7 +1818,12 @@
   
   
   
-  <a class="product-card-item" href="/70/tempera-1-1-16ml/">
+  
+  <a class="product-card-item" href="/70/tempera-1-1-16ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="85.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/70/tempera-1-1-16ml-1.jpg" alt="TEMPERA 1/1 16ML" loading="lazy">
     
@@ -1486,7 +1847,12 @@
   
   
   
-  <a class="product-card-item" href="/697/ol-hb-maped/">
+  
+  <a class="product-card-item" href="/697/ol-hb-maped/"
+     data-image="0"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="1796367608">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OL HB MAPED" loading="lazy">
     
@@ -1510,7 +1876,12 @@
   
   
   
-  <a class="product-card-item" href="/68/tempera-1-1-16ml/">
+  
+  <a class="product-card-item" href="/68/tempera-1-1-16ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/68/tempera-1-1-16ml-1.jpg" alt="TEMPERA 1/1 16ML" loading="lazy">
     
@@ -1534,7 +1905,12 @@
   
   
   
-  <a class="product-card-item" href="/670/oho-lepak-20g/">
+  
+  <a class="product-card-item" href="/670/oho-lepak-20g/"
+     data-image="0"
+     data-stock="1"
+     data-price="160.0"
+     data-sold="1794985208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OHO LEPAK 20G" loading="lazy">
     
@@ -1558,7 +1934,12 @@
   
   
   
-  <a class="product-card-item" href="/67/tempera-1-1-45ml/">
+  
+  <a class="product-card-item" href="/67/tempera-1-1-45ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/67/tempera-1-1-45ml-1.jpg" alt="TEMPERA 1/1 45ML" loading="lazy">
     
@@ -1582,7 +1963,12 @@
   
   
   
-  <a class="product-card-item" href="/66/tempera-1-1-16ml/">
+  
+  <a class="product-card-item" href="/66/tempera-1-1-16ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="99.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/66/tempera-1-1-16ml-1.jpg" alt="TEMPERA 1/1 16ML" loading="lazy">
     
@@ -1606,7 +1992,12 @@
   
   
   
-  <a class="product-card-item" href="/65/tempera-1-12-6ml/">
+  
+  <a class="product-card-item" href="/65/tempera-1-12-6ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="260.0"
+     data-sold="1796727608">
     
       <img class="product-card-img" src="/assets/images/65/tempera-1-12-6ml-1.jpg" alt="TEMPERA 1/12 6ML" loading="lazy">
     
@@ -1630,7 +2021,12 @@
   
   
   
-  <a class="product-card-item" href="/63/kesa-za-blok-v/">
+  
+  <a class="product-card-item" href="/63/kesa-za-blok-v/"
+     data-image="1"
+     data-stock="1"
+     data-price="75.0"
+     data-sold="1794981609">
     
       <img class="product-card-img" src="/assets/images/63/kesa-za-blok-v-1.jpg" alt="KESA ZA BLOK V" loading="lazy">
     
@@ -1654,7 +2050,12 @@
   
   
   
-  <a class="product-card-item" href="/622/oho-lepak-40g/">
+  
+  <a class="product-card-item" href="/622/oho-lepak-40g/"
+     data-image="0"
+     data-stock="1"
+     data-price="170.0"
+     data-sold="1796742008">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OHO LEPAK 40G" loading="lazy">
     
@@ -1678,7 +2079,12 @@
   
   
   
-  <a class="product-card-item" href="/62/kesa-za-blok-iv/">
+  
+  <a class="product-card-item" href="/62/kesa-za-blok-iv/"
+     data-image="1"
+     data-stock="1"
+     data-price="45.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/62/kesa-za-blok-iv-1.jpg" alt="KESA ZA BLOK IV" loading="lazy">
     
@@ -1702,7 +2108,12 @@
   
   
   
-  <a class="product-card-item" href="/619/drvena-boja-1-12-giotto/">
+  
+  <a class="product-card-item" href="/619/drvena-boja-1-12-giotto/"
+     data-image="0"
+     data-stock="0"
+     data-price="360.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DRVENA BOJA 1/12 GIOTTO" loading="lazy">
     
@@ -1725,7 +2136,12 @@
   
   
   
-  <a class="product-card-item" href="/603/sestar-sc/">
+  
+  <a class="product-card-item" href="/603/sestar-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="450.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/603/sestar-sc-1.jpg" alt="ŠESTAR SC" loading="lazy">
     
@@ -1749,7 +2165,12 @@
   
   
   
-  <a class="product-card-item" href="/59/tabla-pluta/">
+  
+  <a class="product-card-item" href="/59/tabla-pluta/"
+     data-image="0"
+     data-stock="0"
+     data-price="25.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TABLA PLUTA" loading="lazy">
     
@@ -1772,7 +2193,12 @@
   
   
   
-  <a class="product-card-item" href="/581/lepak-drvofix/">
+  
+  <a class="product-card-item" href="/581/lepak-drvofix/"
+     data-image="0"
+     data-stock="0"
+     data-price="120.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LEPAK DRVOFIX" loading="lazy">
     
@@ -1795,7 +2221,12 @@
   
   
   
-  <a class="product-card-item" href="/58/uvijac-a-4/">
+  
+  <a class="product-card-item" href="/58/uvijac-a-4/"
+     data-image="0"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UVIJAČ A/4" loading="lazy">
     
@@ -1819,7 +2250,12 @@
   
   
   
-  <a class="product-card-item" href="/57/uvijac-a-5/">
+  
+  <a class="product-card-item" href="/57/uvijac-a-5/"
+     data-image="1"
+     data-stock="1"
+     data-price="20.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/57/uvijac-a-5-1.jpg" alt="UVIJAČ A/5" loading="lazy">
     
@@ -1843,7 +2279,12 @@
   
   
   
-  <a class="product-card-item" href="/561/to-black-pointer-0-5/">
+  
+  <a class="product-card-item" href="/561/to-black-pointer-0-5/"
+     data-image="1"
+     data-stock="1"
+     data-price="140.0"
+     data-sold="1796137208">
     
       <img class="product-card-img" src="/assets/images/561/to-black-pointer-0-5-1.jpg" alt="TO BLACK POINTER 0,5 " loading="lazy">
     
@@ -1867,7 +2308,12 @@
   
   
   
-  <a class="product-card-item" href="/55/ugalj-za-crtanje-1-1/">
+  
+  <a class="product-card-item" href="/55/ugalj-za-crtanje-1-1/"
+     data-image="1"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/55/ugalj-za-crtanje-1-1-1.jpg" alt="UGALJ ZA CRTANJE 1/1" loading="lazy">
     
@@ -1891,7 +2337,12 @@
   
   
   
-  <a class="product-card-item" href="/546/hamer-a-3-boja/">
+  
+  <a class="product-card-item" href="/546/hamer-a-3-boja/"
+     data-image="0"
+     data-stock="1"
+     data-price="25.0"
+     data-sold="1796727608">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HAMER A/3 BOJA" loading="lazy">
     
@@ -1915,7 +2366,12 @@
   
   
   
-  <a class="product-card-item" href="/53/lenjir-40cm/">
+  
+  <a class="product-card-item" href="/53/lenjir-40cm/"
+     data-image="0"
+     data-stock="0"
+     data-price="170.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LENJIR 40CM" loading="lazy">
     
@@ -1938,7 +2394,12 @@
   
   
   
-  <a class="product-card-item" href="/527/uvijac-a-4/">
+  
+  <a class="product-card-item" href="/527/uvijac-a-4/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="1795078808">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UVIJAČ A/4" loading="lazy">
     
@@ -1962,7 +2423,12 @@
   
   
   
-  <a class="product-card-item" href="/521/tempera-1-12-12ml/">
+  
+  <a class="product-card-item" href="/521/tempera-1-12-12ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="365.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/521/tempera-1-12-12ml-1.jpg" alt="TEMPERA 1/12 12ML" loading="lazy">
     
@@ -1986,7 +2452,12 @@
   
   
   
-  <a class="product-card-item" href="/52/lenjir-50cm/">
+  
+  <a class="product-card-item" href="/52/lenjir-50cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="1610.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/52/lenjir-50cm-1.jpg" alt="LENJIR 50CM" loading="lazy">
     
@@ -2010,7 +2481,12 @@
   
   
   
-  <a class="product-card-item" href="/511/istorijski-atlas/">
+  
+  <a class="product-card-item" href="/511/istorijski-atlas/"
+     data-image="1"
+     data-stock="1"
+     data-price="299.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/511/istorijski-atlas-1.jpg" alt="ISTORIJSKI ATLAS" loading="lazy">
     
@@ -2034,7 +2510,12 @@
   
   
   
-  <a class="product-card-item" href="/51/lenjir-30cm/">
+  
+  <a class="product-card-item" href="/51/lenjir-30cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="1795507209">
     
       <img class="product-card-img" src="/assets/images/51/lenjir-30cm-1.jpg" alt="LENJIR 30CM" loading="lazy">
     
@@ -2058,7 +2539,12 @@
   
   
   
-  <a class="product-card-item" href="/500/set-lenjira-1-4/">
+  
+  <a class="product-card-item" href="/500/set-lenjira-1-4/"
+     data-image="1"
+     data-stock="1"
+     data-price="255.0"
+     data-sold="1795449608">
     
       <img class="product-card-img" src="/assets/images/500/set-lenjira-1-4-1.jpg" alt="SET LENJIRA 1/4" loading="lazy">
     
@@ -2082,7 +2568,12 @@
   
   
   
-  <a class="product-card-item" href="/50/lenjir-15-17cm/">
+  
+  <a class="product-card-item" href="/50/lenjir-15-17cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/50/lenjir-15-17cm-1.jpg" alt="LENJIR 15/17CM" loading="lazy">
     
@@ -2106,7 +2597,12 @@
   
   
   
-  <a class="product-card-item" href="/497/stilo-za-pero/">
+  
+  <a class="product-card-item" href="/497/stilo-za-pero/"
+     data-image="1"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="1796295609">
     
       <img class="product-card-img" src="/assets/images/497/stilo-za-pero-1.jpg" alt="ŠTILO ZA PERO" loading="lazy">
     
@@ -2130,7 +2626,12 @@
   
   
   
-  <a class="product-card-item" href="/472/ho-pom-pom/">
+  
+  <a class="product-card-item" href="/472/ho-pom-pom/"
+     data-image="1"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/472/ho-pom-pom-1.jpg" alt="HO POM POM" loading="lazy">
     
@@ -2154,7 +2655,12 @@
   
   
   
-  <a class="product-card-item" href="/46/tougao-pvc/">
+  
+  <a class="product-card-item" href="/46/tougao-pvc/"
+     data-image="1"
+     data-stock="1"
+     data-price="49.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/46/tougao-pvc-1.jpg" alt="TOUGAO PVC" loading="lazy">
     
@@ -2178,7 +2684,12 @@
   
   
   
-  <a class="product-card-item" href="/43/oho-lepak-40g/">
+  
+  <a class="product-card-item" href="/43/oho-lepak-40g/"
+     data-image="1"
+     data-stock="1"
+     data-price="220.0"
+     data-sold="1796745607">
     
       <img class="product-card-img" src="/assets/images/43/oho-lepak-40g-1.jpg" alt="OHO LEPAK 40G" loading="lazy">
     
@@ -2202,7 +2713,12 @@
   
   
   
-  <a class="product-card-item" href="/4248/blokcic-a-7/">
+  
+  <a class="product-card-item" href="/4248/blokcic-a-7/"
+     data-image="0"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BLOKCIC A/7" loading="lazy">
     
@@ -2226,7 +2742,12 @@
   
   
   
-  <a class="product-card-item" href="/4247/cetkica-ak-10/">
+  
+  <a class="product-card-item" href="/4247/cetkica-ak-10/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="CETKICA AK-10" loading="lazy">
     
@@ -2247,7 +2768,12 @@
   
   
   
-  <a class="product-card-item" href="/4246/cetkica-ak-8/">
+  
+  <a class="product-card-item" href="/4246/cetkica-ak-8/"
+     data-image="0"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="CETKICA AK-8" loading="lazy">
     
@@ -2271,7 +2797,12 @@
   
   
   
-  <a class="product-card-item" href="/420/ploca-za-linorez/">
+  
+  <a class="product-card-item" href="/420/ploca-za-linorez/"
+     data-image="1"
+     data-stock="1"
+     data-price="155.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/420/ploca-za-linorez-1.jpg" alt="PLOČA ZA LINOREZ" loading="lazy">
     
@@ -2295,7 +2826,12 @@
   
   
   
-  <a class="product-card-item" href="/42/to-0-5-pilot/">
+  
+  <a class="product-card-item" href="/42/to-0-5-pilot/"
+     data-image="1"
+     data-stock="1"
+     data-price="240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/42/to-0-5-pilot-1.jpg" alt="TO 0,5 PILOT" loading="lazy">
     
@@ -2319,7 +2855,12 @@
   
   
   
-  <a class="product-card-item" href="/4142/casa-za-likovno/">
+  
+  <a class="product-card-item" href="/4142/casa-za-likovno/"
+     data-image="0"
+     data-stock="0"
+     data-price="70.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="CASA ZA LIKOVNO" loading="lazy">
     
@@ -2342,7 +2883,12 @@
   
   
   
-  <a class="product-card-item" href="/4099/gel-ol-iznenadjenje/">
+  
+  <a class="product-card-item" href="/4099/gel-ol-iznenadjenje/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GEL OL IZNENADJENJE" loading="lazy">
     
@@ -2363,7 +2909,12 @@
   
   
   
-  <a class="product-card-item" href="/408/udaraljke-za-metalofon/">
+  
+  <a class="product-card-item" href="/408/udaraljke-za-metalofon/"
+     data-image="1"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="1796662808">
     
       <img class="product-card-img" src="/assets/images/408/udaraljke-za-metalofon-1.jpg" alt="UDARALJKE ZA METALOFON" loading="lazy">
     
@@ -2387,7 +2938,12 @@
   
   
   
-  <a class="product-card-item" href="/4078/periodni-sistem-a-4/">
+  
+  <a class="product-card-item" href="/4078/periodni-sistem-a-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERIODNI SISTEM A/4" loading="lazy">
     
@@ -2410,7 +2966,12 @@
   
   
   
-  <a class="product-card-item" href="/404/glina-250g/">
+  
+  <a class="product-card-item" href="/404/glina-250g/"
+     data-image="1"
+     data-stock="1"
+     data-price="120.0"
+     data-sold="1794808809">
     
       <img class="product-card-img" src="/assets/images/404/glina-250g-1.jpg" alt="GLINA 250G" loading="lazy">
     
@@ -2434,7 +2995,12 @@
   
   
   
-  <a class="product-card-item" href="/3960/racunaljka-papyllon/">
+  
+  <a class="product-card-item" href="/3960/racunaljka-papyllon/"
+     data-image="0"
+     data-stock="1"
+     data-price="330.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RAČUNALJKA PAPYLLON" loading="lazy">
     
@@ -2458,7 +3024,12 @@
   
   
   
-  <a class="product-card-item" href="/3959/plastelin-10-1-papyllon/">
+  
+  <a class="product-card-item" href="/3959/plastelin-10-1-papyllon/"
+     data-image="0"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="1796295609">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PLASTELIN 10/1 PAPYLLON" loading="lazy">
     
@@ -2482,7 +3053,12 @@
   
   
   
-  <a class="product-card-item" href="/3948/flomasteri-spektra-1-12/">
+  
+  <a class="product-card-item" href="/3948/flomasteri-spektra-1-12/"
+     data-image="0"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FLOMASTERI SPEKTRA 1/12" loading="lazy">
     
@@ -2506,7 +3082,12 @@
   
   
   
-  <a class="product-card-item" href="/3947/rezac-gumica-sc-3513/">
+  
+  <a class="product-card-item" href="/3947/rezac-gumica-sc-3513/"
+     data-image="0"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="1795863608">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="REZAČ GUMICA SC 3513" loading="lazy">
     
@@ -2530,7 +3111,12 @@
   
   
   
-  <a class="product-card-item" href="/3946/geometrijski-set-veci/">
+  
+  <a class="product-card-item" href="/3946/geometrijski-set-veci/"
+     data-image="0"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GEOMETRIJSKI SET VEĆI" loading="lazy">
     
@@ -2554,7 +3140,12 @@
   
   
   
-  <a class="product-card-item" href="/393/brisac-mastila/">
+  
+  <a class="product-card-item" href="/393/brisac-mastila/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BRISAČ MASTILA" loading="lazy">
     
@@ -2575,7 +3166,12 @@
   
   
   
-  <a class="product-card-item" href="/3835/hamer-b-1-boja/">
+  
+  <a class="product-card-item" href="/3835/hamer-b-1-boja/"
+     data-image="0"
+     data-stock="0"
+     data-price="170.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HAMER B/1 BOJA" loading="lazy">
     
@@ -2598,7 +3194,12 @@
   
   
   
-  <a class="product-card-item" href="/3717/cetkica-pl-2/">
+  
+  <a class="product-card-item" href="/3717/cetkica-pl-2/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="CETKICA PL-2" loading="lazy">
     
@@ -2622,7 +3223,12 @@
   
   
   
-  <a class="product-card-item" href="/367/lepak-tecni-nora-50ml/">
+  
+  <a class="product-card-item" href="/367/lepak-tecni-nora-50ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="75.0"
+     data-sold="1796032808">
     
       <img class="product-card-img" src="/assets/images/367/lepak-tecni-nora-50ml-1.jpg" alt="LEPAK TEČNI NORA 50ML" loading="lazy">
     
@@ -2646,7 +3252,12 @@
   
   
   
-  <a class="product-card-item" href="/365/gumica-staedtler-c35/">
+  
+  <a class="product-card-item" href="/365/gumica-staedtler-c35/"
+     data-image="0"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GUMICA STAEDTLER C35" loading="lazy">
     
@@ -2670,7 +3281,12 @@
   
   
   
-  <a class="product-card-item" href="/3647/moja-slova-lat-m/">
+  
+  <a class="product-card-item" href="/3647/moja-slova-lat-m/"
+     data-image="1"
+     data-stock="1"
+     data-price="385.0"
+     data-sold="1796054408">
     
       <img class="product-card-img" src="/assets/images/3647/moja-slova-lat-m-1.jpg" alt="MOJA SLOVA LAT/M" loading="lazy">
     
@@ -2694,7 +3310,12 @@
   
   
   
-  <a class="product-card-item" href="/3636/bukvar-beograd/">
+  
+  <a class="product-card-item" href="/3636/bukvar-beograd/"
+     data-image="1"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/3636/bukvar-beograd-1.jpg" alt="BUKVAR BEOGRAD" loading="lazy">
     
@@ -2718,7 +3339,12 @@
   
   
   
-  <a class="product-card-item" href="/3628/ol-hb-minerva/">
+  
+  <a class="product-card-item" href="/3628/ol-hb-minerva/"
+     data-image="0"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OL HB MINERVA" loading="lazy">
     
@@ -2742,7 +3368,12 @@
   
   
   
-  <a class="product-card-item" href="/3624/hamer-a-4/">
+  
+  <a class="product-card-item" href="/3624/hamer-a-4/"
+     data-image="0"
+     data-stock="1"
+     data-price="20.0"
+     data-sold="1794308408">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HAMER A/4 " loading="lazy">
     
@@ -2766,7 +3397,12 @@
   
   
   
-  <a class="product-card-item" href="/3617/hamer-b1-beli-250g/">
+  
+  <a class="product-card-item" href="/3617/hamer-b1-beli-250g/"
+     data-image="0"
+     data-stock="0"
+     data-price="140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HAMER B1 BELI 250G" loading="lazy">
     
@@ -2789,7 +3425,12 @@
   
   
   
-  <a class="product-card-item" href="/3616/flomaster-2549-10-magicni/">
+  
+  <a class="product-card-item" href="/3616/flomaster-2549-10-magicni/"
+     data-image="0"
+     data-stock="1"
+     data-price="350.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FLOMASTER 2549/10 MAGIČNI" loading="lazy">
     
@@ -2813,7 +3454,12 @@
   
   
   
-  <a class="product-card-item" href="/355/notaton-srednji/">
+  
+  <a class="product-card-item" href="/355/notaton-srednji/"
+     data-image="0"
+     data-stock="0"
+     data-price="2100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NOTATON SREDNJI" loading="lazy">
     
@@ -2836,7 +3482,12 @@
   
   
   
-  <a class="product-card-item" href="/354/blok-flauta/">
+  
+  <a class="product-card-item" href="/354/blok-flauta/"
+     data-image="0"
+     data-stock="1"
+     data-price="410.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BLOK FLAUTA" loading="lazy">
     
@@ -2860,7 +3511,12 @@
   
   
   
-  <a class="product-card-item" href="/3408/nalepnice-za-sveske-6-1/">
+  
+  <a class="product-card-item" href="/3408/nalepnice-za-sveske-6-1/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="1796317208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NALEPNICE ZA SVESKE 6/1" loading="lazy">
     
@@ -2884,7 +3540,12 @@
   
   
   
-  <a class="product-card-item" href="/335/set-cetkica-1-3/">
+  
+  <a class="product-card-item" href="/335/set-cetkica-1-3/"
+     data-image="0"
+     data-stock="1"
+     data-price="110.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SET ČETKICA 1/3" loading="lazy">
     
@@ -2908,7 +3569,12 @@
   
   
   
-  <a class="product-card-item" href="/3320/nema-karta-v-viii/">
+  
+  <a class="product-card-item" href="/3320/nema-karta-v-viii/"
+     data-image="1"
+     data-stock="1"
+     data-price="315.0"
+     data-sold="1795107609">
     
       <img class="product-card-img" src="/assets/images/17902554743772044337749420111409.jpg" alt="NEMA KARTA V-VIII" loading="lazy">
     
@@ -2932,7 +3598,12 @@
   
   
   
-  <a class="product-card-item" href="/331/to-0-5-sc/">
+  
+  <a class="product-card-item" href="/331/to-0-5-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="45.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/331/to-0-5-sc-1.jpg" alt="TO 0,5 SC" loading="lazy">
     
@@ -2956,7 +3627,12 @@
   
   
   
-  <a class="product-card-item" href="/3242/torba-za-blok-v/">
+  
+  <a class="product-card-item" href="/3242/torba-za-blok-v/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TORBA ZA BLOK V" loading="lazy">
     
@@ -2977,7 +3653,12 @@
   
   
   
-  <a class="product-card-item" href="/3227/cetkica-ak-6/">
+  
+  <a class="product-card-item" href="/3227/cetkica-ak-6/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="CETKICA AK-6" loading="lazy">
     
@@ -3001,7 +3682,12 @@
   
   
   
-  <a class="product-card-item" href="/32/kolaz-b-5-sl/">
+  
+  <a class="product-card-item" href="/32/kolaz-b-5-sl/"
+     data-image="1"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="1796378408">
     
       <img class="product-card-img" src="/assets/images/32/kolaz-b-5-sl-1.jpg" alt="KOLAŽ B/5 SL" loading="lazy">
     
@@ -3025,7 +3711,12 @@
   
   
   
-  <a class="product-card-item" href="/316/hamer-a-4-zaglavlje/">
+  
+  <a class="product-card-item" href="/316/hamer-a-4-zaglavlje/"
+     data-image="1"
+     data-stock="1"
+     data-price="15.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/316/hamer-a-4-zaglavlje-1.jpg" alt="HAMER A/4 ZAGLAVLJE" loading="lazy">
     
@@ -3049,7 +3740,12 @@
   
   
   
-  <a class="product-card-item" href="/3134/mine-3-15-st/">
+  
+  <a class="product-card-item" href="/3134/mine-3-15-st/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MINE 3,15 ST" loading="lazy">
     
@@ -3073,7 +3769,12 @@
   
   
   
-  <a class="product-card-item" href="/3133/to-rezac-st/">
+  
+  <a class="product-card-item" href="/3133/to-rezac-st/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TO+REZAC ST" loading="lazy">
     
@@ -3097,7 +3798,12 @@
   
   
   
-  <a class="product-card-item" href="/3036/torba-za-blok-v/">
+  
+  <a class="product-card-item" href="/3036/torba-za-blok-v/"
+     data-image="1"
+     data-stock="1"
+     data-price="199.0"
+     data-sold="1796367608">
     
       <img class="product-card-img" src="/assets/images/3036/torba-za-blok-v-1.jpg" alt="TORBA ZA BLOK V" loading="lazy">
     
@@ -3121,7 +3827,12 @@
   
   
   
-  <a class="product-card-item" href="/30/blok-v/">
+  
+  <a class="product-card-item" href="/30/blok-v/"
+     data-image="0"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="1796727608">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BLOK V" loading="lazy">
     
@@ -3145,7 +3856,12 @@
   
   
   
-  <a class="product-card-item" href="/2989/notna-sveska-b-5/">
+  
+  <a class="product-card-item" href="/2989/notna-sveska-b-5/"
+     data-image="1"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2989/notna-sveska-b-5-1.jpg" alt="NOTNA SVESKA B/5" loading="lazy">
     
@@ -3169,7 +3885,12 @@
   
   
   
-  <a class="product-card-item" href="/29/blok-iv/">
+  
+  <a class="product-card-item" href="/29/blok-iv/"
+     data-image="0"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="1796745607">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BLOK IV" loading="lazy">
     
@@ -3193,7 +3914,12 @@
   
   
   
-  <a class="product-card-item" href="/2857/gumica-of/">
+  
+  <a class="product-card-item" href="/2857/gumica-of/"
+     data-image="0"
+     data-stock="1"
+     data-price="15.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GUMICA OF" loading="lazy">
     
@@ -3217,7 +3943,12 @@
   
   
   
-  <a class="product-card-item" href="/2797/signir-staedtler/">
+  
+  <a class="product-card-item" href="/2797/signir-staedtler/"
+     data-image="0"
+     data-stock="1"
+     data-price="125.0"
+     data-sold="1795449608">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SIGNIR STAEDTLER" loading="lazy">
     
@@ -3241,7 +3972,12 @@
   
   
   
-  <a class="product-card-item" href="/279/mine-0-5-hb-stabilo/">
+  
+  <a class="product-card-item" href="/279/mine-0-5-hb-stabilo/"
+     data-image="1"
+     data-stock="1"
+     data-price="120.0"
+     data-sold="1796317208">
     
       <img class="product-card-img" src="/assets/images/279/mine-0-5-hb-stabilo-1.jpg" alt="MINE 0,5 HB STABILO" loading="lazy">
     
@@ -3265,7 +4001,12 @@
   
   
   
-  <a class="product-card-item" href="/278/rezac-igloo-2/">
+  
+  <a class="product-card-item" href="/278/rezac-igloo-2/"
+     data-image="1"
+     data-stock="1"
+     data-price="210.0"
+     data-sold="1794330008">
     
       <img class="product-card-img" src="/assets/images/278/rezac-igloo-2-1.jpg" alt="REZAČ IGLOO 2" loading="lazy">
     
@@ -3289,7 +4030,12 @@
   
   
   
-  <a class="product-card-item" href="/277/tus-u-boji-1-6/">
+  
+  <a class="product-card-item" href="/277/tus-u-boji-1-6/"
+     data-image="1"
+     data-stock="1"
+     data-price="695.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/277/tus-u-boji-1-6-1.jpg" alt="TUŠ U BOJI 1/6" loading="lazy">
     
@@ -3313,7 +4059,12 @@
   
   
   
-  <a class="product-card-item" href="/2751/krivuljari/">
+  
+  <a class="product-card-item" href="/2751/krivuljari/"
+     data-image="0"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KRIVULJARI" loading="lazy">
     
@@ -3337,7 +4088,12 @@
   
   
   
-  <a class="product-card-item" href="/273/gumica-b-30/">
+  
+  <a class="product-card-item" href="/273/gumica-b-30/"
+     data-image="1"
+     data-stock="1"
+     data-price="100.0"
+     data-sold="1795449608">
     
       <img class="product-card-img" src="/assets/images/273/gumica-b-30-1.jpg" alt="GUMICA B-30" loading="lazy">
     
@@ -3361,7 +4117,12 @@
   
   
   
-  <a class="product-card-item" href="/2705/drvena-boja-1-12-obostrana/">
+  
+  <a class="product-card-item" href="/2705/drvena-boja-1-12-obostrana/"
+     data-image="1"
+     data-stock="1"
+     data-price="299.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2705/drvena-boja-1-12-obostrana-1.jpg" alt="DRVENA BOJA 1/12 OBOSTRANA" loading="lazy">
     
@@ -3385,7 +4146,12 @@
   
   
   
-  <a class="product-card-item" href="/266/rezac-yl-241606/">
+  
+  <a class="product-card-item" href="/266/rezac-yl-241606/"
+     data-image="1"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/266/rezac-yl-241606-1.jpg" alt="REZAČ YL 241606" loading="lazy">
     
@@ -3409,7 +4175,12 @@
   
   
   
-  <a class="product-card-item" href="/2620/karta-srbije/">
+  
+  <a class="product-card-item" href="/2620/karta-srbije/"
+     data-image="0"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="1794808809">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KARTA SRBIJE" loading="lazy">
     
@@ -3433,7 +4204,12 @@
   
   
   
-  <a class="product-card-item" href="/261/mine-0-5-hb-connect/">
+  
+  <a class="product-card-item" href="/261/mine-0-5-hb-connect/"
+     data-image="1"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/261/mine-0-5-hb-connect-1.jpg" alt="MINE 0,5 HB CONNECT" loading="lazy">
     
@@ -3457,7 +4233,12 @@
   
   
   
-  <a class="product-card-item" href="/26/notna-sveska-a-4/">
+  
+  <a class="product-card-item" href="/26/notna-sveska-a-4/"
+     data-image="1"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="1795010408">
     
       <img class="product-card-img" src="/assets/images/26/notna-sveska-a-4-1.jpg" alt="NOTNA SVESKA A/4" loading="lazy">
     
@@ -3481,7 +4262,12 @@
   
   
   
-  <a class="product-card-item" href="/2584/glinamol-300g/">
+  
+  <a class="product-card-item" href="/2584/glinamol-300g/"
+     data-image="1"
+     data-stock="1"
+     data-price="330.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2584/glinamol-300g-1.jpg" alt="GLINAMOL 300G" loading="lazy">
     
@@ -3505,7 +4291,12 @@
   
   
   
-  <a class="product-card-item" href="/2578/cetkica-ak-5-6/">
+  
+  <a class="product-card-item" href="/2578/cetkica-ak-5-6/"
+     data-image="0"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA AK-5/6" loading="lazy">
     
@@ -3529,7 +4320,12 @@
   
   
   
-  <a class="product-card-item" href="/2575/cetkica-ak-3/">
+  
+  <a class="product-card-item" href="/2575/cetkica-ak-3/"
+     data-image="0"
+     data-stock="1"
+     data-price="45.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA AK-3" loading="lazy">
     
@@ -3553,7 +4349,12 @@
   
   
   
-  <a class="product-card-item" href="/2573/cetkica-ak-1/">
+  
+  <a class="product-card-item" href="/2573/cetkica-ak-1/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="1795014008">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA AK-1" loading="lazy">
     
@@ -3577,7 +4378,12 @@
   
   
   
-  <a class="product-card-item" href="/2563/flomasteri-maxi-1-12/">
+  
+  <a class="product-card-item" href="/2563/flomasteri-maxi-1-12/"
+     data-image="1"
+     data-stock="1"
+     data-price="760.0"
+     data-sold="1796032808">
     
       <img class="product-card-img" src="/assets/images/2563/flomasteri-maxi-1-12-1.webp" alt="FLOMASTERI MAXI 1/12" loading="lazy">
     
@@ -3601,7 +4407,12 @@
   
   
   
-  <a class="product-card-item" href="/2562/flomaster-koh-i-noor-1mm/">
+  
+  <a class="product-card-item" href="/2562/flomaster-koh-i-noor-1mm/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FLOMASTER KOH-I-NOOR 1MM" loading="lazy">
     
@@ -3625,7 +4436,12 @@
   
   
   
-  <a class="product-card-item" href="/2560/silki-pastel/">
+  
+  <a class="product-card-item" href="/2560/silki-pastel/"
+     data-image="1"
+     data-stock="1"
+     data-price="299.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2560/silki-pastel-1.jpg" alt="SILKI PASTEL" loading="lazy">
     
@@ -3649,7 +4465,12 @@
   
   
   
-  <a class="product-card-item" href="/2558/geografski-atlas-m/">
+  
+  <a class="product-card-item" href="/2558/geografski-atlas-m/"
+     data-image="1"
+     data-stock="1"
+     data-price="1450.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2558/geografski-atlas-m-1.jpg" alt="GEOGRAFSKI ATLAS M" loading="lazy">
     
@@ -3673,7 +4494,12 @@
   
   
   
-  <a class="product-card-item" href="/2557/geografski-atlas/">
+  
+  <a class="product-card-item" href="/2557/geografski-atlas/"
+     data-image="1"
+     data-stock="0"
+     data-price="1550.0"
+     data-sold="1795024809">
     
       <img class="product-card-img" src="/assets/images/2557/geografski-atlas-1.jpg" alt="GEOGRAFSKI ATLAS" loading="lazy">
     
@@ -3696,7 +4522,12 @@
   
   
   
-  <a class="product-card-item" href="/2518/cetkica-pl-10/">
+  
+  <a class="product-card-item" href="/2518/cetkica-pl-10/"
+     data-image="0"
+     data-stock="0"
+     data-price="70.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-10" loading="lazy">
     
@@ -3719,7 +4550,12 @@
   
   
   
-  <a class="product-card-item" href="/2440/ol-hb-centropen-sa-gumicom/">
+  
+  <a class="product-card-item" href="/2440/ol-hb-centropen-sa-gumicom/"
+     data-image="0"
+     data-stock="0"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OL HB CENTROPEN SA GUMICOM" loading="lazy">
     
@@ -3742,7 +4578,12 @@
   
   
   
-  <a class="product-card-item" href="/24/uvijac-a-4-samolepljiv/">
+  
+  <a class="product-card-item" href="/24/uvijac-a-4-samolepljiv/"
+     data-image="1"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/24/uvijac-a-4-samolepljiv-1.jpg" alt="UVIJAČ A/4 SAMOLEPLJIV" loading="lazy">
     
@@ -3766,7 +4607,12 @@
   
   
   
-  <a class="product-card-item" href="/233/ol-hb-sc/">
+  
+  <a class="product-card-item" href="/233/ol-hb-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/233/ol-hb-sc-1.jpg" alt="OL HB SC" loading="lazy">
     
@@ -3790,7 +4636,12 @@
   
   
   
-  <a class="product-card-item" href="/2289/ol-hb-centropen/">
+  
+  <a class="product-card-item" href="/2289/ol-hb-centropen/"
+     data-image="0"
+     data-stock="0"
+     data-price="25.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OL HB CENTROPEN" loading="lazy">
     
@@ -3813,7 +4664,12 @@
   
   
   
-  <a class="product-card-item" href="/228/plastelin-1-10-spektra/">
+  
+  <a class="product-card-item" href="/228/plastelin-1-10-spektra/"
+     data-image="0"
+     data-stock="0"
+     data-price="130.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PLASTELIN 1/10 SPEKTRA" loading="lazy">
     
@@ -3836,7 +4692,12 @@
   
   
   
-  <a class="product-card-item" href="/2275/to-scool-cool-0-5/">
+  
+  <a class="product-card-item" href="/2275/to-scool-cool-0-5/"
+     data-image="0"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="1795255208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TO SCOOL COOL 0,5" loading="lazy">
     
@@ -3860,7 +4721,12 @@
   
   
   
-  <a class="product-card-item" href="/2273/kesa-za-blok-iv/">
+  
+  <a class="product-card-item" href="/2273/kesa-za-blok-iv/"
+     data-image="1"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="1794222009">
     
       <img class="product-card-img" src="/assets/images/2273/kesa-za-blok-iv-1.jpg" alt="KESA ZA BLOK IV" loading="lazy">
     
@@ -3884,7 +4750,12 @@
   
   
   
-  <a class="product-card-item" href="/224/mine-za-sestar-4872/">
+  
+  <a class="product-card-item" href="/224/mine-za-sestar-4872/"
+     data-image="0"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MINE ZA ŠESTAR 4872" loading="lazy">
     
@@ -3908,7 +4779,12 @@
   
   
   
-  <a class="product-card-item" href="/223/mine-0-5-megapolis/">
+  
+  <a class="product-card-item" href="/223/mine-0-5-megapolis/"
+     data-image="1"
+     data-stock="0"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/223/mine-0-5-megapolis-1.jpg" alt="MINE 0,5 MEGAPOLIS" loading="lazy">
     
@@ -3931,7 +4807,12 @@
   
   
   
-  <a class="product-card-item" href="/2228/naliv-pero-of/">
+  
+  <a class="product-card-item" href="/2228/naliv-pero-of/"
+     data-image="1"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2228/naliv-pero-of-1.jpg" alt="NALIV PERO OF" loading="lazy">
     
@@ -3955,7 +4836,12 @@
   
   
   
-  <a class="product-card-item" href="/2226/to-delta-0-5/">
+  
+  <a class="product-card-item" href="/2226/to-delta-0-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="50.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TO DELTA 0,5" loading="lazy">
     
@@ -3978,7 +4864,12 @@
   
   
   
-  <a class="product-card-item" href="/2212/krede-za-beton/">
+  
+  <a class="product-card-item" href="/2212/krede-za-beton/"
+     data-image="0"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="1794985208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KREDE ZA BETON" loading="lazy">
     
@@ -4002,7 +4893,12 @@
   
   
   
-  <a class="product-card-item" href="/2205/gumica-fc-natur/">
+  
+  <a class="product-card-item" href="/2205/gumica-fc-natur/"
+     data-image="1"
+     data-stock="0"
+     data-price="20.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2205/gumica-fc-natur-1.jpg" alt="GUMICA FC NATUR" loading="lazy">
     
@@ -4025,7 +4921,12 @@
   
   
   
-  <a class="product-card-item" href="/2201/flomaster-cp-ag-au/">
+  
+  <a class="product-card-item" href="/2201/flomaster-cp-ag-au/"
+     data-image="0"
+     data-stock="1"
+     data-price="120.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FLOMASTER CP AG/AU" loading="lazy">
     
@@ -4049,7 +4950,12 @@
   
   
   
-  <a class="product-card-item" href="/2200/ol-hb-fc/">
+  
+  <a class="product-card-item" href="/2200/ol-hb-fc/"
+     data-image="0"
+     data-stock="0"
+     data-price="120.0"
+     data-sold="1796317208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OL HB FC" loading="lazy">
     
@@ -4072,7 +4978,12 @@
   
   
   
-  <a class="product-card-item" href="/220/flasica-za-vodu-al/">
+  
+  <a class="product-card-item" href="/220/flasica-za-vodu-al/"
+     data-image="0"
+     data-stock="0"
+     data-price="499.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FLAŠICA ZA VODU AL" loading="lazy">
     
@@ -4095,7 +5006,12 @@
   
   
   
-  <a class="product-card-item" href="/2195/trougao-wimbo/">
+  
+  <a class="product-card-item" href="/2195/trougao-wimbo/"
+     data-image="0"
+     data-stock="1"
+     data-price="115.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TROUGAO WIMBO" loading="lazy">
     
@@ -4119,7 +5035,12 @@
   
   
   
-  <a class="product-card-item" href="/2187/to-connect-0-5/">
+  
+  <a class="product-card-item" href="/2187/to-connect-0-5/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TO CONNECT 0,5" loading="lazy">
     
@@ -4140,7 +5061,12 @@
   
   
   
-  <a class="product-card-item" href="/2186/tempera-brillio/">
+  
+  <a class="product-card-item" href="/2186/tempera-brillio/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEMPERA BRILLIO" loading="lazy">
     
@@ -4164,7 +5090,12 @@
   
   
   
-  <a class="product-card-item" href="/2168/mine-0-7-sc/">
+  
+  <a class="product-card-item" href="/2168/mine-0-7-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2168/mine-0-7-sc-1.jpg" alt="MINE 0,7 SC" loading="lazy">
     
@@ -4188,7 +5119,12 @@
   
   
   
-  <a class="product-card-item" href="/2164/cetkica-pl-14/">
+  
+  <a class="product-card-item" href="/2164/cetkica-pl-14/"
+     data-image="0"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-14" loading="lazy">
     
@@ -4212,7 +5148,12 @@
   
   
   
-  <a class="product-card-item" href="/2125/racunaljka-pvc/">
+  
+  <a class="product-card-item" href="/2125/racunaljka-pvc/"
+     data-image="1"
+     data-stock="1"
+     data-price="430.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2125/racunaljka-pvc-1.jpg" alt="RAČUNALJKA PVC" loading="lazy">
     
@@ -4236,7 +5177,12 @@
   
   
   
-  <a class="product-card-item" href="/2119/to-mars-0-5/">
+  
+  <a class="product-card-item" href="/2119/to-mars-0-5/"
+     data-image="0"
+     data-stock="1"
+     data-price="240.0"
+     data-sold="1795168808">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TO MARS 0,5" loading="lazy">
     
@@ -4260,7 +5206,12 @@
   
   
   
-  <a class="product-card-item" href="/2114/gumica-sc/">
+  
+  <a class="product-card-item" href="/2114/gumica-sc/"
+     data-image="0"
+     data-stock="0"
+     data-price="20.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GUMICA SC" loading="lazy">
     
@@ -4283,7 +5234,12 @@
   
   
   
-  <a class="product-card-item" href="/2107/vodene-boje-1-12-sc/">
+  
+  <a class="product-card-item" href="/2107/vodene-boje-1-12-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="225.0"
+     data-sold="1795014008">
     
       <img class="product-card-img" src="/assets/images/2107/vodene-boje-1-12-sc-1.jpg" alt="VODENE BOJE 1/12 SC" loading="lazy">
     
@@ -4307,7 +5263,12 @@
   
   
   
-  <a class="product-card-item" href="/2105/drvena-boja-maped-12-12/">
+  
+  <a class="product-card-item" href="/2105/drvena-boja-maped-12-12/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DRVENA BOJA MAPED 12+12" loading="lazy">
     
@@ -4328,7 +5289,12 @@
   
   
   
-  <a class="product-card-item" href="/2104/hamer-a-4-boja/">
+  
+  <a class="product-card-item" href="/2104/hamer-a-4-boja/"
+     data-image="0"
+     data-stock="1"
+     data-price="20.0"
+     data-sold="1794214808">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HAMER A/4 BOJA" loading="lazy">
     
@@ -4352,7 +5318,12 @@
   
   
   
-  <a class="product-card-item" href="/210/gumica-b-20/">
+  
+  <a class="product-card-item" href="/210/gumica-b-20/"
+     data-image="1"
+     data-stock="1"
+     data-price="140.0"
+     data-sold="1795449608">
     
       <img class="product-card-img" src="/assets/images/210/gumica-b-20-1.jpg" alt="GUMICA B-20" loading="lazy">
     
@@ -4376,7 +5347,12 @@
   
   
   
-  <a class="product-card-item" href="/207/to-pentel-0-5/">
+  
+  <a class="product-card-item" href="/207/to-pentel-0-5/"
+     data-image="1"
+     data-stock="1"
+     data-price="125.0"
+     data-sold="1795168808">
     
       <img class="product-card-img" src="/assets/images/207/to-pentel-0-5-1.jpg" alt="TO PENTEL 0,5" loading="lazy">
     
@@ -4400,7 +5376,12 @@
   
   
   
-  <a class="product-card-item" href="/2047/muzicki-stapici/">
+  
+  <a class="product-card-item" href="/2047/muzicki-stapici/"
+     data-image="1"
+     data-stock="0"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2047/muzicki-stapici-1.jpg" alt="MUZIČKI ŠTAPIĆI" loading="lazy">
     
@@ -4423,7 +5404,12 @@
   
   
   
-  <a class="product-card-item" href="/2043/musema-za-likovno/">
+  
+  <a class="product-card-item" href="/2043/musema-za-likovno/"
+     data-image="1"
+     data-stock="1"
+     data-price="120.0"
+     data-sold="1796727608">
     
       <img class="product-card-img" src="/assets/images/2043/musema-za-likovno-1.jpg" alt="MUŠEMA ZA LIKOVNO" loading="lazy">
     
@@ -4447,7 +5433,12 @@
   
   
   
-  <a class="product-card-item" href="/2021/vostane-boje-1-12-jumbo-sc/">
+  
+  <a class="product-card-item" href="/2021/vostane-boje-1-12-jumbo-sc/"
+     data-image="0"
+     data-stock="0"
+     data-price="160.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VOŠTANE BOJE 1/12 JUMBO SC" loading="lazy">
     
@@ -4470,7 +5461,12 @@
   
   
   
-  <a class="product-card-item" href="/2017/vostane-boje-1-12/">
+  
+  <a class="product-card-item" href="/2017/vostane-boje-1-12/"
+     data-image="1"
+     data-stock="1"
+     data-price="85.0"
+     data-sold="1796727608">
     
       <img class="product-card-img" src="/assets/images/2017/vostane-boje-1-12-sc-1.jpg" alt="VOŠTANE BOJE 1/12 " loading="lazy">
     
@@ -4494,7 +5490,12 @@
   
   
   
-  <a class="product-card-item" href="/2003/blokcic-a-6-s/">
+  
+  <a class="product-card-item" href="/2003/blokcic-a-6-s/"
+     data-image="0"
+     data-stock="0"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BLOKČIĆ A/6 S" loading="lazy">
     
@@ -4517,7 +5518,12 @@
   
   
   
-  <a class="product-card-item" href="/1997/dvobojac-koh-i-noor/">
+  
+  <a class="product-card-item" href="/1997/dvobojac-koh-i-noor/"
+     data-image="0"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="1794913208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DVOBOJAC KOH-I-NOOR" loading="lazy">
     
@@ -4541,7 +5547,12 @@
   
   
   
-  <a class="product-card-item" href="/196/set-cetkica-1-6/">
+  
+  <a class="product-card-item" href="/196/set-cetkica-1-6/"
+     data-image="1"
+     data-stock="1"
+     data-price="345.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/196/set-cetkica-1-6-1.jpg" alt="SET ČETKICA 1/6" loading="lazy">
     
@@ -4565,7 +5576,12 @@
   
   
   
-  <a class="product-card-item" href="/1950/casa-za-olovke/">
+  
+  <a class="product-card-item" href="/1950/casa-za-olovke/"
+     data-image="1"
+     data-stock="1"
+     data-price="100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1950/casa-za-olovke-1.jpg" alt="ČAŠA ZA OLOVKE " loading="lazy">
     
@@ -4589,7 +5605,12 @@
   
   
   
-  <a class="product-card-item" href="/195/np-blister/">
+  
+  <a class="product-card-item" href="/195/np-blister/"
+     data-image="1"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/195/set-ho-np-hemingway-1.jpg" alt="NP BLISTER" loading="lazy">
     
@@ -4613,7 +5634,12 @@
   
   
   
-  <a class="product-card-item" href="/1947/torba-za-blok-iv/">
+  
+  <a class="product-card-item" href="/1947/torba-za-blok-iv/"
+     data-image="1"
+     data-stock="1"
+     data-price="199.0"
+     data-sold="1794985208">
     
       <img class="product-card-img" src="/assets/images/1947/torba-za-blok-iv-1.jpg" alt="TORBA ZA BLOK IV" loading="lazy">
     
@@ -4637,7 +5663,12 @@
   
   
   
-  <a class="product-card-item" href="/1936/notes-tg-lg/">
+  
+  <a class="product-card-item" href="/1936/notes-tg-lg/"
+     data-image="1"
+     data-stock="0"
+     data-price="299.0"
+     data-sold="1795860007">
     
       <img class="product-card-img" src="/assets/images/1936/notes-tg-lg-1.jpg" alt="NOTES TG/LG" loading="lazy">
     
@@ -4660,7 +5691,12 @@
   
   
   
-  <a class="product-card-item" href="/1932/casa-za-olovke-dizni/">
+  
+  <a class="product-card-item" href="/1932/casa-za-olovke-dizni/"
+     data-image="0"
+     data-stock="1"
+     data-price="250.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČAŠA ZA OLOVKE DIZNI" loading="lazy">
     
@@ -4684,7 +5720,12 @@
   
   
   
-  <a class="product-card-item" href="/1927/oto-ploca/">
+  
+  <a class="product-card-item" href="/1927/oto-ploca/"
+     data-image="1"
+     data-stock="1"
+     data-price="190.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1927/oto-ploca-1.jpg" alt="OTO PLOČA" loading="lazy">
     
@@ -4708,7 +5749,12 @@
   
   
   
-  <a class="product-card-item" href="/192/cetkica-pl-16/">
+  
+  <a class="product-card-item" href="/192/cetkica-pl-16/"
+     data-image="0"
+     data-stock="0"
+     data-price="75.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-16" loading="lazy">
     
@@ -4731,7 +5777,12 @@
   
   
   
-  <a class="product-card-item" href="/191/cestitka/">
+  
+  <a class="product-card-item" href="/191/cestitka/"
+     data-image="0"
+     data-stock="1"
+     data-price="70.0"
+     data-sold="1796745607">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČESTITKA" loading="lazy">
     
@@ -4755,7 +5806,12 @@
   
   
   
-  <a class="product-card-item" href="/190/cetkica-ak-4/">
+  
+  <a class="product-card-item" href="/190/cetkica-ak-4/"
+     data-image="0"
+     data-stock="1"
+     data-price="35.0"
+     data-sold="1795014008">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA AK-4" loading="lazy">
     
@@ -4779,7 +5835,12 @@
   
   
   
-  <a class="product-card-item" href="/1892/paleta/">
+  
+  <a class="product-card-item" href="/1892/paleta/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PALETA" loading="lazy">
     
@@ -4800,7 +5861,12 @@
   
   
   
-  <a class="product-card-item" href="/189/cetkica-pl-4/">
+  
+  <a class="product-card-item" href="/189/cetkica-pl-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-4" loading="lazy">
     
@@ -4823,7 +5889,12 @@
   
   
   
-  <a class="product-card-item" href="/1878/paleta-za-likovno/">
+  
+  <a class="product-card-item" href="/1878/paleta-za-likovno/"
+     data-image="1"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1878/paleta-za-likovno-1.jpg" alt="PALETA ZA LIKOVNO" loading="lazy">
     
@@ -4847,7 +5918,12 @@
   
   
   
-  <a class="product-card-item" href="/184/lepak-of-stick-9g/">
+  
+  <a class="product-card-item" href="/184/lepak-of-stick-9g/"
+     data-image="1"
+     data-stock="1"
+     data-price="70.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/184/lepak-of-stick-21g-1.jpg" alt="LEPAK OF STICK 9G" loading="lazy">
     
@@ -4871,7 +5947,12 @@
   
   
   
-  <a class="product-card-item" href="/182/cetkica-pl-12/">
+  
+  <a class="product-card-item" href="/182/cetkica-pl-12/"
+     data-image="0"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-12" loading="lazy">
     
@@ -4895,7 +5976,12 @@
   
   
   
-  <a class="product-card-item" href="/1809/vezbanka/">
+  
+  <a class="product-card-item" href="/1809/vezbanka/"
+     data-image="0"
+     data-stock="0"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VEŽBANKA" loading="lazy">
     
@@ -4918,7 +6004,12 @@
   
   
   
-  <a class="product-card-item" href="/1808/metalofon-skolski-srednji/">
+  
+  <a class="product-card-item" href="/1808/metalofon-skolski-srednji/"
+     data-image="0"
+     data-stock="1"
+     data-price="2750.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="METALOFON ŠKOLSKI SREDNJI" loading="lazy">
     
@@ -4942,7 +6033,12 @@
   
   
   
-  <a class="product-card-item" href="/179/to-linc-0-5/">
+  
+  <a class="product-card-item" href="/179/to-linc-0-5/"
+     data-image="1"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="1794981609">
     
       <img class="product-card-img" src="/assets/images/179/to-ah-0-5-1.jpg" alt="TO LINC 0,5" loading="lazy">
     
@@ -4966,7 +6062,12 @@
   
   
   
-  <a class="product-card-item" href="/178/hamer-b-1-beli/">
+  
+  <a class="product-card-item" href="/178/hamer-b-1-beli/"
+     data-image="0"
+     data-stock="1"
+     data-price="120.0"
+     data-sold="1796396409">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HAMER B/1 BELI" loading="lazy">
     
@@ -4990,7 +6091,12 @@
   
   
   
-  <a class="product-card-item" href="/177/hamer-b-1-boja/">
+  
+  <a class="product-card-item" href="/177/hamer-b-1-boja/"
+     data-image="1"
+     data-stock="1"
+     data-price="170.0"
+     data-sold="1796137208">
     
       <img class="product-card-img" src="/assets/images/177/hamer-b-1-boja-1.jpg" alt="HAMER B/1 BOJA" loading="lazy">
     
@@ -5014,7 +6120,12 @@
   
   
   
-  <a class="product-card-item" href="/175/hamer-a-3-beli/">
+  
+  <a class="product-card-item" href="/175/hamer-a-3-beli/"
+     data-image="0"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="1795255208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HAMER A/3 BELI" loading="lazy">
     
@@ -5038,7 +6149,12 @@
   
   
   
-  <a class="product-card-item" href="/174/milimetarski-blok-a-3/">
+  
+  <a class="product-card-item" href="/174/milimetarski-blok-a-3/"
+     data-image="1"
+     data-stock="1"
+     data-price="275.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/174/milimetarski-blok-a-3-1.jpg" alt="MILIMETARSKI BLOK A/3" loading="lazy">
     
@@ -5062,7 +6178,12 @@
   
   
   
-  <a class="product-card-item" href="/170/pero-za-tus/">
+  
+  <a class="product-card-item" href="/170/pero-za-tus/"
+     data-image="1"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="1796295609">
     
       <img class="product-card-img" src="/assets/images/170/pero-za-tus-1.jpg" alt="PERO ZA TUŠ" loading="lazy">
     
@@ -5086,7 +6207,12 @@
   
   
   
-  <a class="product-card-item" href="/162/sestar-maped-stop/">
+  
+  <a class="product-card-item" href="/162/sestar-maped-stop/"
+     data-image="1"
+     data-stock="1"
+     data-price="550.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/162/sestar-maped-stop-1.jpg" alt="ŠESTAR MAPED STOP" loading="lazy">
     
@@ -5110,7 +6236,12 @@
   
   
   
-  <a class="product-card-item" href="/16/drvena-boja-1-12-cc/">
+  
+  <a class="product-card-item" href="/16/drvena-boja-1-12-cc/"
+     data-image="1"
+     data-stock="1"
+     data-price="280.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/16/drvena-boja-1-12-cc-1.jpg" alt="DRVENA BOJA 1/12 CC" loading="lazy">
     
@@ -5134,7 +6265,12 @@
   
   
   
-  <a class="product-card-item" href="/157/np/">
+  
+  <a class="product-card-item" href="/157/np/"
+     data-image="1"
+     data-stock="0"
+     data-price="90.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/157/np-1.jpg" alt="NP" loading="lazy">
     
@@ -5157,7 +6293,12 @@
   
   
   
-  <a class="product-card-item" href="/1527/recnik-a-6-2-3-kolone/">
+  
+  <a class="product-card-item" href="/1527/recnik-a-6-2-3-kolone/"
+     data-image="1"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1527/recnik-a-6-2-3-kolone-1.jpg" alt="REČNIK A/6 2/3 KOLONE" loading="lazy">
     
@@ -5181,7 +6322,12 @@
   
   
   
-  <a class="product-card-item" href="/1517/casa-za-likovno/">
+  
+  <a class="product-card-item" href="/1517/casa-za-likovno/"
+     data-image="1"
+     data-stock="1"
+     data-price="140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1517/casa-za-likovno-1.jpg" alt="ČAŠA ZA LIKOVNO" loading="lazy">
     
@@ -5205,7 +6351,12 @@
   
   
   
-  <a class="product-card-item" href="/1500/karta-srbije/">
+  
+  <a class="product-card-item" href="/1500/karta-srbije/"
+     data-image="1"
+     data-stock="1"
+     data-price="280.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1500/karta-srbije-1.jpg" alt="KARTA SRBIJE" loading="lazy">
     
@@ -5229,7 +6380,12 @@
   
   
   
-  <a class="product-card-item" href="/15/signir-pelikan/">
+  
+  <a class="product-card-item" href="/15/signir-pelikan/"
+     data-image="0"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="1796641208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SIGNIR PELIKAN" loading="lazy">
     
@@ -5253,7 +6409,12 @@
   
   
   
-  <a class="product-card-item" href="/1496/podmetac-a-5/">
+  
+  <a class="product-card-item" href="/1496/podmetac-a-5/"
+     data-image="1"
+     data-stock="1"
+     data-price="20.0"
+     data-sold="1794222009">
     
       <img class="product-card-img" src="/assets/images/1496/podmetac-a-5-1.jpg" alt="PODMETAČ A/5" loading="lazy">
     
@@ -5277,7 +6438,12 @@
   
   
   
-  <a class="product-card-item" href="/1493/ol-hb-sky/">
+  
+  <a class="product-card-item" href="/1493/ol-hb-sky/"
+     data-image="1"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1493/ol-hb-sky-1.jpg" alt="OL HB SKY" loading="lazy">
     
@@ -5301,7 +6467,12 @@
   
   
   
-  <a class="product-card-item" href="/1486/sestar-sc/">
+  
+  <a class="product-card-item" href="/1486/sestar-sc/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ŠESTAR SC" loading="lazy">
     
@@ -5322,7 +6493,12 @@
   
   
   
-  <a class="product-card-item" href="/148/lepak-stick-10g/">
+  
+  <a class="product-card-item" href="/148/lepak-stick-10g/"
+     data-image="1"
+     data-stock="0"
+     data-price="90.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/148/lepak-stick-10g-1.jpg" alt="LEPAK STICK 10G" loading="lazy">
     
@@ -5345,7 +6521,12 @@
   
   
   
-  <a class="product-card-item" href="/147/rezac-yl-231687/">
+  
+  <a class="product-card-item" href="/147/rezac-yl-231687/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="1796054408">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="REZAČ YL 231687" loading="lazy">
     
@@ -5369,7 +6550,12 @@
   
   
   
-  <a class="product-card-item" href="/1466/segmentna-olovka/">
+  
+  <a class="product-card-item" href="/1466/segmentna-olovka/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SEGMENTNA OLOVKA" loading="lazy">
     
@@ -5390,7 +6576,12 @@
   
   
   
-  <a class="product-card-item" href="/145/sestar-sc/">
+  
+  <a class="product-card-item" href="/145/sestar-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="1796659208">
     
       <img class="product-card-img" src="/assets/images/145/sestar-sc-1.jpg" alt="ŠESTAR SC" loading="lazy">
     
@@ -5414,7 +6605,12 @@
   
   
   
-  <a class="product-card-item" href="/1435/rezac-maped-vivo/">
+  
+  <a class="product-card-item" href="/1435/rezac-maped-vivo/"
+     data-image="0"
+     data-stock="0"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="REZAČ MAPED VIVO" loading="lazy">
     
@@ -5437,7 +6633,12 @@
   
   
   
-  <a class="product-card-item" href="/143/tempera-42ml/">
+  
+  <a class="product-card-item" href="/143/tempera-42ml/"
+     data-image="1"
+     data-stock="1"
+     data-price="210.0"
+     data-sold="1796716808">
     
       <img class="product-card-img" src="/assets/images/143/tempera-42ml-1.jpg" alt="TEMPERA 42ML" loading="lazy">
     
@@ -5461,7 +6662,12 @@
   
   
   
-  <a class="product-card-item" href="/142/rezac-maped-mini-boogy/">
+  
+  <a class="product-card-item" href="/142/rezac-maped-mini-boogy/"
+     data-image="1"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="1796054408">
     
       <img class="product-card-img" src="/assets/images/142/rezac-maped-mini-boogy-1.jpg" alt="REZAČ MAPED MINI BOOGY" loading="lazy">
     
@@ -5485,7 +6691,12 @@
   
   
   
-  <a class="product-card-item" href="/1414/blokcic/">
+  
+  <a class="product-card-item" href="/1414/blokcic/"
+     data-image="1"
+     data-stock="1"
+     data-price="135.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1414/blokcic-1.jpg" alt="BLOKČIĆ" loading="lazy">
     
@@ -5509,7 +6720,12 @@
   
   
   
-  <a class="product-card-item" href="/141/rezac-pvc/">
+  
+  <a class="product-card-item" href="/141/rezac-pvc/"
+     data-image="1"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/141/rezac-pvc-1.jpg" alt="REZAČ PVC" loading="lazy">
     
@@ -5533,7 +6749,12 @@
   
   
   
-  <a class="product-card-item" href="/1403/raspored-casova/">
+  
+  <a class="product-card-item" href="/1403/raspored-casova/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="1794222009">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RASPORED ČASOVA" loading="lazy">
     
@@ -5557,7 +6778,12 @@
   
   
   
-  <a class="product-card-item" href="/14/podmetac-a-4/">
+  
+  <a class="product-card-item" href="/14/podmetac-a-4/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="1795194008">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PODMETAČ A/4" loading="lazy">
     
@@ -5581,7 +6807,12 @@
   
   
   
-  <a class="product-card-item" href="/1390/cetkica-pl-14/">
+  
+  <a class="product-card-item" href="/1390/cetkica-pl-14/"
+     data-image="0"
+     data-stock="0"
+     data-price="90.0"
+     data-sold="1795449608">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-14" loading="lazy">
     
@@ -5604,7 +6835,12 @@
   
   
   
-  <a class="product-card-item" href="/139/mine-2mm/">
+  
+  <a class="product-card-item" href="/139/mine-2mm/"
+     data-image="1"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/139/mine-2mm-1.jpg" alt="MINE 2MM" loading="lazy">
     
@@ -5628,7 +6864,12 @@
   
   
   
-  <a class="product-card-item" href="/1385/cetkica-pl-8/">
+  
+  <a class="product-card-item" href="/1385/cetkica-pl-8/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA PL-8" loading="lazy">
     
@@ -5649,7 +6890,12 @@
   
   
   
-  <a class="product-card-item" href="/138/gumica-softy-mini/">
+  
+  <a class="product-card-item" href="/138/gumica-softy-mini/"
+     data-image="1"
+     data-stock="1"
+     data-price="45.0"
+     data-sold="1796299208">
     
       <img class="product-card-img" src="/assets/images/138/gumica-softy-mini-1.jpg" alt="GUMICA SOFTY MINI" loading="lazy">
     
@@ -5673,7 +6919,12 @@
   
   
   
-  <a class="product-card-item" href="/137/segmentna-olovka/">
+  
+  <a class="product-card-item" href="/137/segmentna-olovka/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SEGMENTNA OLOVKA" loading="lazy">
     
@@ -5697,7 +6948,12 @@
   
   
   
-  <a class="product-card-item" href="/135/gumica-stabilo/">
+  
+  <a class="product-card-item" href="/135/gumica-stabilo/"
+     data-image="0"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GUMICA STABILO" loading="lazy">
     
@@ -5721,7 +6977,12 @@
   
   
   
-  <a class="product-card-item" href="/1348/uvijac-b5/">
+  
+  <a class="product-card-item" href="/1348/uvijac-b5/"
+     data-image="0"
+     data-stock="0"
+     data-price="50.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UVIJAČ B5+" loading="lazy">
     
@@ -5744,7 +7005,12 @@
   
   
   
-  <a class="product-card-item" href="/134/gumica-of/">
+  
+  <a class="product-card-item" href="/134/gumica-of/"
+     data-image="1"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/134/gumica-of-1.jpg" alt="GUMICA OF" loading="lazy">
     
@@ -5768,7 +7034,12 @@
   
   
   
-  <a class="product-card-item" href="/1338/flomasteri-1-12-jumbo/">
+  
+  <a class="product-card-item" href="/1338/flomasteri-1-12-jumbo/"
+     data-image="1"
+     data-stock="1"
+     data-price="280.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1338/flomasteri-1-12-jumbo-1.jpg" alt="FLOMASTERI 1/12 JUMBO" loading="lazy">
     
@@ -5792,7 +7063,12 @@
   
   
   
-  <a class="product-card-item" href="/133/gumica-of-228/">
+  
+  <a class="product-card-item" href="/133/gumica-of-228/"
+     data-image="1"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/133/gumica-sc-319-1.jpg" alt="GUMICA OF 228" loading="lazy">
     
@@ -5816,7 +7092,12 @@
   
   
   
-  <a class="product-card-item" href="/132/gumica-softy/">
+  
+  <a class="product-card-item" href="/132/gumica-softy/"
+     data-image="1"
+     data-stock="1"
+     data-price="95.0"
+     data-sold="1796202009">
     
       <img class="product-card-img" src="/assets/images/132/gumica-softy-1.jpg" alt="GUMICA SOFTY" loading="lazy">
     
@@ -5840,7 +7121,12 @@
   
   
   
-  <a class="product-card-item" href="/1318/lenjir-30cm/">
+  
+  <a class="product-card-item" href="/1318/lenjir-30cm/"
+     data-image="0"
+     data-stock="0"
+     data-price="880.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LENJIR 30CM" loading="lazy">
     
@@ -5863,7 +7149,12 @@
   
   
   
-  <a class="product-card-item" href="/1307/sestar-maped/">
+  
+  <a class="product-card-item" href="/1307/sestar-maped/"
+     data-image="0"
+     data-stock="0"
+     data-price="410.0"
+     data-sold="1794913208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ŠESTAR MAPED" loading="lazy">
     
@@ -5886,7 +7177,12 @@
   
   
   
-  <a class="product-card-item" href="/130/prvarica/">
+  
+  <a class="product-card-item" href="/130/prvarica/"
+     data-image="0"
+     data-stock="0"
+     data-price="190.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PRVARICA" loading="lazy">
     
@@ -5909,7 +7205,12 @@
   
   
   
-  <a class="product-card-item" href="/1296/flasica-za-vodu-urban/">
+  
+  <a class="product-card-item" href="/1296/flasica-za-vodu-urban/"
+     data-image="1"
+     data-stock="1"
+     data-price="895.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1296/flasica-za-vodu-urban-1.jpg" alt="FLAŠICA ZA VODU URBAN" loading="lazy">
     
@@ -5933,7 +7234,12 @@
   
   
   
-  <a class="product-card-item" href="/1285/notaton-dvoredni/">
+  
+  <a class="product-card-item" href="/1285/notaton-dvoredni/"
+     data-image="0"
+     data-stock="1"
+     data-price="4780.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NOTATON DVOREDNI" loading="lazy">
     
@@ -5957,7 +7263,12 @@
   
   
   
-  <a class="product-card-item" href="/127/mine-0-5-hb-b-2b-sc/">
+  
+  <a class="product-card-item" href="/127/mine-0-5-hb-b-2b-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/127/mine-0-5-hb-b-2b-sc-1.jpg" alt="MINE 0,5 HB/B/2B SC" loading="lazy">
     
@@ -5981,7 +7292,12 @@
   
   
   
-  <a class="product-card-item" href="/1265/sestar-sc/">
+  
+  <a class="product-card-item" href="/1265/sestar-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="85.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1265/sestar-sc-1.jpg" alt="ŠESTAR SC" loading="lazy">
     
@@ -6005,7 +7321,12 @@
   
   
   
-  <a class="product-card-item" href="/1264/sestar-sc-profi/">
+  
+  <a class="product-card-item" href="/1264/sestar-sc-profi/"
+     data-image="0"
+     data-stock="0"
+     data-price="510.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ŠESTAR SC PROFI" loading="lazy">
     
@@ -6028,7 +7349,12 @@
   
   
   
-  <a class="product-card-item" href="/1251/testerice-1-12/">
+  
+  <a class="product-card-item" href="/1251/testerice-1-12/"
+     data-image="1"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1251/testerice-1-12-1.jpg" alt="TESTERICE 1/12" loading="lazy">
     
@@ -6052,7 +7378,12 @@
   
   
   
-  <a class="product-card-item" href="/125/mine-0-5-hb-kohinoor/">
+  
+  <a class="product-card-item" href="/125/mine-0-5-hb-kohinoor/"
+     data-image="0"
+     data-stock="0"
+     data-price="55.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MINE 0,5 HB KOHINOOR" loading="lazy">
     
@@ -6075,7 +7406,12 @@
   
   
   
-  <a class="product-card-item" href="/1244/drvena-boja-magic-1-1/">
+  
+  <a class="product-card-item" href="/1244/drvena-boja-magic-1-1/"
+     data-image="0"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DRVENA BOJA MAGIC 1/1" loading="lazy">
     
@@ -6099,7 +7435,12 @@
   
   
   
-  <a class="product-card-item" href="/1242/to-0-7-maped/">
+  
+  <a class="product-card-item" href="/1242/to-0-7-maped/"
+     data-image="1"
+     data-stock="1"
+     data-price="95.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1242/to-0-7-maped-1.jpg" alt="TO 0,7 MAPED" loading="lazy">
     
@@ -6123,7 +7464,12 @@
   
   
   
-  <a class="product-card-item" href="/124/mine-0-7-hb-stabilo/">
+  
+  <a class="product-card-item" href="/124/mine-0-7-hb-stabilo/"
+     data-image="0"
+     data-stock="0"
+     data-price="140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MINE 0,7 HB STABILO" loading="lazy">
     
@@ -6146,7 +7492,12 @@
   
   
   
-  <a class="product-card-item" href="/123/mine-0-5-hb-stabilo-duple/">
+  
+  <a class="product-card-item" href="/123/mine-0-5-hb-stabilo-duple/"
+     data-image="1"
+     data-stock="0"
+     data-price="120.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/123/mine-0-5-hb-stabilo-duple-1.jpg" alt="MINE 0,5 HB STABILO DUPLE" loading="lazy">
     
@@ -6169,7 +7520,12 @@
   
   
   
-  <a class="product-card-item" href="/121/mine-0-5-stabilo-duple/">
+  
+  <a class="product-card-item" href="/121/mine-0-5-stabilo-duple/"
+     data-image="1"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="1796727608">
     
       <img class="product-card-img" src="/assets/images/121/mine-0-5-staedtler-1.jpg" alt="MINE 0,5 STABILO DUPLE" loading="lazy">
     
@@ -6193,7 +7549,12 @@
   
   
   
-  <a class="product-card-item" href="/1206/gumica-of/">
+  
+  <a class="product-card-item" href="/1206/gumica-of/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GUMICA OF" loading="lazy">
     
@@ -6214,7 +7575,12 @@
   
   
   
-  <a class="product-card-item" href="/1205/start-ram/">
+  
+  <a class="product-card-item" href="/1205/start-ram/"
+     data-image="0"
+     data-stock="1"
+     data-price="540.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="START RAM" loading="lazy">
     
@@ -6238,7 +7604,12 @@
   
   
   
-  <a class="product-card-item" href="/1200/skicen-blok/">
+  
+  <a class="product-card-item" href="/1200/skicen-blok/"
+     data-image="1"
+     data-stock="1"
+     data-price="70.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1200/skicen-blok-1.jpg" alt="SKICEN BLOK" loading="lazy">
     
@@ -6262,7 +7633,12 @@
   
   
   
-  <a class="product-card-item" href="/1196/gumica-sc/">
+  
+  <a class="product-card-item" href="/1196/gumica-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="75.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1196/gumica-sc-1.jpg" alt="GUMICA SC" loading="lazy">
     
@@ -6286,7 +7662,12 @@
   
   
   
-  <a class="product-card-item" href="/1187/tempera-u-sticku-pastel-1-10/">
+  
+  <a class="product-card-item" href="/1187/tempera-u-sticku-pastel-1-10/"
+     data-image="0"
+     data-stock="1"
+     data-price="750.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEMPERA U STICKU PASTEL 1/10" loading="lazy">
     
@@ -6310,7 +7691,12 @@
   
   
   
-  <a class="product-card-item" href="/1176/lepak-tecni-of/">
+  
+  <a class="product-card-item" href="/1176/lepak-tecni-of/"
+     data-image="0"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="1795449608">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LEPAK TEČNI OF" loading="lazy">
     
@@ -6334,7 +7720,12 @@
   
   
   
-  <a class="product-card-item" href="/1172/ho-rotring-0-5/">
+  
+  <a class="product-card-item" href="/1172/ho-rotring-0-5/"
+     data-image="1"
+     data-stock="1"
+     data-price="199.0"
+     data-sold="1796634009">
     
       <img class="product-card-img" src="/assets/images/1172/ho-rotring-0-5-1.jpg" alt="HO ROTRING 0,5" loading="lazy">
     
@@ -6358,7 +7749,12 @@
   
   
   
-  <a class="product-card-item" href="/1163/trougao-pvc-60/">
+  
+  <a class="product-card-item" href="/1163/trougao-pvc-60/"
+     data-image="1"
+     data-stock="1"
+     data-price="55.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1163/trougao-pvc-60-1.jpg" alt="TROUGAO PVC 60" loading="lazy">
     
@@ -6382,7 +7778,12 @@
   
   
   
-  <a class="product-card-item" href="/1162/trougao-pvc-45/">
+  
+  <a class="product-card-item" href="/1162/trougao-pvc-45/"
+     data-image="0"
+     data-stock="0"
+     data-price="55.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TROUGAO PVC 45" loading="lazy">
     
@@ -6405,7 +7806,12 @@
   
   
   
-  <a class="product-card-item" href="/115/ol-hb-art/">
+  
+  <a class="product-card-item" href="/115/ol-hb-art/"
+     data-image="1"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="1796317208">
     
       <img class="product-card-img" src="/assets/images/115/ol-hb-art-1.jpg" alt="OL HB ART" loading="lazy">
     
@@ -6429,7 +7835,12 @@
   
   
   
-  <a class="product-card-item" href="/112/set-cetkica-1-6/">
+  
+  <a class="product-card-item" href="/112/set-cetkica-1-6/"
+     data-image="0"
+     data-stock="1"
+     data-price="360.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SET ČETKICA 1/6" loading="lazy">
     
@@ -6453,7 +7864,12 @@
   
   
   
-  <a class="product-card-item" href="/111/ol-aero/">
+  
+  <a class="product-card-item" href="/111/ol-aero/"
+     data-image="1"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="1796317208">
     
       <img class="product-card-img" src="/assets/images/111/ol-aero-1.jpg" alt="OL AERO" loading="lazy">
     
@@ -6477,7 +7893,12 @@
   
   
   
-  <a class="product-card-item" href="/1095/cetkica-ak-2/">
+  
+  <a class="product-card-item" href="/1095/cetkica-ak-2/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČETKICA AK-2" loading="lazy">
     
@@ -6501,7 +7922,12 @@
   
   
   
-  <a class="product-card-item" href="/1091/nalepnice-za-sveske/">
+  
+  <a class="product-card-item" href="/1091/nalepnice-za-sveske/"
+     data-image="1"
+     data-stock="1"
+     data-price="45.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1091/nalepnice-za-sveske-1.jpg" alt="NALEPNICE ZA SVESKE" loading="lazy">
     
@@ -6525,7 +7951,12 @@
   
   
   
-  <a class="product-card-item" href="/109/ol-crvena-plava-kohinoor/">
+  
+  <a class="product-card-item" href="/109/ol-crvena-plava-kohinoor/"
+     data-image="1"
+     data-stock="1"
+     data-price="65.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/109/ol-crvena-plava-kohinoor-1.jpg" alt="OL CRVENA/PLAVA KOHINOOR" loading="lazy">
     
@@ -6549,7 +7980,12 @@
   
   
   
-  <a class="product-card-item" href="/1089/kreda-za-tekstil-bela-1-1/">
+  
+  <a class="product-card-item" href="/1089/kreda-za-tekstil-bela-1-1/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KREDA ZA TEKSTIL BELA 1/1" loading="lazy">
     
@@ -6573,7 +8009,12 @@
   
   
   
-  <a class="product-card-item" href="/1088/mine-0-5-hb-maped/">
+  
+  <a class="product-card-item" href="/1088/mine-0-5-hb-maped/"
+     data-image="1"
+     data-stock="0"
+     data-price="90.0"
+     data-sold="1795168808">
     
       <img class="product-card-img" src="/assets/images/1088/mine-0-5-hb-maped-1.jpg" alt="MINE 0,5 HB MAPED" loading="lazy">
     
@@ -6596,7 +8037,12 @@
   
   
   
-  <a class="product-card-item" href="/1083/mine-za-sestar-2mm/">
+  
+  <a class="product-card-item" href="/1083/mine-za-sestar-2mm/"
+     data-image="0"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="1796317208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MINE ZA ŠESTAR 2MM" loading="lazy">
     
@@ -6620,7 +8066,12 @@
   
   
   
-  <a class="product-card-item" href="/1073/lenjir-flexy-30cm/">
+  
+  <a class="product-card-item" href="/1073/lenjir-flexy-30cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1073/lenjir-flexy-30cm-1.jpg" alt="LENJIR FLEXY 30CM" loading="lazy">
     
@@ -6644,7 +8095,12 @@
   
   
   
-  <a class="product-card-item" href="/107/ol-b-h-kohinoor/">
+  
+  <a class="product-card-item" href="/107/ol-b-h-kohinoor/"
+     data-image="1"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="1795255208">
     
       <img class="product-card-img" src="/assets/images/107/ol-b-h-kohinoor-1.jpg" alt="OL B-H KOHINOOR" loading="lazy">
     
@@ -6668,7 +8124,12 @@
   
   
   
-  <a class="product-card-item" href="/104/to-0-5-ek/">
+  
+  <a class="product-card-item" href="/104/to-0-5-ek/"
+     data-image="1"
+     data-stock="1"
+     data-price="70.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/104/to-0-5-ek-1.jpg" alt="TO 0,5 EK" loading="lazy">
     
@@ -6692,7 +8153,12 @@
   
   
   
-  <a class="product-card-item" href="/1035/to-0-5-ek-45023/">
+  
+  <a class="product-card-item" href="/1035/to-0-5-ek-45023/"
+     data-image="1"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1035/to-0-5-ek-45023-1.jpg" alt="TO 0,5 EK-45023" loading="lazy">
     
@@ -6716,7 +8182,12 @@
   
   
   
-  <a class="product-card-item" href="/103/ol-hb-sc/">
+  
+  <a class="product-card-item" href="/103/ol-hb-sc/"
+     data-image="0"
+     data-stock="0"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OL HB SC" loading="lazy">
     
@@ -6739,7 +8210,12 @@
   
   
   
-  <a class="product-card-item" href="/1018/set-drvenih-bojica-painter/">
+  
+  <a class="product-card-item" href="/1018/set-drvenih-bojica-painter/"
+     data-image="0"
+     data-stock="0"
+     data-price="299.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SET DRVENIH BOJICA PAINTER" loading="lazy">
     
@@ -6762,7 +8238,12 @@
   
   
   
-  <a class="product-card-item" href="/1012/set-lenjira-flex-1-4/">
+  
+  <a class="product-card-item" href="/1012/set-lenjira-flex-1-4/"
+     data-image="1"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1012/set-lenjira-flex-1-4-1.jpg" alt="SET LENJIRA FLEX 1/4" loading="lazy">
     
@@ -6786,7 +8267,12 @@
   
   
   
-  <a class="product-card-item" href="/1003/ol-hb-peps-gumica/">
+  
+  <a class="product-card-item" href="/1003/ol-hb-peps-gumica/"
+     data-image="1"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="1795863608">
     
       <img class="product-card-img" src="/assets/images/1003/ol-hb-peps-gumica-1.jpg" alt="OL HB PEPS GUMICA" loading="lazy">
     
@@ -6809,6 +8295,76 @@
   </a>
   
 </div>
+<p class="category-empty" data-category-empty hidden>Nema artikala koji odgovaraju izabranim filterima.</p>
+
+<script>
+(function () {
+  var form = document.querySelector("[data-category-toolbar]");
+  var grid = document.querySelector("[data-product-grid]");
+  if (!form || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card-item"));
+  var count = document.querySelector("[data-category-count]");
+  var empty = document.querySelector("[data-category-empty]");
+  var tabs = document.querySelectorAll("[data-category-tab]");
+  cards.forEach(function (card, index) { card.dataset.index = index; });
+
+  function num(card, key, fallback) {
+    var value = parseFloat(card.dataset[key]);
+    return isNaN(value) ? fallback : value;
+  }
+
+  function readState() {
+    var params = new URLSearchParams(window.location.search);
+    form.slika.checked = params.get("slika") === "1";
+    form.stanje.checked = params.get("stanje") === "1";
+    form.sort.value = params.get("sort") || "";
+    if (form.sort.selectedIndex < 0) form.sort.value = "";
+  }
+
+  function queryString() {
+    var params = new URLSearchParams();
+    if (form.slika.checked) params.set("slika", "1");
+    if (form.stanje.checked) params.set("stanje", "1");
+    if (form.sort.value) params.set("sort", form.sort.value);
+    var query = params.toString();
+    return query ? "?" + query : "";
+  }
+
+  function apply() {
+    var sort = form.sort.value;
+    var sorted = cards.slice().sort(function (a, b) {
+      if (sort === "cena") return num(a, "price", Infinity) - num(b, "price", Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "cena-desc") return num(b, "price", -Infinity) - num(a, "price", -Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "prodato") return num(b, "sold", 0) - num(a, "sold", 0) || a.dataset.index - b.dataset.index;
+      return a.dataset.index - b.dataset.index;
+    });
+
+    var visible = 0;
+    sorted.forEach(function (card) {
+      var show = (!form.slika.checked || card.dataset.image === "1") &&
+                 (!form.stanje.checked || card.dataset.stock === "1");
+      card.hidden = !show;
+      if (show) visible += 1;
+      grid.appendChild(card);
+    });
+
+    if (count) count.textContent = visible + " od " + cards.length + " artikala";
+    if (empty) empty.hidden = visible > 0 || cards.length === 0;
+
+    var query = queryString();
+    history.replaceState(null, "", window.location.pathname + query + window.location.hash);
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.search = query;
+    });
+  }
+
+  readState();
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  apply();
+})();
+</script>
 
   </div>
 

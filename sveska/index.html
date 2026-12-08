@@ -230,7 +230,59 @@
   </header>
 
   <div class="post-content">
-    
+    <nav aria-label="Kategorije">
+  <ul class="category-tabs"><li>
+      <a href="/baloni/" data-category-tab>
+        Baloni <small>72</small>
+      </a>
+    </li><li>
+      <a href="/kancelarijski_materijal/" data-category-tab>
+        Kancelarijski materijal <small>423</small>
+      </a>
+    </li><li>
+      <a href="/komision/" data-category-tab>
+        Komision <small>2262</small>
+      </a>
+    </li><li>
+      <a href="/nakit/" data-category-tab>
+        Nakit <small>18</small>
+      </a>
+    </li><li>
+      <a href="/ostalo/" data-category-tab>
+        Ostalo <small>308</small>
+      </a>
+    </li><li>
+      <a href="/poslovne_knjige/" data-category-tab>
+        Poslovne knjige <small>66</small>
+      </a>
+    </li><li>
+      <a href="/rancevi_i_peratonice/" data-category-tab>
+        Rančevi i peratonice <small>59</small>
+      </a>
+    </li><li>
+      <a href="/skolski_pribor/" data-category-tab>
+        Školski pribor <small>274</small>
+      </a>
+    </li><li>
+      <a href="/sveska/" data-category-tab aria-current="page">
+        Sveska <small>31</small>
+      </a>
+    </li><li>
+      <a href="/udzbenici/" data-category-tab>
+        Udžbenici <small>343</small>
+      </a>
+    </li><li>
+      <a href="/ukrasni_papiri_i_kese/" data-category-tab>
+        Ukrasni papiri i kese <small>29</small>
+      </a>
+    </li><li>
+      <a href="/usluga/" data-category-tab>
+        Usluga <small>10</small>
+      </a>
+    </li></ul>
+</nav>
+
+
 
 
 <style>
@@ -311,15 +363,84 @@
     gap: 0.3rem;
     white-space: nowrap;
   }
+  .category-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+    border-bottom: 1px solid #e0e0e0;
+    scrollbar-width: thin;
+  }
+  .category-tabs li { margin: 0; flex-shrink: 0; }
+  .category-tabs a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    color: #333;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+  }
+  .category-tabs a:hover { border-color: #b9a46a; text-decoration: none; }
+  .category-tabs a[aria-current="page"] {
+    border-color: #292929;
+    background: #292929;
+    color: #fff;
+  }
+  .category-tabs small { color: inherit; opacity: 0.6; font-size: 0.72rem; }
+  .category-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .category-toolbar label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .category-toolbar select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  .category-count { margin-left: auto; color: #888; font-size: 0.8rem; }
+  .product-card-item[hidden] { display: none; }
+  .category-empty { margin-top: 1.5rem; color: #666; }
 </style>
 
-<div class="product-grid">
+<form class="category-toolbar" data-category-toolbar>
+  <label><input type="checkbox" name="slika" value="1"> Sa slikom</label>
+  <label><input type="checkbox" name="stanje" value="1"> Na stanju</label>
+  <label>
+    Redosled:
+    <select name="sort">
+      <option value="">Podrazumevano</option>
+      <option value="cena">Cena: od najniže</option>
+      <option value="cena-desc">Cena: od najviše</option>
+      <option value="prodato">Nedavno kupljeno</option>
+    </select>
+  </label>
+  <span class="category-count" data-category-count aria-live="polite"></span>
+</form>
+
+<div class="product-grid" data-product-grid>
   
   
   
   
   
-  <a class="product-card-item" href="/996/sveska-a-4-300l-tp/">
+  <a class="product-card-item" href="/996/sveska-a-4-300l-tp/"
+     data-image="1"
+     data-stock="0"
+     data-price="1050.0"
+     data-sold="1796634009">
     
       <img class="product-card-img" src="/assets/images/996/sveska-a-4-300l-tp-1.jpg" alt="SVESKA A/4 300L TP" loading="lazy">
     
@@ -342,7 +463,12 @@
   
   
   
-  <a class="product-card-item" href="/522/sveska-a-6/">
+  
+  <a class="product-card-item" href="/522/sveska-a-6/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/6" loading="lazy">
     
@@ -363,7 +489,12 @@
   
   
   
-  <a class="product-card-item" href="/498/sveska-a-4-sc/">
+  
+  <a class="product-card-item" href="/498/sveska-a-4-sc/"
+     data-image="0"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 SC" loading="lazy">
     
@@ -387,7 +518,12 @@
   
   
   
-  <a class="product-card-item" href="/496/sveska-a-5-200l/">
+  
+  <a class="product-card-item" href="/496/sveska-a-5-200l/"
+     data-image="0"
+     data-stock="0"
+     data-price="470.0"
+     data-sold="1794211207">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/5  200L" loading="lazy">
     
@@ -410,7 +546,12 @@
   
   
   
-  <a class="product-card-item" href="/494/sveska-a-4-sc/">
+  
+  <a class="product-card-item" href="/494/sveska-a-4-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/494/sveska-a-4-sc-1.jpg" alt="SVESKA A/4 SC" loading="lazy">
     
@@ -434,7 +575,12 @@
   
   
   
-  <a class="product-card-item" href="/491/sveska-a-5-sc/">
+  
+  <a class="product-card-item" href="/491/sveska-a-5-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/491/sveska-a-5-sc-1.jpg" alt="SVESKA A/5 SC" loading="lazy">
     
@@ -458,7 +604,12 @@
   
   
   
-  <a class="product-card-item" href="/490/sveska-a-4-sp-100l/">
+  
+  <a class="product-card-item" href="/490/sveska-a-4-sp-100l/"
+     data-image="0"
+     data-stock="1"
+     data-price="390.0"
+     data-sold="1794214808">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 SP 100L" loading="lazy">
     
@@ -482,7 +633,12 @@
   
   
   
-  <a class="product-card-item" href="/49/sveska-a-4-52l/">
+  
+  <a class="product-card-item" href="/49/sveska-a-4-52l/"
+     data-image="0"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="1796745607">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 52L" loading="lazy">
     
@@ -506,7 +662,12 @@
   
   
   
-  <a class="product-card-item" href="/486/sveska-a-5-60l/">
+  
+  <a class="product-card-item" href="/486/sveska-a-5-60l/"
+     data-image="0"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="1794981609">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/5 60L" loading="lazy">
     
@@ -530,7 +691,12 @@
   
   
   
-  <a class="product-card-item" href="/48/sveska-a-5-52l/">
+  
+  <a class="product-card-item" href="/48/sveska-a-5-52l/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/5 52L" loading="lazy">
     
@@ -554,7 +720,12 @@
   
   
   
-  <a class="product-card-item" href="/3985/sveska-a4-tp-s-pero/">
+  
+  <a class="product-card-item" href="/3985/sveska-a4-tp-s-pero/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A4 TP S PERO" loading="lazy">
     
@@ -577,7 +748,12 @@
   
   
   
-  <a class="product-card-item" href="/3969/to-2mm-sc/">
+  
+  <a class="product-card-item" href="/3969/to-2mm-sc/"
+     data-image="0"
+     data-stock="1"
+     data-price="70.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TO 2MM SC" loading="lazy">
     
@@ -601,7 +777,12 @@
   
   
   
-  <a class="product-card-item" href="/3965/sveska-a5-tp/">
+  
+  <a class="product-card-item" href="/3965/sveska-a5-tp/"
+     data-image="0"
+     data-stock="1"
+     data-price="75.0"
+     data-sold="1794222009">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A5 TP" loading="lazy">
     
@@ -625,7 +806,12 @@
   
   
   
-  <a class="product-card-item" href="/39/sveska-a-4-tp-spektra/">
+  
+  <a class="product-card-item" href="/39/sveska-a-4-tp-spektra/"
+     data-image="0"
+     data-stock="1"
+     data-price="270.0"
+     data-sold="1796637609">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 TP SPEKTRA" loading="lazy">
     
@@ -649,7 +835,12 @@
   
   
   
-  <a class="product-card-item" href="/3666/sveska-a-5-sport-snupi/">
+  
+  <a class="product-card-item" href="/3666/sveska-a-5-sport-snupi/"
+     data-image="1"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="1794988808">
     
       <img class="product-card-img" src="/assets/images/3666/sveska-a-5-sport-snupi-1.jpg" alt="SVESKA A/5 SPORT/SNUPI" loading="lazy">
     
@@ -673,7 +864,12 @@
   
   
   
-  <a class="product-card-item" href="/3646/sveska-a-5-52l-latajn-m/">
+  
+  <a class="product-card-item" href="/3646/sveska-a-5-52l-latajn-m/"
+     data-image="0"
+     data-stock="1"
+     data-price="105.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/5 52L LATAJN/M" loading="lazy">
     
@@ -697,7 +893,12 @@
   
   
   
-  <a class="product-card-item" href="/2914/sveska-a-4-metalik/">
+  
+  <a class="product-card-item" href="/2914/sveska-a-4-metalik/"
+     data-image="0"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="1794985208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 METALIK" loading="lazy">
     
@@ -721,7 +922,12 @@
   
   
   
-  <a class="product-card-item" href="/27/sveska-a-4-tp/">
+  
+  <a class="product-card-item" href="/27/sveska-a-4-tp/"
+     data-image="1"
+     data-stock="1"
+     data-price="320.0"
+     data-sold="1795712408">
     
       <img class="product-card-img" src="/assets/images/27/sveska-a-4-tp-1.jpg" alt="SVESKA A/4 TP" loading="lazy">
     
@@ -745,7 +951,12 @@
   
   
   
-  <a class="product-card-item" href="/25/sveska-a-4-60l/">
+  
+  <a class="product-card-item" href="/25/sveska-a-4-60l/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 60L" loading="lazy">
     
@@ -769,7 +980,12 @@
   
   
   
-  <a class="product-card-item" href="/2127/sveska-a-4-s/">
+  
+  <a class="product-card-item" href="/2127/sveska-a-4-s/"
+     data-image="0"
+     data-stock="0"
+     data-price="320.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 S" loading="lazy">
     
@@ -792,7 +1008,12 @@
   
   
   
-  <a class="product-card-item" href="/2102/sveska-a-4-s/">
+  
+  <a class="product-card-item" href="/2102/sveska-a-4-s/"
+     data-image="0"
+     data-stock="0"
+     data-price="310.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 S" loading="lazy">
     
@@ -815,7 +1036,12 @@
   
   
   
-  <a class="product-card-item" href="/20/sveska-a-4-60l/">
+  
+  <a class="product-card-item" href="/20/sveska-a-4-60l/"
+     data-image="0"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="1795705208">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 60L" loading="lazy">
     
@@ -839,7 +1065,12 @@
   
   
   
-  <a class="product-card-item" href="/1986/sveska-a-6-of/">
+  
+  <a class="product-card-item" href="/1986/sveska-a-6-of/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/6 OF" loading="lazy">
     
@@ -860,7 +1091,12 @@
   
   
   
-  <a class="product-card-item" href="/1803/sveska-a-4-s/">
+  
+  <a class="product-card-item" href="/1803/sveska-a-4-s/"
+     data-image="0"
+     data-stock="1"
+     data-price="290.0"
+     data-sold="1796745607">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 S" loading="lazy">
     
@@ -884,7 +1120,12 @@
   
   
   
-  <a class="product-card-item" href="/18/sveska-a-4-200l/">
+  
+  <a class="product-card-item" href="/18/sveska-a-4-200l/"
+     data-image="0"
+     data-stock="1"
+     data-price="560.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 200L" loading="lazy">
     
@@ -908,7 +1149,12 @@
   
   
   
-  <a class="product-card-item" href="/17/sveska-a-4-tp-sc/">
+  
+  <a class="product-card-item" href="/17/sveska-a-4-tp-sc/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/4 TP SC" loading="lazy">
     
@@ -932,7 +1178,12 @@
   
   
   
-  <a class="product-card-item" href="/1344/sveska-a-6-sp/">
+  
+  <a class="product-card-item" href="/1344/sveska-a-6-sp/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/6 SP" loading="lazy">
     
@@ -953,7 +1204,12 @@
   
   
   
-  <a class="product-card-item" href="/1311/sveska-a-5-s/">
+  
+  <a class="product-card-item" href="/1311/sveska-a-5-s/"
+     data-image="0"
+     data-stock="0"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/5 S" loading="lazy">
     
@@ -976,7 +1232,12 @@
   
   
   
-  <a class="product-card-item" href="/13/sveska-a-5-s/">
+  
+  <a class="product-card-item" href="/13/sveska-a-5-s/"
+     data-image="0"
+     data-stock="1"
+     data-price="160.0"
+     data-sold="1796119207">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/5 S" loading="lazy">
     
@@ -1000,7 +1261,12 @@
   
   
   
-  <a class="product-card-item" href="/12/sveska-a-5-tp-80l/">
+  
+  <a class="product-card-item" href="/12/sveska-a-5-tp-80l/"
+     data-image="0"
+     data-stock="1"
+     data-price="85.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SVESKA A/5 TP 80L" loading="lazy">
     
@@ -1024,7 +1290,12 @@
   
   
   
-  <a class="product-card-item" href="/11/sveska-a-5-tp-sc/">
+  
+  <a class="product-card-item" href="/11/sveska-a-5-tp-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="115.0"
+     data-sold="1794222009">
     
       <img class="product-card-img" src="/assets/images/11/sveska-a-5-tp-sc-1.jpg" alt="SVESKA A/5 TP SC" loading="lazy">
     
@@ -1047,6 +1318,76 @@
   </a>
   
 </div>
+<p class="category-empty" data-category-empty hidden>Nema artikala koji odgovaraju izabranim filterima.</p>
+
+<script>
+(function () {
+  var form = document.querySelector("[data-category-toolbar]");
+  var grid = document.querySelector("[data-product-grid]");
+  if (!form || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card-item"));
+  var count = document.querySelector("[data-category-count]");
+  var empty = document.querySelector("[data-category-empty]");
+  var tabs = document.querySelectorAll("[data-category-tab]");
+  cards.forEach(function (card, index) { card.dataset.index = index; });
+
+  function num(card, key, fallback) {
+    var value = parseFloat(card.dataset[key]);
+    return isNaN(value) ? fallback : value;
+  }
+
+  function readState() {
+    var params = new URLSearchParams(window.location.search);
+    form.slika.checked = params.get("slika") === "1";
+    form.stanje.checked = params.get("stanje") === "1";
+    form.sort.value = params.get("sort") || "";
+    if (form.sort.selectedIndex < 0) form.sort.value = "";
+  }
+
+  function queryString() {
+    var params = new URLSearchParams();
+    if (form.slika.checked) params.set("slika", "1");
+    if (form.stanje.checked) params.set("stanje", "1");
+    if (form.sort.value) params.set("sort", form.sort.value);
+    var query = params.toString();
+    return query ? "?" + query : "";
+  }
+
+  function apply() {
+    var sort = form.sort.value;
+    var sorted = cards.slice().sort(function (a, b) {
+      if (sort === "cena") return num(a, "price", Infinity) - num(b, "price", Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "cena-desc") return num(b, "price", -Infinity) - num(a, "price", -Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "prodato") return num(b, "sold", 0) - num(a, "sold", 0) || a.dataset.index - b.dataset.index;
+      return a.dataset.index - b.dataset.index;
+    });
+
+    var visible = 0;
+    sorted.forEach(function (card) {
+      var show = (!form.slika.checked || card.dataset.image === "1") &&
+                 (!form.stanje.checked || card.dataset.stock === "1");
+      card.hidden = !show;
+      if (show) visible += 1;
+      grid.appendChild(card);
+    });
+
+    if (count) count.textContent = visible + " od " + cards.length + " artikala";
+    if (empty) empty.hidden = visible > 0 || cards.length === 0;
+
+    var query = queryString();
+    history.replaceState(null, "", window.location.pathname + query + window.location.hash);
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.search = query;
+    });
+  }
+
+  readState();
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  apply();
+})();
+</script>
 
   </div>
 

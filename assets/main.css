@@ -791,6 +791,26 @@ body {
   margin-bottom: 1rem;
 }
 
+.recently-sold-all {
+  margin-left: auto;
+  color: #8a6d00;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.recently-sold-all:hover {
+  text-decoration: underline;
+}
+
+.recently-sold-time {
+  display: block;
+  margin-top: 0.2rem;
+  color: #847c6c;
+  font-size: 0.68rem;
+}
+
 .recently-sold-dot {
   width: 0.7rem;
   height: 0.7rem;
@@ -1159,6 +1179,78 @@ body {
   .home-category-heading {
     align-items: start;
   }
+}
+/* Prodano page */
+.sales-intro {
+  color: #5c574c;
+}
+
+.sales-day + .sales-day {
+  margin-top: 2rem;
+}
+
+.sales-day h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e0d5bd;
+  font-size: 1.2rem;
+}
+
+.sales-day h2 span {
+  color: #847c6c;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.sales-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sales-list li {
+  display: grid;
+  grid-template-columns: 3rem 44px minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.4rem 0;
+}
+
+.sales-list li + li {
+  border-top: 1px solid #eee8dc;
+}
+
+.sales-list img {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: #eeeae1;
+  object-fit: cover;
+}
+
+.sales-time {
+  color: #847c6c;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sales-title a {
+  color: inherit;
+}
+
+.sales-title small {
+  margin-left: 0.35rem;
+  color: #847c6c;
+}
+
+.sales-qty {
+  color: #5c574c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /*# sourceMappingURL=main.css.map */

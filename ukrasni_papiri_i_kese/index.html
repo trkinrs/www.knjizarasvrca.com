@@ -230,7 +230,59 @@
   </header>
 
   <div class="post-content">
-    
+    <nav aria-label="Kategorije">
+  <ul class="category-tabs"><li>
+      <a href="/baloni/" data-category-tab>
+        Baloni <small>72</small>
+      </a>
+    </li><li>
+      <a href="/kancelarijski_materijal/" data-category-tab>
+        Kancelarijski materijal <small>423</small>
+      </a>
+    </li><li>
+      <a href="/komision/" data-category-tab>
+        Komision <small>2262</small>
+      </a>
+    </li><li>
+      <a href="/nakit/" data-category-tab>
+        Nakit <small>18</small>
+      </a>
+    </li><li>
+      <a href="/ostalo/" data-category-tab>
+        Ostalo <small>308</small>
+      </a>
+    </li><li>
+      <a href="/poslovne_knjige/" data-category-tab>
+        Poslovne knjige <small>66</small>
+      </a>
+    </li><li>
+      <a href="/rancevi_i_peratonice/" data-category-tab>
+        Rančevi i peratonice <small>59</small>
+      </a>
+    </li><li>
+      <a href="/skolski_pribor/" data-category-tab>
+        Školski pribor <small>274</small>
+      </a>
+    </li><li>
+      <a href="/sveska/" data-category-tab>
+        Sveska <small>31</small>
+      </a>
+    </li><li>
+      <a href="/udzbenici/" data-category-tab>
+        Udžbenici <small>343</small>
+      </a>
+    </li><li>
+      <a href="/ukrasni_papiri_i_kese/" data-category-tab aria-current="page">
+        Ukrasni papiri i kese <small>29</small>
+      </a>
+    </li><li>
+      <a href="/usluga/" data-category-tab>
+        Usluga <small>10</small>
+      </a>
+    </li></ul>
+</nav>
+
+
 
 
 <style>
@@ -311,15 +363,84 @@
     gap: 0.3rem;
     white-space: nowrap;
   }
+  .category-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+    border-bottom: 1px solid #e0e0e0;
+    scrollbar-width: thin;
+  }
+  .category-tabs li { margin: 0; flex-shrink: 0; }
+  .category-tabs a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    color: #333;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+  }
+  .category-tabs a:hover { border-color: #b9a46a; text-decoration: none; }
+  .category-tabs a[aria-current="page"] {
+    border-color: #292929;
+    background: #292929;
+    color: #fff;
+  }
+  .category-tabs small { color: inherit; opacity: 0.6; font-size: 0.72rem; }
+  .category-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .category-toolbar label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .category-toolbar select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  .category-count { margin-left: auto; color: #888; font-size: 0.8rem; }
+  .product-card-item[hidden] { display: none; }
+  .category-empty { margin-top: 1.5rem; color: #666; }
 </style>
 
-<div class="product-grid">
+<form class="category-toolbar" data-category-toolbar>
+  <label><input type="checkbox" name="slika" value="1"> Sa slikom</label>
+  <label><input type="checkbox" name="stanje" value="1"> Na stanju</label>
+  <label>
+    Redosled:
+    <select name="sort">
+      <option value="">Podrazumevano</option>
+      <option value="cena">Cena: od najniže</option>
+      <option value="cena-desc">Cena: od najviše</option>
+      <option value="prodato">Nedavno kupljeno</option>
+    </select>
+  </label>
+  <span class="category-count" data-category-count aria-live="polite"></span>
+</form>
+
+<div class="product-grid" data-product-grid>
   
   
   
   
   
-  <a class="product-card-item" href="/937/cestitka/">
+  <a class="product-card-item" href="/937/cestitka/"
+     data-image="0"
+     data-stock="1"
+     data-price="250.0"
+     data-sold="1796720408">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ČESTITKA" loading="lazy">
     
@@ -343,7 +464,12 @@
   
   
   
-  <a class="product-card-item" href="/509/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/509/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="130.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/509/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -367,7 +493,12 @@
   
   
   
-  <a class="product-card-item" href="/451/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/451/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/451/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -391,7 +522,12 @@
   
   
   
-  <a class="product-card-item" href="/428/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/428/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="120.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/428/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -415,7 +551,12 @@
   
   
   
-  <a class="product-card-item" href="/424/ukrasna-kesa-s/">
+  
+  <a class="product-card-item" href="/424/ukrasna-kesa-s/"
+     data-image="1"
+     data-stock="1"
+     data-price="125.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/424/ukrasna-kesa-s-1.jpg" alt="UKRASNA KESA S" loading="lazy">
     
@@ -439,7 +580,12 @@
   
   
   
-  <a class="product-card-item" href="/410/ukrasni-papir-2m/">
+  
+  <a class="product-card-item" href="/410/ukrasni-papir-2m/"
+     data-image="1"
+     data-stock="1"
+     data-price="160.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/410/ukrasni-papir-2m-1.jpg" alt="UKRASNI PAPIR 2M" loading="lazy">
     
@@ -463,7 +609,12 @@
   
   
   
-  <a class="product-card-item" href="/41/uk-papir-2m/">
+  
+  <a class="product-card-item" href="/41/uk-papir-2m/"
+     data-image="1"
+     data-stock="1"
+     data-price="210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/41/uk-papir-2m-1.jpg" alt="UK PAPIR 2M" loading="lazy">
     
@@ -487,7 +638,12 @@
   
   
   
-  <a class="product-card-item" href="/389/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/389/ukrasna-kesa/"
+     data-image="0"
+     data-stock="0"
+     data-price="115.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -510,7 +666,12 @@
   
   
   
-  <a class="product-card-item" href="/3715/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/3715/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="175.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/3715/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -534,7 +695,12 @@
   
   
   
-  <a class="product-card-item" href="/2716/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/2716/ukrasna-kesa/"
+     data-image="0"
+     data-stock="1"
+     data-price="199.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -558,7 +724,12 @@
   
   
   
-  <a class="product-card-item" href="/264/ukrasna-kesa-xl/">
+  
+  <a class="product-card-item" href="/264/ukrasna-kesa-xl/"
+     data-image="0"
+     data-stock="0"
+     data-price="290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA XL" loading="lazy">
     
@@ -581,7 +752,12 @@
   
   
   
-  <a class="product-card-item" href="/263/ukrasna-kesa-m/">
+  
+  <a class="product-card-item" href="/263/ukrasna-kesa-m/"
+     data-image="1"
+     data-stock="1"
+     data-price="175.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/263/ukrasna-kesa-m-1.jpg" alt="UKRASNA KESA M" loading="lazy">
     
@@ -605,7 +781,12 @@
   
   
   
-  <a class="product-card-item" href="/260/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/260/ukrasna-kesa/"
+     data-image="0"
+     data-stock="1"
+     data-price="210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -629,7 +810,12 @@
   
   
   
-  <a class="product-card-item" href="/256/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/256/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="90.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/256/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -653,7 +839,12 @@
   
   
   
-  <a class="product-card-item" href="/255/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/255/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="115.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/255/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -677,7 +868,12 @@
   
   
   
-  <a class="product-card-item" href="/253/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/253/ukrasna-kesa/"
+     data-image="0"
+     data-stock="1"
+     data-price="140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -701,7 +897,12 @@
   
   
   
-  <a class="product-card-item" href="/252/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/252/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="175.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/252/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -725,7 +926,12 @@
   
   
   
-  <a class="product-card-item" href="/2519/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/2519/ukrasna-kesa/"
+     data-image="0"
+     data-stock="1"
+     data-price="190.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -749,7 +955,12 @@
   
   
   
-  <a class="product-card-item" href="/248/ukrasna-kesa-l/">
+  
+  <a class="product-card-item" href="/248/ukrasna-kesa-l/"
+     data-image="0"
+     data-stock="1"
+     data-price="215.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA L" loading="lazy">
     
@@ -773,7 +984,12 @@
   
   
   
-  <a class="product-card-item" href="/246/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/246/ukrasna-kesa/"
+     data-image="0"
+     data-stock="1"
+     data-price="40.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -797,7 +1013,12 @@
   
   
   
-  <a class="product-card-item" href="/245/ukrasni-papir-2m/">
+  
+  <a class="product-card-item" href="/245/ukrasni-papir-2m/"
+     data-image="1"
+     data-stock="0"
+     data-price="150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/245/ukrasni-papir-2m-1.jpg" alt="UKRASNI PAPIR 2M" loading="lazy">
     
@@ -820,7 +1041,12 @@
   
   
   
-  <a class="product-card-item" href="/244/ukrasni-papir-2m/">
+  
+  <a class="product-card-item" href="/244/ukrasni-papir-2m/"
+     data-image="0"
+     data-stock="0"
+     data-price="195.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNI PAPIR 2M" loading="lazy">
     
@@ -843,7 +1069,12 @@
   
   
   
-  <a class="product-card-item" href="/1902/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/1902/ukrasna-kesa/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -864,7 +1095,12 @@
   
   
   
-  <a class="product-card-item" href="/1887/ukrasni-papir-100-70/">
+  
+  <a class="product-card-item" href="/1887/ukrasni-papir-100-70/"
+     data-image="1"
+     data-stock="1"
+     data-price="110.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1887/ukrasni-papir-100-70-1.jpg" alt="UKRASNI PAPIR 100*70" loading="lazy">
     
@@ -888,7 +1124,12 @@
   
   
   
-  <a class="product-card-item" href="/180/ukrasni-papir-2m/">
+  
+  <a class="product-card-item" href="/180/ukrasni-papir-2m/"
+     data-image="1"
+     data-stock="1"
+     data-price="195.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/180/ukrasni-papir-2m-1.jpg" alt="UKRASNI PAPIR 2M" loading="lazy">
     
@@ -912,7 +1153,12 @@
   
   
   
-  <a class="product-card-item" href="/1793/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/1793/ukrasna-kesa/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -933,7 +1179,12 @@
   
   
   
-  <a class="product-card-item" href="/1513/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/1513/ukrasna-kesa/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="UKRASNA KESA" loading="lazy">
     
@@ -954,7 +1205,12 @@
   
   
   
-  <a class="product-card-item" href="/1297/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/1297/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="80.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1297/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -978,7 +1234,12 @@
   
   
   
-  <a class="product-card-item" href="/1290/ukrasna-kesa/">
+  
+  <a class="product-card-item" href="/1290/ukrasna-kesa/"
+     data-image="1"
+     data-stock="1"
+     data-price="65.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1290/ukrasna-kesa-1.jpg" alt="UKRASNA KESA" loading="lazy">
     
@@ -1001,6 +1262,76 @@
   </a>
   
 </div>
+<p class="category-empty" data-category-empty hidden>Nema artikala koji odgovaraju izabranim filterima.</p>
+
+<script>
+(function () {
+  var form = document.querySelector("[data-category-toolbar]");
+  var grid = document.querySelector("[data-product-grid]");
+  if (!form || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card-item"));
+  var count = document.querySelector("[data-category-count]");
+  var empty = document.querySelector("[data-category-empty]");
+  var tabs = document.querySelectorAll("[data-category-tab]");
+  cards.forEach(function (card, index) { card.dataset.index = index; });
+
+  function num(card, key, fallback) {
+    var value = parseFloat(card.dataset[key]);
+    return isNaN(value) ? fallback : value;
+  }
+
+  function readState() {
+    var params = new URLSearchParams(window.location.search);
+    form.slika.checked = params.get("slika") === "1";
+    form.stanje.checked = params.get("stanje") === "1";
+    form.sort.value = params.get("sort") || "";
+    if (form.sort.selectedIndex < 0) form.sort.value = "";
+  }
+
+  function queryString() {
+    var params = new URLSearchParams();
+    if (form.slika.checked) params.set("slika", "1");
+    if (form.stanje.checked) params.set("stanje", "1");
+    if (form.sort.value) params.set("sort", form.sort.value);
+    var query = params.toString();
+    return query ? "?" + query : "";
+  }
+
+  function apply() {
+    var sort = form.sort.value;
+    var sorted = cards.slice().sort(function (a, b) {
+      if (sort === "cena") return num(a, "price", Infinity) - num(b, "price", Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "cena-desc") return num(b, "price", -Infinity) - num(a, "price", -Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "prodato") return num(b, "sold", 0) - num(a, "sold", 0) || a.dataset.index - b.dataset.index;
+      return a.dataset.index - b.dataset.index;
+    });
+
+    var visible = 0;
+    sorted.forEach(function (card) {
+      var show = (!form.slika.checked || card.dataset.image === "1") &&
+                 (!form.stanje.checked || card.dataset.stock === "1");
+      card.hidden = !show;
+      if (show) visible += 1;
+      grid.appendChild(card);
+    });
+
+    if (count) count.textContent = visible + " od " + cards.length + " artikala";
+    if (empty) empty.hidden = visible > 0 || cards.length === 0;
+
+    var query = queryString();
+    history.replaceState(null, "", window.location.pathname + query + window.location.hash);
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.search = query;
+    });
+  }
+
+  readState();
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  apply();
+})();
+</script>
 
   </div>
 

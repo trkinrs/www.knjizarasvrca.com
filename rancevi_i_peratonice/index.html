@@ -230,7 +230,59 @@
   </header>
 
   <div class="post-content">
-    
+    <nav aria-label="Kategorije">
+  <ul class="category-tabs"><li>
+      <a href="/baloni/" data-category-tab>
+        Baloni <small>72</small>
+      </a>
+    </li><li>
+      <a href="/kancelarijski_materijal/" data-category-tab>
+        Kancelarijski materijal <small>423</small>
+      </a>
+    </li><li>
+      <a href="/komision/" data-category-tab>
+        Komision <small>2262</small>
+      </a>
+    </li><li>
+      <a href="/nakit/" data-category-tab>
+        Nakit <small>18</small>
+      </a>
+    </li><li>
+      <a href="/ostalo/" data-category-tab>
+        Ostalo <small>308</small>
+      </a>
+    </li><li>
+      <a href="/poslovne_knjige/" data-category-tab>
+        Poslovne knjige <small>66</small>
+      </a>
+    </li><li>
+      <a href="/rancevi_i_peratonice/" data-category-tab aria-current="page">
+        Rančevi i peratonice <small>59</small>
+      </a>
+    </li><li>
+      <a href="/skolski_pribor/" data-category-tab>
+        Školski pribor <small>274</small>
+      </a>
+    </li><li>
+      <a href="/sveska/" data-category-tab>
+        Sveska <small>31</small>
+      </a>
+    </li><li>
+      <a href="/udzbenici/" data-category-tab>
+        Udžbenici <small>343</small>
+      </a>
+    </li><li>
+      <a href="/ukrasni_papiri_i_kese/" data-category-tab>
+        Ukrasni papiri i kese <small>29</small>
+      </a>
+    </li><li>
+      <a href="/usluga/" data-category-tab>
+        Usluga <small>10</small>
+      </a>
+    </li></ul>
+</nav>
+
+
 
 
 <style>
@@ -311,15 +363,84 @@
     gap: 0.3rem;
     white-space: nowrap;
   }
+  .category-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+    border-bottom: 1px solid #e0e0e0;
+    scrollbar-width: thin;
+  }
+  .category-tabs li { margin: 0; flex-shrink: 0; }
+  .category-tabs a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    color: #333;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+  }
+  .category-tabs a:hover { border-color: #b9a46a; text-decoration: none; }
+  .category-tabs a[aria-current="page"] {
+    border-color: #292929;
+    background: #292929;
+    color: #fff;
+  }
+  .category-tabs small { color: inherit; opacity: 0.6; font-size: 0.72rem; }
+  .category-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .category-toolbar label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .category-toolbar select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  .category-count { margin-left: auto; color: #888; font-size: 0.8rem; }
+  .product-card-item[hidden] { display: none; }
+  .category-empty { margin-top: 1.5rem; color: #666; }
 </style>
 
-<div class="product-grid">
+<form class="category-toolbar" data-category-toolbar>
+  <label><input type="checkbox" name="slika" value="1"> Sa slikom</label>
+  <label><input type="checkbox" name="stanje" value="1"> Na stanju</label>
+  <label>
+    Redosled:
+    <select name="sort">
+      <option value="">Podrazumevano</option>
+      <option value="cena">Cena: od najniže</option>
+      <option value="cena-desc">Cena: od najviše</option>
+      <option value="prodato">Nedavno kupljeno</option>
+    </select>
+  </label>
+  <span class="category-count" data-category-count aria-live="polite"></span>
+</form>
+
+<div class="product-grid" data-product-grid>
   
   
   
   
   
-  <a class="product-card-item" href="/927/pernica-sa-usima/">
+  <a class="product-card-item" href="/927/pernica-sa-usima/"
+     data-image="0"
+     data-stock="0"
+     data-price="845.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA SA UŠIMA" loading="lazy">
     
@@ -342,7 +463,12 @@
   
   
   
-  <a class="product-card-item" href="/915/ranac-body-sc/">
+  
+  <a class="product-card-item" href="/915/ranac-body-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="979.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/915/ranac-body-sc-1.jpg" alt="RANAC BODY SC" loading="lazy">
     
@@ -366,7 +492,12 @@
   
   
   
-  <a class="product-card-item" href="/913/ranac-anatomski-sc/">
+  
+  <a class="product-card-item" href="/913/ranac-anatomski-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="3590.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/913/ranac-anatomski-sc-1.jpg" alt="RANAC ANATOMSKI SC" loading="lazy">
     
@@ -390,7 +521,12 @@
   
   
   
-  <a class="product-card-item" href="/902/ranac-pulse-baby/">
+  
+  <a class="product-card-item" href="/902/ranac-pulse-baby/"
+     data-image="0"
+     data-stock="0"
+     data-price="2685.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC PULSE BABY" loading="lazy">
     
@@ -413,7 +549,12 @@
   
   
   
-  <a class="product-card-item" href="/874/pernica-tts-puna/">
+  
+  <a class="product-card-item" href="/874/pernica-tts-puna/"
+     data-image="0"
+     data-stock="0"
+     data-price="855.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA TTS PUNA" loading="lazy">
     
@@ -436,7 +577,12 @@
   
   
   
-  <a class="product-card-item" href="/871/pernica-prazna-1-zip/">
+  
+  <a class="product-card-item" href="/871/pernica-prazna-1-zip/"
+     data-image="1"
+     data-stock="1"
+     data-price="950.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/871/pernica-1.jpg" alt="PERNICA PRAZNA 1 ZIP " loading="lazy">
     
@@ -460,7 +606,12 @@
   
   
   
-  <a class="product-card-item" href="/551/pernica-okrugla/">
+  
+  <a class="product-card-item" href="/551/pernica-okrugla/"
+     data-image="1"
+     data-stock="1"
+     data-price="650.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/551/pernica-okrugla-1.jpg" alt="PERNICA OKRUGLA" loading="lazy">
     
@@ -484,7 +635,12 @@
   
   
   
-  <a class="product-card-item" href="/488/pernica-prazna-urban-2-zipa/">
+  
+  <a class="product-card-item" href="/488/pernica-prazna-urban-2-zipa/"
+     data-image="0"
+     data-stock="0"
+     data-price="530.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA PRAZNA URBAN 2 ZIPA" loading="lazy">
     
@@ -507,7 +663,12 @@
   
   
   
-  <a class="product-card-item" href="/4238/ranac-vrtic/">
+  
+  <a class="product-card-item" href="/4238/ranac-vrtic/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC VRTIC" loading="lazy">
     
@@ -528,7 +689,12 @@
   
   
   
-  <a class="product-card-item" href="/4095/pernica-bombone/">
+  
+  <a class="product-card-item" href="/4095/pernica-bombone/"
+     data-image="1"
+     data-stock="1"
+     data-price="780.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/4095/pernica-bombone-1.jpg" alt="PERNICA BOMBONE" loading="lazy">
     
@@ -552,7 +718,12 @@
   
   
   
-  <a class="product-card-item" href="/3975/pernica-urban-1-zip/">
+  
+  <a class="product-card-item" href="/3975/pernica-urban-1-zip/"
+     data-image="1"
+     data-stock="1"
+     data-price="699.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/3975/pernica-urban-1-zip-1.jpg" alt="PERNICA URBAN 1 ZIP" loading="lazy">
     
@@ -576,7 +747,12 @@
   
   
   
-  <a class="product-card-item" href="/3852/torba-sc/">
+  
+  <a class="product-card-item" href="/3852/torba-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/3852/torba-sc-1.jpg" alt="TORBA SC" loading="lazy">
     
@@ -600,7 +776,12 @@
   
   
   
-  <a class="product-card-item" href="/3736/ranac-super/">
+  
+  <a class="product-card-item" href="/3736/ranac-super/"
+     data-image="1"
+     data-stock="1"
+     data-price="2999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/3736/ranac-super-1.jpg" alt="RANAC SUPER" loading="lazy">
     
@@ -624,7 +805,12 @@
   
   
   
-  <a class="product-card-item" href="/3732/pernica-urban-2-zipa/">
+  
+  <a class="product-card-item" href="/3732/pernica-urban-2-zipa/"
+     data-image="0"
+     data-stock="0"
+     data-price="575.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA URBAN 2 ZIPA" loading="lazy">
     
@@ -647,7 +833,12 @@
   
   
   
-  <a class="product-card-item" href="/362/pernica-trodelna-puna/">
+  
+  <a class="product-card-item" href="/362/pernica-trodelna-puna/"
+     data-image="0"
+     data-stock="1"
+     data-price="999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA TRODELNA PUNA" loading="lazy">
     
@@ -671,7 +862,12 @@
   
   
   
-  <a class="product-card-item" href="/3314/pernica-sc/">
+  
+  <a class="product-card-item" href="/3314/pernica-sc/"
+     data-image="1"
+     data-stock="0"
+     data-price="650.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/3314/pernica-sc-1.jpg" alt="PERNICA SC" loading="lazy">
     
@@ -694,7 +890,12 @@
   
   
   
-  <a class="product-card-item" href="/3312/pernica/">
+  
+  <a class="product-card-item" href="/3312/pernica/"
+     data-image="0"
+     data-stock="1"
+     data-price="499.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA" loading="lazy">
     
@@ -718,7 +919,12 @@
   
   
   
-  <a class="product-card-item" href="/3308/pernica-sljokice/">
+  
+  <a class="product-card-item" href="/3308/pernica-sljokice/"
+     data-image="0"
+     data-stock="0"
+     data-price="685.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA SLJOKICE" loading="lazy">
     
@@ -741,7 +947,12 @@
   
   
   
-  <a class="product-card-item" href="/3150/pernica-plis/">
+  
+  <a class="product-card-item" href="/3150/pernica-plis/"
+     data-image="0"
+     data-stock="0"
+     data-price="710.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA PLIS" loading="lazy">
     
@@ -764,7 +975,12 @@
   
   
   
-  <a class="product-card-item" href="/2911/torba-za-patike/">
+  
+  <a class="product-card-item" href="/2911/torba-za-patike/"
+     data-image="1"
+     data-stock="1"
+     data-price="695.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2911/torba-za-patike-1.jpg" alt="TORBA ZA PATIKE" loading="lazy">
     
@@ -788,7 +1004,12 @@
   
   
   
-  <a class="product-card-item" href="/2901/ranac-za-vrtic/">
+  
+  <a class="product-card-item" href="/2901/ranac-za-vrtic/"
+     data-image="1"
+     data-stock="1"
+     data-price="999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2901/ranac-za-vrtic-1.jpg" alt="RANAC ZA VRTIC" loading="lazy">
     
@@ -812,7 +1033,12 @@
   
   
   
-  <a class="product-card-item" href="/2899/ranac-3d-sc/">
+  
+  <a class="product-card-item" href="/2899/ranac-3d-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="1990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2899/ranac-3d-sc-1.jpg" alt="RANAC 3D SC" loading="lazy">
     
@@ -836,7 +1062,12 @@
   
   
   
-  <a class="product-card-item" href="/2896/pernica-eva-3d/">
+  
+  <a class="product-card-item" href="/2896/pernica-eva-3d/"
+     data-image="1"
+     data-stock="1"
+     data-price="605.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2896/pernica-eva-3d-1.jpg" alt="PERNICA EVA 3D" loading="lazy">
     
@@ -860,7 +1091,12 @@
   
   
   
-  <a class="product-card-item" href="/2893/sport-torba/">
+  
+  <a class="product-card-item" href="/2893/sport-torba/"
+     data-image="1"
+     data-stock="1"
+     data-price="399.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1.jpg" alt="SPORT TORBA " loading="lazy">
     
@@ -884,7 +1120,12 @@
   
   
   
-  <a class="product-card-item" href="/2882/ranac-vrtic/">
+  
+  <a class="product-card-item" href="/2882/ranac-vrtic/"
+     data-image="0"
+     data-stock="1"
+     data-price="999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC VRTIC" loading="lazy">
     
@@ -908,7 +1149,12 @@
   
   
   
-  <a class="product-card-item" href="/2350/l-foliranti-momo-kapor/">
+  
+  <a class="product-card-item" href="/2350/l-foliranti-momo-kapor/"
+     data-image="0"
+     data-stock="0"
+     data-price="1099.03"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="L - FOLIRANTI - MOMO KAPOR" loading="lazy">
     
@@ -931,7 +1177,12 @@
   
   
   
-  <a class="product-card-item" href="/222/ranac-anatomski-sc/">
+  
+  <a class="product-card-item" href="/222/ranac-anatomski-sc/"
+     data-image="0"
+     data-stock="1"
+     data-price="4570.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC ANATOMSKI SC" loading="lazy">
     
@@ -955,7 +1206,12 @@
   
   
   
-  <a class="product-card-item" href="/221/ranac-sc/">
+  
+  <a class="product-card-item" href="/221/ranac-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="2999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/221/ranac-sc-1.jpg" alt="RANAC SC" loading="lazy">
     
@@ -979,7 +1235,12 @@
   
   
   
-  <a class="product-card-item" href="/2165/torba-laptop-crvena/">
+  
+  <a class="product-card-item" href="/2165/torba-laptop-crvena/"
+     data-image="0"
+     data-stock="1"
+     data-price="1999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TORBA LAPTOP CRVENA" loading="lazy">
     
@@ -1003,7 +1264,12 @@
   
   
   
-  <a class="product-card-item" href="/2163/torba-laptop-siva/">
+  
+  <a class="product-card-item" href="/2163/torba-laptop-siva/"
+     data-image="0"
+     data-stock="1"
+     data-price="1999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TORBA LAPTOP SIVA" loading="lazy">
     
@@ -1027,7 +1293,12 @@
   
   
   
-  <a class="product-card-item" href="/212/ranac-305-4-vrtic/">
+  
+  <a class="product-card-item" href="/212/ranac-305-4-vrtic/"
+     data-image="1"
+     data-stock="1"
+     data-price="1499.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/212/ranac-pulse-bicolor-1.jpg" alt="RANAC 305-4 VRTIĆ" loading="lazy">
     
@@ -1051,7 +1322,12 @@
   
   
   
-  <a class="product-card-item" href="/211/ranac-sc/">
+  
+  <a class="product-card-item" href="/211/ranac-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="3399.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/211/ranac-sc-1.jpg" alt="RANAC SC" loading="lazy">
     
@@ -1075,7 +1351,12 @@
   
   
   
-  <a class="product-card-item" href="/2096/torba-toy-joy/">
+  
+  <a class="product-card-item" href="/2096/torba-toy-joy/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TORBA TOY/JOY" loading="lazy">
     
@@ -1096,7 +1377,12 @@
   
   
   
-  <a class="product-card-item" href="/209/pernica-dvodelna-puna/">
+  
+  <a class="product-card-item" href="/209/pernica-dvodelna-puna/"
+     data-image="1"
+     data-stock="1"
+     data-price="899.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/209/pernica-3d-1-3-1.jpg" alt="PERNICA DVODELNA PUNA" loading="lazy">
     
@@ -1120,7 +1406,12 @@
   
   
   
-  <a class="product-card-item" href="/208/pernica-tts/">
+  
+  <a class="product-card-item" href="/208/pernica-tts/"
+     data-image="0"
+     data-stock="1"
+     data-price="345.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA TTS" loading="lazy">
     
@@ -1144,7 +1435,12 @@
   
   
   
-  <a class="product-card-item" href="/2079/pernica-1-1-puna/">
+  
+  <a class="product-card-item" href="/2079/pernica-1-1-puna/"
+     data-image="1"
+     data-stock="1"
+     data-price="775.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2079/pernica-1-1-puna-1.jpg" alt="PERNICA 1/1 PUNA" loading="lazy">
     
@@ -1168,7 +1464,12 @@
   
   
   
-  <a class="product-card-item" href="/2074/pernica-3-zipa-puna/">
+  
+  <a class="product-card-item" href="/2074/pernica-3-zipa-puna/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA 3 ZIPA PUNA" loading="lazy">
     
@@ -1189,7 +1490,12 @@
   
   
   
-  <a class="product-card-item" href="/2064/ranac-vrtic/">
+  
+  <a class="product-card-item" href="/2064/ranac-vrtic/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC VRTIĆ" loading="lazy">
     
@@ -1210,7 +1516,12 @@
   
   
   
-  <a class="product-card-item" href="/2062/ranac-sc/">
+  
+  <a class="product-card-item" href="/2062/ranac-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="2265.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2062/ranac-sc-1.jpg" alt="RANAC SC" loading="lazy">
     
@@ -1234,7 +1545,12 @@
   
   
   
-  <a class="product-card-item" href="/2060/ranac-pulse-solo/">
+  
+  <a class="product-card-item" href="/2060/ranac-pulse-solo/"
+     data-image="0"
+     data-stock="0"
+     data-price="3490.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC PULSE SOLO" loading="lazy">
     
@@ -1257,7 +1573,12 @@
   
   
   
-  <a class="product-card-item" href="/2046/ranac-sc/">
+  
+  <a class="product-card-item" href="/2046/ranac-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="4890.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/2046/ranac-sc-1.jpg" alt="RANAC SC" loading="lazy">
     
@@ -1281,7 +1602,12 @@
   
   
   
-  <a class="product-card-item" href="/204/pernica-jednodelna/">
+  
+  <a class="product-card-item" href="/204/pernica-jednodelna/"
+     data-image="1"
+     data-stock="1"
+     data-price="699.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/204/pernica-jednodelna-1.jpg" alt="PERNICA JEDNODELNA" loading="lazy">
     
@@ -1305,7 +1631,12 @@
   
   
   
-  <a class="product-card-item" href="/202/pernica/">
+  
+  <a class="product-card-item" href="/202/pernica/"
+     data-image="0"
+     data-stock="1"
+     data-price="345.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA " loading="lazy">
     
@@ -1329,7 +1660,12 @@
   
   
   
-  <a class="product-card-item" href="/200/pernica-sc-jednodelna/">
+  
+  <a class="product-card-item" href="/200/pernica-sc-jednodelna/"
+     data-image="0"
+     data-stock="1"
+     data-price="699.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA SC JEDNODELNA" loading="lazy">
     
@@ -1353,7 +1689,12 @@
   
   
   
-  <a class="product-card-item" href="/1948/ranac-anatomski/">
+  
+  <a class="product-card-item" href="/1948/ranac-anatomski/"
+     data-image="1"
+     data-stock="1"
+     data-price="3515.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1948/ranac-anatomski-1.jpg" alt="RANAC ANATOMSKI" loading="lazy">
     
@@ -1377,7 +1718,12 @@
   
   
   
-  <a class="product-card-item" href="/1919/ranac-pulse-2u1/">
+  
+  <a class="product-card-item" href="/1919/ranac-pulse-2u1/"
+     data-image="0"
+     data-stock="0"
+     data-price="6990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC PULSE 2U1" loading="lazy">
     
@@ -1400,7 +1746,12 @@
   
   
   
-  <a class="product-card-item" href="/1918/ranac-338-82/">
+  
+  <a class="product-card-item" href="/1918/ranac-338-82/"
+     data-image="1"
+     data-stock="1"
+     data-price="6720.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1918/ranac-338-82-1.jpg" alt="RANAC 338-82" loading="lazy">
     
@@ -1424,7 +1775,12 @@
   
   
   
-  <a class="product-card-item" href="/1917/ranac-belmil/">
+  
+  <a class="product-card-item" href="/1917/ranac-belmil/"
+     data-image="1"
+     data-stock="1"
+     data-price="6110.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1917/ranac-sc-1.jpg" alt="RANAC BELMIL" loading="lazy">
     
@@ -1448,7 +1804,12 @@
   
   
   
-  <a class="product-card-item" href="/1914/ranac-pulse-scate/">
+  
+  <a class="product-card-item" href="/1914/ranac-pulse-scate/"
+     data-image="0"
+     data-stock="0"
+     data-price="6390.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC PULSE SCATE" loading="lazy">
     
@@ -1471,7 +1832,12 @@
   
   
   
-  <a class="product-card-item" href="/1864/vu-dzeronimo-stilton/">
+  
+  <a class="product-card-item" href="/1864/vu-dzeronimo-stilton/"
+     data-image="1"
+     data-stock="0"
+     data-price="999.02"
+     data-sold="1796223608">
     
       <img class="product-card-img" src="/assets/images/1864/vu-dzeronimo-stilton-1.jpg" alt="VU - DŽERONIMO STILTON" loading="lazy">
     
@@ -1494,7 +1860,12 @@
   
   
   
-  <a class="product-card-item" href="/163/ranac-pulse-jeans/">
+  
+  <a class="product-card-item" href="/163/ranac-pulse-jeans/"
+     data-image="0"
+     data-stock="0"
+     data-price="3350.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RANAC PULSE JEANS" loading="lazy">
     
@@ -1517,7 +1888,12 @@
   
   
   
-  <a class="product-card-item" href="/1533/torba-damska/">
+  
+  <a class="product-card-item" href="/1533/torba-damska/"
+     data-image="1"
+     data-stock="1"
+     data-price="999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1533/torba-damska-1.jpg" alt="TORBA DAMSKA" loading="lazy">
     
@@ -1541,7 +1917,12 @@
   
   
   
-  <a class="product-card-item" href="/149/ranac-pulse-modena-firenze/">
+  
+  <a class="product-card-item" href="/149/ranac-pulse-modena-firenze/"
+     data-image="1"
+     data-stock="0"
+     data-price="2750.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/149/ranac-pulse-modena-firenze-1.jpg" alt="RANAC PULSE MODENA/FIRENZE" loading="lazy">
     
@@ -1564,7 +1945,12 @@
   
   
   
-  <a class="product-card-item" href="/1346/pernica-tg/">
+  
+  <a class="product-card-item" href="/1346/pernica-tg/"
+     data-image="0"
+     data-stock="0"
+     data-price="670.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA TG" loading="lazy">
     
@@ -1587,7 +1973,12 @@
   
   
   
-  <a class="product-card-item" href="/1254/pernica-dva-flipa/">
+  
+  <a class="product-card-item" href="/1254/pernica-dva-flipa/"
+     data-image="0"
+     data-stock="0"
+     data-price="570.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PERNICA DVA FLIPA" loading="lazy">
     
@@ -1610,7 +2001,12 @@
   
   
   
-  <a class="product-card-item" href="/1241/ranac-anatomski-belmil/">
+  
+  <a class="product-card-item" href="/1241/ranac-anatomski-belmil/"
+     data-image="1"
+     data-stock="1"
+     data-price="6720.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1241/ranac-anatomski-sc-1.jpg" alt="RANAC ANATOMSKI BELMIL" loading="lazy">
     
@@ -1634,7 +2030,12 @@
   
   
   
-  <a class="product-card-item" href="/1135/ranac-sc/">
+  
+  <a class="product-card-item" href="/1135/ranac-sc/"
+     data-image="1"
+     data-stock="1"
+     data-price="3070.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1135/ranac-sc-1.jpg" alt="RANAC SC" loading="lazy">
     
@@ -1658,7 +2059,12 @@
   
   
   
-  <a class="product-card-item" href="/1056/ranac-sc-classic/">
+  
+  <a class="product-card-item" href="/1056/ranac-sc-classic/"
+     data-image="1"
+     data-stock="1"
+     data-price="1150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1056/ranac-sc-classic-1.jpg" alt="RANAC SC CLASSIC" loading="lazy">
     
@@ -1682,7 +2088,12 @@
   
   
   
-  <a class="product-card-item" href="/1020/ranac-tasna-damska/">
+  
+  <a class="product-card-item" href="/1020/ranac-tasna-damska/"
+     data-image="1"
+     data-stock="1"
+     data-price="1999.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/1020/ranac-tasna-damska-1.jpg" alt="RANAC/TAŠNA DAMSKA" loading="lazy">
     
@@ -1705,6 +2116,76 @@
   </a>
   
 </div>
+<p class="category-empty" data-category-empty hidden>Nema artikala koji odgovaraju izabranim filterima.</p>
+
+<script>
+(function () {
+  var form = document.querySelector("[data-category-toolbar]");
+  var grid = document.querySelector("[data-product-grid]");
+  if (!form || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card-item"));
+  var count = document.querySelector("[data-category-count]");
+  var empty = document.querySelector("[data-category-empty]");
+  var tabs = document.querySelectorAll("[data-category-tab]");
+  cards.forEach(function (card, index) { card.dataset.index = index; });
+
+  function num(card, key, fallback) {
+    var value = parseFloat(card.dataset[key]);
+    return isNaN(value) ? fallback : value;
+  }
+
+  function readState() {
+    var params = new URLSearchParams(window.location.search);
+    form.slika.checked = params.get("slika") === "1";
+    form.stanje.checked = params.get("stanje") === "1";
+    form.sort.value = params.get("sort") || "";
+    if (form.sort.selectedIndex < 0) form.sort.value = "";
+  }
+
+  function queryString() {
+    var params = new URLSearchParams();
+    if (form.slika.checked) params.set("slika", "1");
+    if (form.stanje.checked) params.set("stanje", "1");
+    if (form.sort.value) params.set("sort", form.sort.value);
+    var query = params.toString();
+    return query ? "?" + query : "";
+  }
+
+  function apply() {
+    var sort = form.sort.value;
+    var sorted = cards.slice().sort(function (a, b) {
+      if (sort === "cena") return num(a, "price", Infinity) - num(b, "price", Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "cena-desc") return num(b, "price", -Infinity) - num(a, "price", -Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "prodato") return num(b, "sold", 0) - num(a, "sold", 0) || a.dataset.index - b.dataset.index;
+      return a.dataset.index - b.dataset.index;
+    });
+
+    var visible = 0;
+    sorted.forEach(function (card) {
+      var show = (!form.slika.checked || card.dataset.image === "1") &&
+                 (!form.stanje.checked || card.dataset.stock === "1");
+      card.hidden = !show;
+      if (show) visible += 1;
+      grid.appendChild(card);
+    });
+
+    if (count) count.textContent = visible + " od " + cards.length + " artikala";
+    if (empty) empty.hidden = visible > 0 || cards.length === 0;
+
+    var query = queryString();
+    history.replaceState(null, "", window.location.pathname + query + window.location.hash);
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.search = query;
+    });
+  }
+
+  readState();
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  apply();
+})();
+</script>
 
   </div>
 

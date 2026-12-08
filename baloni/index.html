@@ -230,7 +230,59 @@
   </header>
 
   <div class="post-content">
-    
+    <nav aria-label="Kategorije">
+  <ul class="category-tabs"><li>
+      <a href="/baloni/" data-category-tab aria-current="page">
+        Baloni <small>72</small>
+      </a>
+    </li><li>
+      <a href="/kancelarijski_materijal/" data-category-tab>
+        Kancelarijski materijal <small>423</small>
+      </a>
+    </li><li>
+      <a href="/komision/" data-category-tab>
+        Komision <small>2262</small>
+      </a>
+    </li><li>
+      <a href="/nakit/" data-category-tab>
+        Nakit <small>18</small>
+      </a>
+    </li><li>
+      <a href="/ostalo/" data-category-tab>
+        Ostalo <small>308</small>
+      </a>
+    </li><li>
+      <a href="/poslovne_knjige/" data-category-tab>
+        Poslovne knjige <small>66</small>
+      </a>
+    </li><li>
+      <a href="/rancevi_i_peratonice/" data-category-tab>
+        Rančevi i peratonice <small>59</small>
+      </a>
+    </li><li>
+      <a href="/skolski_pribor/" data-category-tab>
+        Školski pribor <small>274</small>
+      </a>
+    </li><li>
+      <a href="/sveska/" data-category-tab>
+        Sveska <small>31</small>
+      </a>
+    </li><li>
+      <a href="/udzbenici/" data-category-tab>
+        Udžbenici <small>343</small>
+      </a>
+    </li><li>
+      <a href="/ukrasni_papiri_i_kese/" data-category-tab>
+        Ukrasni papiri i kese <small>29</small>
+      </a>
+    </li><li>
+      <a href="/usluga/" data-category-tab>
+        Usluga <small>10</small>
+      </a>
+    </li></ul>
+</nav>
+
+
 
 
 <style>
@@ -311,15 +363,84 @@
     gap: 0.3rem;
     white-space: nowrap;
   }
+  .category-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+    border-bottom: 1px solid #e0e0e0;
+    scrollbar-width: thin;
+  }
+  .category-tabs li { margin: 0; flex-shrink: 0; }
+  .category-tabs a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    color: #333;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+  }
+  .category-tabs a:hover { border-color: #b9a46a; text-decoration: none; }
+  .category-tabs a[aria-current="page"] {
+    border-color: #292929;
+    background: #292929;
+    color: #fff;
+  }
+  .category-tabs small { color: inherit; opacity: 0.6; font-size: 0.72rem; }
+  .category-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .category-toolbar label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .category-toolbar select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  .category-count { margin-left: auto; color: #888; font-size: 0.8rem; }
+  .product-card-item[hidden] { display: none; }
+  .category-empty { margin-top: 1.5rem; color: #666; }
 </style>
 
-<div class="product-grid">
+<form class="category-toolbar" data-category-toolbar>
+  <label><input type="checkbox" name="slika" value="1"> Sa slikom</label>
+  <label><input type="checkbox" name="stanje" value="1"> Na stanju</label>
+  <label>
+    Redosled:
+    <select name="sort">
+      <option value="">Podrazumevano</option>
+      <option value="cena">Cena: od najniže</option>
+      <option value="cena-desc">Cena: od najviše</option>
+      <option value="prodato">Nedavno kupljeno</option>
+    </select>
+  </label>
+  <span class="category-count" data-category-count aria-live="polite"></span>
+</form>
+
+<div class="product-grid" data-product-grid>
   
   
   
   
   
-  <a class="product-card-item" href="/978/runner-3u1-0-4-4-8m/">
+  <a class="product-card-item" href="/978/runner-3u1-0-4-4-8m/"
+     data-image="0"
+     data-stock="1"
+     data-price="499.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="RUNNER 3U1 0,4*4,8M" loading="lazy">
     
@@ -343,7 +464,12 @@
   
   
   
-  <a class="product-card-item" href="/9/balon-sb10p-23cm/">
+  
+  <a class="product-card-item" href="/9/balon-sb10p-23cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="1796655608">
     
       <img class="product-card-img" src="/assets/images/9/balon-sb10p-23cm-1.jpg" alt="BALON SB10P 23CM" loading="lazy">
     
@@ -367,7 +493,12 @@
   
   
   
-  <a class="product-card-item" href="/80/fgr-blue/">
+  
+  <a class="product-card-item" href="/80/fgr-blue/"
+     data-image="0"
+     data-stock="1"
+     data-price="545.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FGR BLUE" loading="lazy">
     
@@ -391,7 +522,12 @@
   
   
   
-  <a class="product-card-item" href="/79/fgr-pink/">
+  
+  <a class="product-card-item" href="/79/fgr-pink/"
+     data-image="1"
+     data-stock="1"
+     data-price="545.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/79/fgr-pink-1.jpg" alt="FGR PINK" loading="lazy">
     
@@ -415,7 +551,12 @@
   
   
   
-  <a class="product-card-item" href="/75/fb103-fb-ring-60-95cm/">
+  
+  <a class="product-card-item" href="/75/fb103-fb-ring-60-95cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="670.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/75/fb103-fb-ring-60-95cm-1.jpg" alt="FB103 FB RING 60*95CM" loading="lazy">
     
@@ -439,7 +580,12 @@
   
   
   
-  <a class="product-card-item" href="/74/grabo-super-shape-f/">
+  
+  <a class="product-card-item" href="/74/grabo-super-shape-f/"
+     data-image="1"
+     data-stock="1"
+     data-price="790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/74/grabo-super-shape-f-1.jpg" alt="GRABO SUPER SHAPE F" loading="lazy">
     
@@ -463,7 +609,12 @@
   
   
   
-  <a class="product-card-item" href="/69/grabo-18-printed/">
+  
+  <a class="product-card-item" href="/69/grabo-18-printed/"
+     data-image="1"
+     data-stock="1"
+     data-price="350.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/69/grabo-18-printed-1.jpg" alt="GRABO 18&quot; PRINTED" loading="lazy">
     
@@ -487,7 +638,12 @@
   
   
   
-  <a class="product-card-item" href="/64/fb-broj-pw/">
+  
+  <a class="product-card-item" href="/64/fb-broj-pw/"
+     data-image="1"
+     data-stock="1"
+     data-price="450.0"
+     data-sold="1796464808">
     
       <img class="product-card-img" src="/assets/images/64/18-fba-f-s40-1.jpg" alt="FB - BROJ - PW" loading="lazy">
     
@@ -511,7 +667,12 @@
   
   
   
-  <a class="product-card-item" href="/61/hrv-buduca-mlada/">
+  
+  <a class="product-card-item" href="/61/hrv-buduca-mlada/"
+     data-image="1"
+     data-stock="1"
+     data-price="935.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/61/hrv-buduca-mlada-1.jpg" alt="HRV BUDUĆA MLADA" loading="lazy">
     
@@ -535,7 +696,12 @@
   
   
   
-  <a class="product-card-item" href="/60/pm-tegic-smajli-pp-16g/">
+  
+  <a class="product-card-item" href="/60/pm-tegic-smajli-pp-16g/"
+     data-image="0"
+     data-stock="0"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PM*TEGIĆ SMAJLI PP 16G" loading="lazy">
     
@@ -558,7 +724,12 @@
   
   
   
-  <a class="product-card-item" href="/54/pm-fp-traka-30mm/">
+  
+  <a class="product-card-item" href="/54/pm-fp-traka-30mm/"
+     data-image="1"
+     data-stock="1"
+     data-price="530.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/54/pm-fp-traka-30mm-1.jpg" alt="PM*FP TRAKA 30MM" loading="lazy">
     
@@ -582,7 +753,12 @@
   
   
   
-  <a class="product-card-item" href="/45/grabo-srednji-brojevi/">
+  
+  <a class="product-card-item" href="/45/grabo-srednji-brojevi/"
+     data-image="1"
+     data-stock="1"
+     data-price="470.0"
+     data-sold="1794808809">
     
       <img class="product-card-img" src="/assets/images/45/grabo-srednji-brojevi-1.jpg" alt="GRABO SREDNJI BROJEVI" loading="lazy">
     
@@ -606,7 +782,12 @@
   
   
   
-  <a class="product-card-item" href="/44/bubble-balon-22-st-kae/">
+  
+  <a class="product-card-item" href="/44/bubble-balon-22-st-kae/"
+     data-image="1"
+     data-stock="1"
+     data-price="710.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/44/bubble-balon-22-st-kae-1.jpg" alt="BUBBLE BALON 22&quot; ST/KAE" loading="lazy">
     
@@ -630,7 +811,12 @@
   
   
   
-  <a class="product-card-item" href="/40/18-fbq-f-balon-if/">
+  
+  <a class="product-card-item" href="/40/18-fbq-f-balon-if/"
+     data-image="1"
+     data-stock="1"
+     data-price="380.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/20260925_131830.jpg" alt="18*FBQ F/BALON/IF" loading="lazy">
     
@@ -654,7 +840,12 @@
   
   
   
-  <a class="product-card-item" href="/35/11-lbq-print-4-p/">
+  
+  <a class="product-card-item" href="/35/11-lbq-print-4-p/"
+     data-image="1"
+     data-stock="1"
+     data-price="85.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/35/11-lbq-print-4-p-1.jpg" alt="11*LBQ PRINT 4/P" loading="lazy">
     
@@ -678,7 +869,12 @@
   
   
   
-  <a class="product-card-item" href="/34/traka-za-balone-hb-zlatna/">
+  
+  <a class="product-card-item" href="/34/traka-za-balone-hb-zlatna/"
+     data-image="1"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/34/traka-za-balone-hb-zlatna-1.jpg" alt="TRAKA ZA BALONE HB ZLATNA" loading="lazy">
     
@@ -702,7 +898,12 @@
   
   
   
-  <a class="product-card-item" href="/3300/baloni-ag-au/">
+  
+  <a class="product-card-item" href="/3300/baloni-ag-au/"
+     data-image="0"
+     data-stock="1"
+     data-price="25.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BALONI AG/AU" loading="lazy">
     
@@ -726,7 +927,12 @@
   
   
   
-  <a class="product-card-item" href="/31/11-lbq-print-4-1-tw/">
+  
+  <a class="product-card-item" href="/31/11-lbq-print-4-1-tw/"
+     data-image="1"
+     data-stock="1"
+     data-price="75.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/31/11-lbq-print-4-1-tw-1.jpg" alt="11*LBQ PRINT 4/1*TW" loading="lazy">
     
@@ -750,7 +956,12 @@
   
   
   
-  <a class="product-card-item" href="/28/11-lbq-print-2-1-lbm/">
+  
+  <a class="product-card-item" href="/28/11-lbq-print-2-1-lbm/"
+     data-image="1"
+     data-stock="1"
+     data-price="55.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/28/11-lbq-print-2-1-lbm-1.jpg" alt="11*LBQ PRINT 2/1 LBM" loading="lazy">
     
@@ -774,7 +985,12 @@
   
   
   
-  <a class="product-card-item" href="/23/11-lbq-standard-qe/">
+  
+  <a class="product-card-item" href="/23/11-lbq-standard-qe/"
+     data-image="1"
+     data-stock="1"
+     data-price="35.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/23/11-lbq-standard-qe-1.jpg" alt="11*LBQ STANDARD QE" loading="lazy">
     
@@ -798,7 +1014,12 @@
   
   
   
-  <a class="product-card-item" href="/19/09-fbq-printed-gl/">
+  
+  <a class="product-card-item" href="/19/09-fbq-printed-gl/"
+     data-image="0"
+     data-stock="1"
+     data-price="135.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="09*FBQ PRINTED GL" loading="lazy">
     
@@ -822,7 +1043,12 @@
   
   
   
-  <a class="product-card-item" href="/187/prp5-008-bela-5mm/">
+  
+  <a class="product-card-item" href="/187/prp5-008-bela-5mm/"
+     data-image="0"
+     data-stock="0"
+     data-price="320.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="PRP5-008 BELA 5MM" loading="lazy">
     
@@ -845,7 +1071,12 @@
   
   
   
-  <a class="product-card-item" href="/183/27-folija-350/">
+  
+  <a class="product-card-item" href="/183/27-folija-350/"
+     data-image="0"
+     data-stock="1"
+     data-price="595.0"
+     data-sold="1794981609">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="27 FOLIJA 350" loading="lazy">
     
@@ -869,7 +1100,12 @@
   
   
   
-  <a class="product-card-item" href="/173/fb-star-48cm-black/">
+  
+  <a class="product-card-item" href="/173/fb-star-48cm-black/"
+     data-image="0"
+     data-stock="0"
+     data-price="260.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB STAR 48CM BLACK" loading="lazy">
     
@@ -892,7 +1128,12 @@
   
   
   
-  <a class="product-card-item" href="/166/holographic-1st-b-cupcake-boy/">
+  
+  <a class="product-card-item" href="/166/holographic-1st-b-cupcake-boy/"
+     data-image="0"
+     data-stock="0"
+     data-price="1450.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HOLOGRAPHIC 1ST B CUPCAKE BOY" loading="lazy">
     
@@ -915,7 +1156,12 @@
   
   
   
-  <a class="product-card-item" href="/165/fb-heart-61cm-silver/">
+  
+  <a class="product-card-item" href="/165/fb-heart-61cm-silver/"
+     data-image="0"
+     data-stock="0"
+     data-price="425.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB HEART 61CM SILVER" loading="lazy">
     
@@ -938,7 +1184,12 @@
   
   
   
-  <a class="product-card-item" href="/161/holographic-1st-b-cupcake-pink/">
+  
+  <a class="product-card-item" href="/161/holographic-1st-b-cupcake-pink/"
+     data-image="0"
+     data-stock="0"
+     data-price="1450.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HOLOGRAPHIC 1ST B CUPCAKE PINK" loading="lazy">
     
@@ -961,7 +1212,12 @@
   
   
   
-  <a class="product-card-item" href="/159/vr-pm-teg-170g/">
+  
+  <a class="product-card-item" href="/159/vr-pm-teg-170g/"
+     data-image="1"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/159/vr-pm-teg-170g-1.jpg" alt="VR PM TEG 170G" loading="lazy">
     
@@ -985,7 +1241,12 @@
   
   
   
-  <a class="product-card-item" href="/158/ssl-pomegranate-star/">
+  
+  <a class="product-card-item" href="/158/ssl-pomegranate-star/"
+     data-image="1"
+     data-stock="0"
+     data-price="495.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/158/ssl-pomegranate-star-1.jpg" alt="SSL POMEGRANATE STAR" loading="lazy">
     
@@ -1008,7 +1269,12 @@
   
   
   
-  <a class="product-card-item" href="/146/sm-blue-heart-46cm/">
+  
+  <a class="product-card-item" href="/146/sm-blue-heart-46cm/"
+     data-image="0"
+     data-stock="0"
+     data-price="495.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SM BLUE HEART 46CM" loading="lazy">
     
@@ -1031,7 +1297,12 @@
   
   
   
-  <a class="product-card-item" href="/144/ts-q-teg-kocka-srce/">
+  
+  <a class="product-card-item" href="/144/ts-q-teg-kocka-srce/"
+     data-image="0"
+     data-stock="0"
+     data-price="235.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TS*Q TEG KOCKA-SRCE" loading="lazy">
     
@@ -1054,7 +1325,12 @@
   
   
   
-  <a class="product-card-item" href="/140/fbh-45cm/">
+  
+  <a class="product-card-item" href="/140/fbh-45cm/"
+     data-image="0"
+     data-stock="0"
+     data-price="265.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FBH 45CM" loading="lazy">
     
@@ -1077,7 +1353,12 @@
   
   
   
-  <a class="product-card-item" href="/1392/postolje-za-balone-party/">
+  
+  <a class="product-card-item" href="/1392/postolje-za-balone-party/"
+     data-image="0"
+     data-stock="0"
+     data-price="5113.2"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="POSTOLJE ZA BALONE PARTY" loading="lazy">
     
@@ -1100,7 +1381,12 @@
   
   
   
-  <a class="product-card-item" href="/1389/glossy-ballons-30cm/">
+  
+  <a class="product-card-item" href="/1389/glossy-ballons-30cm/"
+     data-image="0"
+     data-stock="1"
+     data-price="60.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GLOSSY BALLONS 30CM" loading="lazy">
     
@@ -1124,7 +1410,12 @@
   
   
   
-  <a class="product-card-item" href="/1388/wedding-photo-props/">
+  
+  <a class="product-card-item" href="/1388/wedding-photo-props/"
+     data-image="0"
+     data-stock="1"
+     data-price="530.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="WEDDING PHOTO PROPS" loading="lazy">
     
@@ -1148,7 +1439,12 @@
   
   
   
-  <a class="product-card-item" href="/1386/sash-bride-to-be-rose-gold/">
+  
+  <a class="product-card-item" href="/1386/sash-bride-to-be-rose-gold/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SASH BRIDE TO BE ROSE GOLD" loading="lazy">
     
@@ -1169,7 +1465,12 @@
   
   
   
-  <a class="product-card-item" href="/1384/sash-bride-to-be/">
+  
+  <a class="product-card-item" href="/1384/sash-bride-to-be/"
+     data-image="0"
+     data-stock="1"
+     data-price="660.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SASH BRIDE TO BE" loading="lazy">
     
@@ -1193,7 +1494,12 @@
   
   
   
-  <a class="product-card-item" href="/1382/confetti-gender-reveal/">
+  
+  <a class="product-card-item" href="/1382/confetti-gender-reveal/"
+     data-image="0"
+     data-stock="1"
+     data-price="695.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="CONFETTI GENDER REVEAL" loading="lazy">
     
@@ -1217,7 +1523,12 @@
   
   
   
-  <a class="product-card-item" href="/1381/balloon-gender-reveal-1m/">
+  
+  <a class="product-card-item" href="/1381/balloon-gender-reveal-1m/"
+     data-image="0"
+     data-stock="1"
+     data-price="945.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BALLOON GENDER REVEAL 1M" loading="lazy">
     
@@ -1241,7 +1552,12 @@
   
   
   
-  <a class="product-card-item" href="/1380/fb-love-73cm/">
+  
+  <a class="product-card-item" href="/1380/fb-love-73cm/"
+     data-image="0"
+     data-stock="1"
+     data-price="330.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB LOVE 73CM" loading="lazy">
     
@@ -1265,7 +1581,12 @@
   
   
   
-  <a class="product-card-item" href="/1378/fb-love-140-35/">
+  
+  <a class="product-card-item" href="/1378/fb-love-140-35/"
+     data-image="0"
+     data-stock="1"
+     data-price="375.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB LOVE 140*35" loading="lazy">
     
@@ -1289,7 +1610,12 @@
   
   
   
-  <a class="product-card-item" href="/1377/fb-bride-to-be-350-45/">
+  
+  <a class="product-card-item" href="/1377/fb-bride-to-be-350-45/"
+     data-image="0"
+     data-stock="1"
+     data-price="575.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB BRIDE TO BE 350*45" loading="lazy">
     
@@ -1313,7 +1639,12 @@
   
   
   
-  <a class="product-card-item" href="/1375/fb-candy-35cm/">
+  
+  <a class="product-card-item" href="/1375/fb-candy-35cm/"
+     data-image="0"
+     data-stock="1"
+     data-price="245.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB CANDY 35CM" loading="lazy">
     
@@ -1337,7 +1668,12 @@
   
   
   
-  <a class="product-card-item" href="/1374/fb-candy-45cm/">
+  
+  <a class="product-card-item" href="/1374/fb-candy-45cm/"
+     data-image="0"
+     data-stock="1"
+     data-price="245.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB CANDY 45CM" loading="lazy">
     
@@ -1361,7 +1697,12 @@
   
   
   
-  <a class="product-card-item" href="/1372/sb-12cm-pastel-pure-white/">
+  
+  <a class="product-card-item" href="/1372/sb-12cm-pastel-pure-white/"
+     data-image="0"
+     data-stock="1"
+     data-price="15.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SB 12CM PASTEL PURE WHITE" loading="lazy">
     
@@ -1385,7 +1726,12 @@
   
   
   
-  <a class="product-card-item" href="/1366/fb-fb-soccer-ball/">
+  
+  <a class="product-card-item" href="/1366/fb-fb-soccer-ball/"
+     data-image="0"
+     data-stock="0"
+     data-price="210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB FB SOCCER BALL" loading="lazy">
     
@@ -1408,7 +1754,12 @@
   
   
   
-  <a class="product-card-item" href="/1364/fb-fb-tennis-ball/">
+  
+  <a class="product-card-item" href="/1364/fb-fb-tennis-ball/"
+     data-image="0"
+     data-stock="0"
+     data-price="210.0"
+     data-sold="1796464808">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB FB TENNIS BALL" loading="lazy">
     
@@ -1431,7 +1782,12 @@
   
   
   
-  <a class="product-card-item" href="/1362/fb-basketball/">
+  
+  <a class="product-card-item" href="/1362/fb-basketball/"
+     data-image="0"
+     data-stock="0"
+     data-price="210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB BASKETBALL" loading="lazy">
     
@@ -1454,7 +1810,12 @@
   
   
   
-  <a class="product-card-item" href="/136/fb-heart-45cm/">
+  
+  <a class="product-card-item" href="/136/fb-heart-45cm/"
+     data-image="0"
+     data-stock="0"
+     data-price="185.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB HEART 45CM" loading="lazy">
     
@@ -1477,7 +1838,12 @@
   
   
   
-  <a class="product-card-item" href="/1359/fb-number-1-crown/">
+  
+  <a class="product-card-item" href="/1359/fb-number-1-crown/"
+     data-image="0"
+     data-stock="0"
+     data-price="495.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB NUMBER 1 CROWN" loading="lazy">
     
@@ -1500,7 +1866,12 @@
   
   
   
-  <a class="product-card-item" href="/1358/bride-to-be-gold-30cm/">
+  
+  <a class="product-card-item" href="/1358/bride-to-be-gold-30cm/"
+     data-image="0"
+     data-stock="1"
+     data-price="45.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BRIDE TO BE GOLD 30CM" loading="lazy">
     
@@ -1524,7 +1895,12 @@
   
   
   
-  <a class="product-card-item" href="/1357/balon-30cm/">
+  
+  <a class="product-card-item" href="/1357/balon-30cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="70.0"
+     data-sold="1794985208">
     
       <img class="product-card-img" src="/assets/images/17902517044452988048288541542088.jpg" alt="BALON 30CM" loading="lazy">
     
@@ -1548,7 +1924,12 @@
   
   
   
-  <a class="product-card-item" href="/1356/standard-babysaurus/">
+  
+  <a class="product-card-item" href="/1356/standard-babysaurus/"
+     data-image="0"
+     data-stock="1"
+     data-price="520.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="STANDARD BABYSAURUS" loading="lazy">
     
@@ -1572,7 +1953,12 @@
   
   
   
-  <a class="product-card-item" href="/1352/baby-rainbow/">
+  
+  <a class="product-card-item" href="/1352/baby-rainbow/"
+     data-image="0"
+     data-stock="1"
+     data-price="520.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BABY RAINBOW" loading="lazy">
     
@@ -1596,7 +1982,12 @@
   
   
   
-  <a class="product-card-item" href="/1351/fb-heart-its-a-girl/">
+  
+  <a class="product-card-item" href="/1351/fb-heart-its-a-girl/"
+     data-image="0"
+     data-stock="1"
+     data-price="275.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB HEART ITS A GIRL" loading="lazy">
     
@@ -1620,7 +2011,12 @@
   
   
   
-  <a class="product-card-item" href="/1350/fb-baby-girl/">
+  
+  <a class="product-card-item" href="/1350/fb-baby-girl/"
+     data-image="0"
+     data-stock="1"
+     data-price="325.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB BABY GIRL" loading="lazy">
     
@@ -1644,7 +2040,12 @@
   
   
   
-  <a class="product-card-item" href="/1349/hey-baby/">
+  
+  <a class="product-card-item" href="/1349/hey-baby/"
+     data-image="0"
+     data-stock="1"
+     data-price="520.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HEY BABY!" loading="lazy">
     
@@ -1668,7 +2069,12 @@
   
   
   
-  <a class="product-card-item" href="/1347/hello-world/">
+  
+  <a class="product-card-item" href="/1347/hello-world/"
+     data-image="0"
+     data-stock="0"
+     data-price="520.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="HELLO WORLD" loading="lazy">
     
@@ -1691,7 +2097,12 @@
   
   
   
-  <a class="product-card-item" href="/1345/you-are-my-suneshine/">
+  
+  <a class="product-card-item" href="/1345/you-are-my-suneshine/"
+     data-image="0"
+     data-stock="1"
+     data-price="520.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="YOU ARE MY SUNESHINE" loading="lazy">
     
@@ -1715,7 +2126,12 @@
   
   
   
-  <a class="product-card-item" href="/129/fb-zivotinje/">
+  
+  <a class="product-card-item" href="/129/fb-zivotinje/"
+     data-image="1"
+     data-stock="1"
+     data-price="395.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/17903259856381961998301051279442.jpg" alt="FB - ŽIVOTINJE" loading="lazy">
     
@@ -1739,7 +2155,12 @@
   
   
   
-  <a class="product-card-item" href="/126/pm-r-stalak-za-balon-buket/">
+  
+  <a class="product-card-item" href="/126/pm-r-stalak-za-balon-buket/"
+     data-image="1"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="1794981609">
     
       <img class="product-card-img" src="/assets/images/126/pm-r-stalak-za-balon-buket-1.jpg" alt="PM*R STALAK ZA BALON BUKET" loading="lazy">
     
@@ -1763,7 +2184,12 @@
   
   
   
-  <a class="product-card-item" href="/120/folija-bp-290/">
+  
+  <a class="product-card-item" href="/120/folija-bp-290/"
+     data-image="0"
+     data-stock="1"
+     data-price="495.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FOLIJA BP 290" loading="lazy">
     
@@ -1787,7 +2213,12 @@
   
   
   
-  <a class="product-card-item" href="/117/fb-happy-birthday-45cm-46cm/">
+  
+  <a class="product-card-item" href="/117/fb-happy-birthday-45cm-46cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="350.0"
+     data-sold="1794808809">
     
       <img class="product-card-img" src="/assets/images/117/tegic-170g-1.jpg" alt="FB - HAPPY BIRTHDAY - 45CM/46CM" loading="lazy">
     
@@ -1811,7 +2242,12 @@
   
   
   
-  <a class="product-card-item" href="/116/fb-butterfly-69cm/">
+  
+  <a class="product-card-item" href="/116/fb-butterfly-69cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="420.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/116/tegic-75g-1.jpg" alt="FB - BUTTERFLY - 69CM" loading="lazy">
     
@@ -1835,7 +2271,12 @@
   
   
   
-  <a class="product-card-item" href="/114/procos-fb-18/">
+  
+  <a class="product-card-item" href="/114/procos-fb-18/"
+     data-image="1"
+     data-stock="1"
+     data-price="610.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/114/procos-fb-18-1.jpg" alt="PROCOS FB 18&quot;" loading="lazy">
     
@@ -1859,7 +2300,12 @@
   
   
   
-  <a class="product-card-item" href="/113/09-fba-a15/">
+  
+  <a class="product-card-item" href="/113/09-fba-a15/"
+     data-image="0"
+     data-stock="1"
+     data-price="150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="09*FBA A15" loading="lazy">
     
@@ -1883,7 +2329,12 @@
   
   
   
-  <a class="product-card-item" href="/108/fbs-48cm/">
+  
+  <a class="product-card-item" href="/108/fbs-48cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="465.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/108/fbs-48cm-1.jpg" alt="FBS 48CM" loading="lazy">
     
@@ -1907,7 +2358,12 @@
   
   
   
-  <a class="product-card-item" href="/106/fb-candy-45cm/">
+  
+  <a class="product-card-item" href="/106/fb-candy-45cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="285.0"
+     data-sold="1796464808">
     
       <img class="product-card-img" src="/assets/images/106/fbs-48cm-1.jpg" alt="FB - CANDY - 45CM" loading="lazy">
     
@@ -1931,7 +2387,12 @@
   
   
   
-  <a class="product-card-item" href="/105/fb-star-45cm/">
+  
+  <a class="product-card-item" href="/105/fb-star-45cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="200.0"
+     data-sold="1794808809">
     
       <img class="product-card-img" src="/assets/images/105/fb-heart-61cm-red-1.jpg" alt="FB - STAR - 45CM" loading="lazy">
     
@@ -1955,7 +2416,12 @@
   
   
   
-  <a class="product-card-item" href="/102/fb-heart-45cm/">
+  
+  <a class="product-card-item" href="/102/fb-heart-45cm/"
+     data-image="1"
+     data-stock="1"
+     data-price="200.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/102/fb-heart-45cm-red-1.jpg" alt="FB - HEART -  45CM" loading="lazy">
     
@@ -1979,7 +2445,12 @@
   
   
   
-  <a class="product-card-item" href="/101/fb-jagoda-45cm/">
+  
+  <a class="product-card-item" href="/101/fb-jagoda-45cm/"
+     data-image="0"
+     data-stock="1"
+     data-price="390.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FB - JAGODA - 45CM" loading="lazy">
     
@@ -2003,7 +2474,12 @@
   
   
   
-  <a class="product-card-item" href="/10/ballon-tails-hb-silver/">
+  
+  <a class="product-card-item" href="/10/ballon-tails-hb-silver/"
+     data-image="1"
+     data-stock="1"
+     data-price="180.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/10/ballon-tails-hb-silver-1.jpg" alt="BALLON TAILS HB SILVER" loading="lazy">
     
@@ -2026,6 +2502,76 @@
   </a>
   
 </div>
+<p class="category-empty" data-category-empty hidden>Nema artikala koji odgovaraju izabranim filterima.</p>
+
+<script>
+(function () {
+  var form = document.querySelector("[data-category-toolbar]");
+  var grid = document.querySelector("[data-product-grid]");
+  if (!form || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card-item"));
+  var count = document.querySelector("[data-category-count]");
+  var empty = document.querySelector("[data-category-empty]");
+  var tabs = document.querySelectorAll("[data-category-tab]");
+  cards.forEach(function (card, index) { card.dataset.index = index; });
+
+  function num(card, key, fallback) {
+    var value = parseFloat(card.dataset[key]);
+    return isNaN(value) ? fallback : value;
+  }
+
+  function readState() {
+    var params = new URLSearchParams(window.location.search);
+    form.slika.checked = params.get("slika") === "1";
+    form.stanje.checked = params.get("stanje") === "1";
+    form.sort.value = params.get("sort") || "";
+    if (form.sort.selectedIndex < 0) form.sort.value = "";
+  }
+
+  function queryString() {
+    var params = new URLSearchParams();
+    if (form.slika.checked) params.set("slika", "1");
+    if (form.stanje.checked) params.set("stanje", "1");
+    if (form.sort.value) params.set("sort", form.sort.value);
+    var query = params.toString();
+    return query ? "?" + query : "";
+  }
+
+  function apply() {
+    var sort = form.sort.value;
+    var sorted = cards.slice().sort(function (a, b) {
+      if (sort === "cena") return num(a, "price", Infinity) - num(b, "price", Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "cena-desc") return num(b, "price", -Infinity) - num(a, "price", -Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "prodato") return num(b, "sold", 0) - num(a, "sold", 0) || a.dataset.index - b.dataset.index;
+      return a.dataset.index - b.dataset.index;
+    });
+
+    var visible = 0;
+    sorted.forEach(function (card) {
+      var show = (!form.slika.checked || card.dataset.image === "1") &&
+                 (!form.stanje.checked || card.dataset.stock === "1");
+      card.hidden = !show;
+      if (show) visible += 1;
+      grid.appendChild(card);
+    });
+
+    if (count) count.textContent = visible + " od " + cards.length + " artikala";
+    if (empty) empty.hidden = visible > 0 || cards.length === 0;
+
+    var query = queryString();
+    history.replaceState(null, "", window.location.pathname + query + window.location.hash);
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.search = query;
+    });
+  }
+
+  readState();
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  apply();
+})();
+</script>
 
   </div>
 

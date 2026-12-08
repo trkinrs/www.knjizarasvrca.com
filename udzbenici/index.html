@@ -230,7 +230,59 @@
   </header>
 
   <div class="post-content">
-    
+    <nav aria-label="Kategorije">
+  <ul class="category-tabs"><li>
+      <a href="/baloni/" data-category-tab>
+        Baloni <small>72</small>
+      </a>
+    </li><li>
+      <a href="/kancelarijski_materijal/" data-category-tab>
+        Kancelarijski materijal <small>423</small>
+      </a>
+    </li><li>
+      <a href="/komision/" data-category-tab>
+        Komision <small>2262</small>
+      </a>
+    </li><li>
+      <a href="/nakit/" data-category-tab>
+        Nakit <small>18</small>
+      </a>
+    </li><li>
+      <a href="/ostalo/" data-category-tab>
+        Ostalo <small>308</small>
+      </a>
+    </li><li>
+      <a href="/poslovne_knjige/" data-category-tab>
+        Poslovne knjige <small>66</small>
+      </a>
+    </li><li>
+      <a href="/rancevi_i_peratonice/" data-category-tab>
+        Rančevi i peratonice <small>59</small>
+      </a>
+    </li><li>
+      <a href="/skolski_pribor/" data-category-tab>
+        Školski pribor <small>274</small>
+      </a>
+    </li><li>
+      <a href="/sveska/" data-category-tab>
+        Sveska <small>31</small>
+      </a>
+    </li><li>
+      <a href="/udzbenici/" data-category-tab aria-current="page">
+        Udžbenici <small>343</small>
+      </a>
+    </li><li>
+      <a href="/ukrasni_papiri_i_kese/" data-category-tab>
+        Ukrasni papiri i kese <small>29</small>
+      </a>
+    </li><li>
+      <a href="/usluga/" data-category-tab>
+        Usluga <small>10</small>
+      </a>
+    </li></ul>
+</nav>
+
+
 
 
 <style>
@@ -311,15 +363,84 @@
     gap: 0.3rem;
     white-space: nowrap;
   }
+  .category-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+    border-bottom: 1px solid #e0e0e0;
+    scrollbar-width: thin;
+  }
+  .category-tabs li { margin: 0; flex-shrink: 0; }
+  .category-tabs a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    color: #333;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+  }
+  .category-tabs a:hover { border-color: #b9a46a; text-decoration: none; }
+  .category-tabs a[aria-current="page"] {
+    border-color: #292929;
+    background: #292929;
+    color: #fff;
+  }
+  .category-tabs small { color: inherit; opacity: 0.6; font-size: 0.72rem; }
+  .category-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .category-toolbar label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .category-toolbar select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  .category-count { margin-left: auto; color: #888; font-size: 0.8rem; }
+  .product-card-item[hidden] { display: none; }
+  .category-empty { margin-top: 1.5rem; color: #666; }
 </style>
 
-<div class="product-grid">
+<form class="category-toolbar" data-category-toolbar>
+  <label><input type="checkbox" name="slika" value="1"> Sa slikom</label>
+  <label><input type="checkbox" name="stanje" value="1"> Na stanju</label>
+  <label>
+    Redosled:
+    <select name="sort">
+      <option value="">Podrazumevano</option>
+      <option value="cena">Cena: od najniže</option>
+      <option value="cena-desc">Cena: od najviše</option>
+      <option value="prodato">Nedavno kupljeno</option>
+    </select>
+  </label>
+  <span class="category-count" data-category-count aria-live="polite"></span>
+</form>
+
+<div class="product-grid" data-product-grid>
   
   
   
   
   
-  <a class="product-card-item" href="/995/turija-5/">
+  <a class="product-card-item" href="/995/turija-5/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TURIJA - 5" loading="lazy">
     
@@ -335,7 +456,12 @@
   
   
   
-  <a class="product-card-item" href="/994/turija-4/">
+  
+  <a class="product-card-item" href="/994/turija-4/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TURIJA - 4" loading="lazy">
     
@@ -351,7 +477,12 @@
   
   
   
-  <a class="product-card-item" href="/992/turija-3/">
+  
+  <a class="product-card-item" href="/992/turija-3/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TURIJA - 3" loading="lazy">
     
@@ -367,7 +498,12 @@
   
   
   
-  <a class="product-card-item" href="/987/turija-2/">
+  
+  <a class="product-card-item" href="/987/turija-2/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TURIJA - 2" loading="lazy">
     
@@ -383,7 +519,12 @@
   
   
   
-  <a class="product-card-item" href="/986/madjarski-8/">
+  
+  <a class="product-card-item" href="/986/madjarski-8/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MAĐARSKI - 8" loading="lazy">
     
@@ -399,7 +540,12 @@
   
   
   
-  <a class="product-card-item" href="/985/madjarski-7/">
+  
+  <a class="product-card-item" href="/985/madjarski-7/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MAĐARSKI - 7" loading="lazy">
     
@@ -415,7 +561,12 @@
   
   
   
-  <a class="product-card-item" href="/984/madjarski-6/">
+  
+  <a class="product-card-item" href="/984/madjarski-6/"
+     data-image="0"
+     data-stock="1"
+     data-price="365.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MAĐARSKI - 6" loading="lazy">
     
@@ -431,7 +582,12 @@
   
   
   
-  <a class="product-card-item" href="/983/madjarski-5/">
+  
+  <a class="product-card-item" href="/983/madjarski-5/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MAĐARSKI - 5" loading="lazy">
     
@@ -447,7 +603,12 @@
   
   
   
-  <a class="product-card-item" href="/982/madjarski-3/">
+  
+  <a class="product-card-item" href="/982/madjarski-3/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="MAĐARSKI - 3" loading="lazy">
     
@@ -463,7 +624,12 @@
   
   
   
-  <a class="product-card-item" href="/980/nadalj-8/">
+  
+  <a class="product-card-item" href="/980/nadalj-8/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NADALJ - 8" loading="lazy">
     
@@ -479,7 +645,12 @@
   
   
   
-  <a class="product-card-item" href="/979/nadalj-6/">
+  
+  <a class="product-card-item" href="/979/nadalj-6/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NADALJ - 6" loading="lazy">
     
@@ -495,7 +666,12 @@
   
   
   
-  <a class="product-card-item" href="/977/nadalj-5/">
+  
+  <a class="product-card-item" href="/977/nadalj-5/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NADALJ - 5" loading="lazy">
     
@@ -511,7 +687,12 @@
   
   
   
-  <a class="product-card-item" href="/975/nadalj-4/">
+  
+  <a class="product-card-item" href="/975/nadalj-4/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NADALJ - 4" loading="lazy">
     
@@ -527,7 +708,12 @@
   
   
   
-  <a class="product-card-item" href="/969/nadalj-3/">
+  
+  <a class="product-card-item" href="/969/nadalj-3/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NADALJ - 3" loading="lazy">
     
@@ -543,7 +729,12 @@
   
   
   
-  <a class="product-card-item" href="/959/nadalj-2/">
+  
+  <a class="product-card-item" href="/959/nadalj-2/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="NADALJ - 2" loading="lazy">
     
@@ -559,7 +750,12 @@
   
   
   
-  <a class="product-card-item" href="/935/vu-svet-oko-nas-2/">
+  
+  <a class="product-card-item" href="/935/vu-svet-oko-nas-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1040.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-SVET OKO NAS 2" loading="lazy">
     
@@ -582,7 +778,12 @@
   
   
   
-  <a class="product-card-item" href="/933/vu-rs-svet-oko-nas-2/">
+  
+  <a class="product-card-item" href="/933/vu-rs-svet-oko-nas-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-RS SVET OKO NAS 2" loading="lazy">
     
@@ -605,7 +806,12 @@
   
   
   
-  <a class="product-card-item" href="/928/vu-rs-srpski-2/">
+  
+  <a class="product-card-item" href="/928/vu-rs-srpski-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="870.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-RS SRPSKI 2" loading="lazy">
     
@@ -628,7 +834,12 @@
   
   
   
-  <a class="product-card-item" href="/926/vu-latinica-2/">
+  
+  <a class="product-card-item" href="/926/vu-latinica-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="830.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-LATINICA 2" loading="lazy">
     
@@ -651,7 +862,12 @@
   
   
   
-  <a class="product-card-item" href="/923/vu-gramatika-2/">
+  
+  <a class="product-card-item" href="/923/vu-gramatika-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="890.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-GRAMATIKA 2" loading="lazy">
     
@@ -674,7 +890,12 @@
   
   
   
-  <a class="product-card-item" href="/922/vu-citanka-2/">
+  
+  <a class="product-card-item" href="/922/vu-citanka-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1090.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-ČITANKA 2" loading="lazy">
     
@@ -697,7 +918,12 @@
   
   
   
-  <a class="product-card-item" href="/919/vu-muzicka-kultura-8/">
+  
+  <a class="product-card-item" href="/919/vu-muzicka-kultura-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-MUZIČKA KULTURA 8" loading="lazy">
     
@@ -720,7 +946,12 @@
   
   
   
-  <a class="product-card-item" href="/916/vu-muzicka-kultura-2/">
+  
+  <a class="product-card-item" href="/916/vu-muzicka-kultura-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="930.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-MUZIČKA KULTURA 2" loading="lazy">
     
@@ -743,7 +974,12 @@
   
   
   
-  <a class="product-card-item" href="/912/vu-likovna-kultura-2/">
+  
+  <a class="product-card-item" href="/912/vu-likovna-kultura-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-LIKOVNA KULTURA 2" loading="lazy">
     
@@ -766,7 +1002,12 @@
   
   
   
-  <a class="product-card-item" href="/911/vu-likovnica-2/">
+  
+  <a class="product-card-item" href="/911/vu-likovnica-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-LIKOVNICA 2" loading="lazy">
     
@@ -789,7 +1030,12 @@
   
   
   
-  <a class="product-card-item" href="/910/vu-matematika-2/">
+  
+  <a class="product-card-item" href="/910/vu-matematika-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-MATEMATIKA 2" loading="lazy">
     
@@ -812,7 +1058,12 @@
   
   
   
-  <a class="product-card-item" href="/908/vu-rs-matematika-2-1-i-2-deo/">
+  
+  <a class="product-card-item" href="/908/vu-rs-matematika-2-1-i-2-deo/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-RS MATEMATIKA 2 1. I 2. DEO" loading="lazy">
     
@@ -835,7 +1086,12 @@
   
   
   
-  <a class="product-card-item" href="/906/vu-engleski-2-the-story-garden-2/">
+  
+  <a class="product-card-item" href="/906/vu-engleski-2-the-story-garden-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-ENGLESKI 2, THE STORY GARDEN 2" loading="lazy">
     
@@ -858,7 +1114,12 @@
   
   
   
-  <a class="product-card-item" href="/4513/zu-41819-muzicko-8/">
+  
+  <a class="product-card-item" href="/4513/zu-41819-muzicko-8/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ZU-41819-MUZICKO 8" loading="lazy">
     
@@ -879,7 +1140,12 @@
   
   
   
-  <a class="product-card-item" href="/4510/ge-zb-matematika-6-m/">
+  
+  <a class="product-card-item" href="/4510/ge-zb-matematika-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-ZB MATEMATIKA 6/M" loading="lazy">
     
@@ -902,7 +1168,12 @@
   
   
   
-  <a class="product-card-item" href="/4450/lo-to-i-tehnologija-6-m/">
+  
+  <a class="product-card-item" href="/4450/lo-to-i-tehnologija-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 6/M" loading="lazy">
     
@@ -925,7 +1196,12 @@
   
   
   
-  <a class="product-card-item" href="/4449/lo-geografija-6-m/">
+  
+  <a class="product-card-item" href="/4449/lo-geografija-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1260.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GEOGRAFIJA 6/M" loading="lazy">
     
@@ -948,7 +1224,12 @@
   
   
   
-  <a class="product-card-item" href="/4433/bg-istorija-6/">
+  
+  <a class="product-card-item" href="/4433/bg-istorija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1390.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-ISTORIJA 6" loading="lazy">
     
@@ -971,7 +1252,12 @@
   
   
   
-  <a class="product-card-item" href="/4432/bg-citanka-6/">
+  
+  <a class="product-card-item" href="/4432/bg-citanka-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1320.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-ČITANKA 6" loading="lazy">
     
@@ -994,7 +1280,12 @@
   
   
   
-  <a class="product-card-item" href="/4431/bg-gramatika-6/">
+  
+  <a class="product-card-item" href="/4431/bg-gramatika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1160.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-GRAMATIKA 6" loading="lazy">
     
@@ -1017,7 +1308,12 @@
   
   
   
-  <a class="product-card-item" href="/4425/ge-biologija-6-m/">
+  
+  <a class="product-card-item" href="/4425/ge-biologija-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1430.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-BIOLOGIJA 6/M" loading="lazy">
     
@@ -1040,7 +1336,12 @@
   
   
   
-  <a class="product-card-item" href="/4423/fr-rl-srpski-2/">
+  
+  <a class="product-card-item" href="/4423/fr-rl-srpski-2/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FR - RL SRPSKI 2" loading="lazy">
     
@@ -1061,7 +1362,12 @@
   
   
   
-  <a class="product-card-item" href="/4422/fr-latinica-2/">
+  
+  <a class="product-card-item" href="/4422/fr-latinica-2/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FR - LATINICA 2" loading="lazy">
     
@@ -1082,7 +1388,12 @@
   
   
   
-  <a class="product-card-item" href="/4421/kl-rl-nematernji-7/">
+  
+  <a class="product-card-item" href="/4421/kl-rl-nematernji-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="640.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL NEMATERNJI 7" loading="lazy">
     
@@ -1105,7 +1416,12 @@
   
   
   
-  <a class="product-card-item" href="/4420/lo-citanka-7/">
+  
+  <a class="product-card-item" href="/4420/lo-citanka-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - ČITANKA 7" loading="lazy">
     
@@ -1128,7 +1444,12 @@
   
   
   
-  <a class="product-card-item" href="/4419/lo-tehnika-i-tehnologija-mat-8/">
+  
+  <a class="product-card-item" href="/4419/lo-tehnika-i-tehnologija-mat-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="2100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - TEHNIKA I TEHNOLOGIJA MAT 8" loading="lazy">
     
@@ -1151,7 +1472,12 @@
   
   
   
-  <a class="product-card-item" href="/4418/lo-tehnika-i-tehnologija-8/">
+  
+  <a class="product-card-item" href="/4418/lo-tehnika-i-tehnologija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - TEHNIKA I TEHNOLOGIJA 8" loading="lazy">
     
@@ -1174,7 +1500,12 @@
   
   
   
-  <a class="product-card-item" href="/4417/lo-english-plus-3/">
+  
+  <a class="product-card-item" href="/4417/lo-english-plus-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1870.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - ENGLISH PLUS 3" loading="lazy">
     
@@ -1197,7 +1528,12 @@
   
   
   
-  <a class="product-card-item" href="/4416/lo-rl-hemija-7/">
+  
+  <a class="product-card-item" href="/4416/lo-rl-hemija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - RL HEMIJA 7" loading="lazy">
     
@@ -1220,7 +1556,12 @@
   
   
   
-  <a class="product-card-item" href="/4413/kl-rl-srpski-nematernji-6-m/">
+  
+  <a class="product-card-item" href="/4413/kl-rl-srpski-nematernji-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="640.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL SRPSKI NEMATERNJI 6/M" loading="lazy">
     
@@ -1243,7 +1584,12 @@
   
   
   
-  <a class="product-card-item" href="/4412/kl-gramatika-nematernji-6-m/">
+  
+  <a class="product-card-item" href="/4412/kl-gramatika-nematernji-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="810.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GRAMATIKA NEMATERNJI 6/M" loading="lazy">
     
@@ -1266,7 +1612,12 @@
   
   
   
-  <a class="product-card-item" href="/4411/kl-citanka-nematernji-6-m/">
+  
+  <a class="product-card-item" href="/4411/kl-citanka-nematernji-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA NEMATERNJI 6/M" loading="lazy">
     
@@ -1289,7 +1640,12 @@
   
   
   
-  <a class="product-card-item" href="/4404/kl-informatika-6/">
+  
+  <a class="product-card-item" href="/4404/kl-informatika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-INFORMATIKA 6" loading="lazy">
     
@@ -1312,7 +1668,12 @@
   
   
   
-  <a class="product-card-item" href="/4399/kl-likovno-6/">
+  
+  <a class="product-card-item" href="/4399/kl-likovno-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-LIKOVNO 6" loading="lazy">
     
@@ -1335,7 +1696,12 @@
   
   
   
-  <a class="product-card-item" href="/4396/vu-likovno-4/">
+  
+  <a class="product-card-item" href="/4396/vu-likovno-4/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU - LIKOVNO 4" loading="lazy">
     
@@ -1356,7 +1722,12 @@
   
   
   
-  <a class="product-card-item" href="/4380/ed-3880-digitalni-svet-3/">
+  
+  <a class="product-card-item" href="/4380/ed-3880-digitalni-svet-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-3880-DIGITALNI SVET 3" loading="lazy">
     
@@ -1379,7 +1750,12 @@
   
   
   
-  <a class="product-card-item" href="/4373/lo-to-i-tehnologija-6-mat/">
+  
+  <a class="product-card-item" href="/4373/lo-to-i-tehnologija-6-mat/"
+     data-image="0"
+     data-stock="0"
+     data-price="1790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 6 MAT" loading="lazy">
     
@@ -1402,7 +1778,12 @@
   
   
   
-  <a class="product-card-item" href="/4370/lo-zb-fizika-7/">
+  
+  <a class="product-card-item" href="/4370/lo-zb-fizika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ZB FIZIKA 7" loading="lazy">
     
@@ -1423,7 +1804,12 @@
   
   
   
-  <a class="product-card-item" href="/4369/ge-rl-biologija-7/">
+  
+  <a class="product-card-item" href="/4369/ge-rl-biologija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="935.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL BIOLOGIJA 7" loading="lazy">
     
@@ -1446,7 +1832,12 @@
   
   
   
-  <a class="product-card-item" href="/4354/ge-rl-biologija-6/">
+  
+  <a class="product-card-item" href="/4354/ge-rl-biologija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="935.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL BIOLOGIJA 6" loading="lazy">
     
@@ -1469,7 +1860,12 @@
   
   
   
-  <a class="product-card-item" href="/4345/kl-geografija-6/">
+  
+  <a class="product-card-item" href="/4345/kl-geografija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1260.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GEOGRAFIJA 6" loading="lazy">
     
@@ -1492,7 +1888,12 @@
   
   
   
-  <a class="product-card-item" href="/4334/zu-41713-muzicko-7/">
+  
+  <a class="product-card-item" href="/4334/zu-41713-muzicko-7/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ZU-41713-MUZICKO 7" loading="lazy">
     
@@ -1513,7 +1914,12 @@
   
   
   
-  <a class="product-card-item" href="/4324/lo-zb-matematika-5/">
+  
+  <a class="product-card-item" href="/4324/lo-zb-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ZB MATEMATIKA 5" loading="lazy">
     
@@ -1536,7 +1942,12 @@
   
   
   
-  <a class="product-card-item" href="/4323/lo-matematika-5/">
+  
+  <a class="product-card-item" href="/4323/lo-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MATEMATIKA 5" loading="lazy">
     
@@ -1557,7 +1968,12 @@
   
   
   
-  <a class="product-card-item" href="/4308/ge-biologija-5/">
+  
+  <a class="product-card-item" href="/4308/ge-biologija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1430.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-BIOLOGIJA 5" loading="lazy">
     
@@ -1580,7 +1996,12 @@
   
   
   
-  <a class="product-card-item" href="/4285/da-rl-to-the-top-plus-2/">
+  
+  <a class="product-card-item" href="/4285/da-rl-to-the-top-plus-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1090.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RL TO THE TOP PLUS 2" loading="lazy">
     
@@ -1603,7 +2024,12 @@
   
   
   
-  <a class="product-card-item" href="/4284/da-to-the-top-plus-2/">
+  
+  <a class="product-card-item" href="/4284/da-to-the-top-plus-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1590.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-TO THE TOP PLUS 2" loading="lazy">
     
@@ -1626,7 +2052,12 @@
   
   
   
-  <a class="product-card-item" href="/4283/da-rl-to-the-top-plus-1/">
+  
+  <a class="product-card-item" href="/4283/da-rl-to-the-top-plus-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="1090.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RL TO THE TOP PLUS 1" loading="lazy">
     
@@ -1649,7 +2080,12 @@
   
   
   
-  <a class="product-card-item" href="/4215/kl-zb-fizika-6-m/">
+  
+  <a class="product-card-item" href="/4215/kl-zb-fizika-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL - ZB FIZIKA 6/M" loading="lazy">
     
@@ -1670,7 +2106,12 @@
   
   
   
-  <a class="product-card-item" href="/4209/kl-zb-fizika-7/">
+  
+  <a class="product-card-item" href="/4209/kl-zb-fizika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="950.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB FIZIKA 7" loading="lazy">
     
@@ -1693,7 +2134,12 @@
   
   
   
-  <a class="product-card-item" href="/4199/lo-to-i-tehnologija-8-mat/">
+  
+  <a class="product-card-item" href="/4199/lo-to-i-tehnologija-8-mat/"
+     data-image="0"
+     data-stock="0"
+     data-price="1790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 8 MAT" loading="lazy">
     
@@ -1716,7 +2162,12 @@
   
   
   
-  <a class="product-card-item" href="/4188/lo-ns-matematika-3/">
+  
+  <a class="product-card-item" href="/4188/lo-ns-matematika-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-NS MATEMATIKA 3" loading="lazy">
     
@@ -1739,7 +2190,12 @@
   
   
   
-  <a class="product-card-item" href="/4151/da-rl-prima-plus-a2-2/">
+  
+  <a class="product-card-item" href="/4151/da-rl-prima-plus-a2-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RL PRIMA PLUS A2.2" loading="lazy">
     
@@ -1762,7 +2218,12 @@
   
   
   
-  <a class="product-card-item" href="/4134/lo-matematika-3/">
+  
+  <a class="product-card-item" href="/4134/lo-matematika-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MATEMATIKA 3" loading="lazy">
     
@@ -1785,7 +2246,12 @@
   
   
   
-  <a class="product-card-item" href="/4132/lo-matematika-2/">
+  
+  <a class="product-card-item" href="/4132/lo-matematika-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MATEMATIKA 2" loading="lazy">
     
@@ -1808,7 +2274,12 @@
   
   
   
-  <a class="product-card-item" href="/4022/kl-zb-fizika-8/">
+  
+  <a class="product-card-item" href="/4022/kl-zb-fizika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="910.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB FIZIKA 8" loading="lazy">
     
@@ -1831,7 +2302,12 @@
   
   
   
-  <a class="product-card-item" href="/3976/da-informatika-5/">
+  
+  <a class="product-card-item" href="/3976/da-informatika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-INFORMATIKA 5" loading="lazy">
     
@@ -1854,7 +2330,12 @@
   
   
   
-  <a class="product-card-item" href="/3974/bg-rs-fizika-8/">
+  
+  <a class="product-card-item" href="/3974/bg-rs-fizika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RS FIZIKA 8" loading="lazy">
     
@@ -1877,7 +2358,12 @@
   
   
   
-  <a class="product-card-item" href="/3973/bg-fizika-8/">
+  
+  <a class="product-card-item" href="/3973/bg-fizika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1270.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-FIZIKA 8" loading="lazy">
     
@@ -1900,7 +2386,12 @@
   
   
   
-  <a class="product-card-item" href="/3972/bg-geografija-7/">
+  
+  <a class="product-card-item" href="/3972/bg-geografija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1320.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-GEOGRAFIJA 7" loading="lazy">
     
@@ -1923,7 +2414,12 @@
   
   
   
-  <a class="product-card-item" href="/3935/ed-3141-likovno-3/">
+  
+  <a class="product-card-item" href="/3935/ed-3141-likovno-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="960.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-3141-LIKOVNO 3" loading="lazy">
     
@@ -1946,7 +2442,12 @@
   
   
   
-  <a class="product-card-item" href="/3934/ed-3075-priroda-i-drustvo-3/">
+  
+  <a class="product-card-item" href="/3934/ed-3075-priroda-i-drustvo-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1040.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-3075-PRIRODA I DRUSTVO 3" loading="lazy">
     
@@ -1969,7 +2470,12 @@
   
   
   
-  <a class="product-card-item" href="/3931/ed-3041-rl-srpski-3/">
+  
+  <a class="product-card-item" href="/3931/ed-3041-rl-srpski-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="950.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-3041-RL SRPSKI 3" loading="lazy">
     
@@ -1992,7 +2498,12 @@
   
   
   
-  <a class="product-card-item" href="/3930/ed-3120-citanka-3/">
+  
+  <a class="product-card-item" href="/3930/ed-3120-citanka-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1080.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-3120-CITANKA 3" loading="lazy">
     
@@ -2015,7 +2526,12 @@
   
   
   
-  <a class="product-card-item" href="/3918/da-rl-smart-junior-3/">
+  
+  <a class="product-card-item" href="/3918/da-rl-smart-junior-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1090.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RL SMART JUNIOR 3" loading="lazy">
     
@@ -2038,7 +2554,12 @@
   
   
   
-  <a class="product-card-item" href="/3917/da-smart-junior-3/">
+  
+  <a class="product-card-item" href="/3917/da-smart-junior-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1230.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-SMART JUNIOR 3" loading="lazy">
     
@@ -2061,7 +2582,12 @@
   
   
   
-  <a class="product-card-item" href="/3904/lo-likovno-2/">
+  
+  <a class="product-card-item" href="/3904/lo-likovno-2/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - LIKOVNO 2" loading="lazy">
     
@@ -2082,7 +2608,12 @@
   
   
   
-  <a class="product-card-item" href="/3902/lo-rl-svet-oko-nas-2/">
+  
+  <a class="product-card-item" href="/3902/lo-rl-svet-oko-nas-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="770.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL SVET OKO NAS 2" loading="lazy">
     
@@ -2105,7 +2636,12 @@
   
   
   
-  <a class="product-card-item" href="/3901/lo-svet-oko-nas-2/">
+  
+  <a class="product-card-item" href="/3901/lo-svet-oko-nas-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-SVET OKO NAS 2" loading="lazy">
     
@@ -2128,7 +2664,12 @@
   
   
   
-  <a class="product-card-item" href="/3900/lo-latinica-2/">
+  
+  <a class="product-card-item" href="/3900/lo-latinica-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="830.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-LATINICA 2" loading="lazy">
     
@@ -2151,7 +2692,12 @@
   
   
   
-  <a class="product-card-item" href="/3899/lo-rl-srpski-2/">
+  
+  <a class="product-card-item" href="/3899/lo-rl-srpski-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL SRPSKI 2" loading="lazy">
     
@@ -2174,7 +2720,12 @@
   
   
   
-  <a class="product-card-item" href="/3898/lo-gramatika-2/">
+  
+  <a class="product-card-item" href="/3898/lo-gramatika-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="870.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GRAMATIKA 2" loading="lazy">
     
@@ -2197,7 +2748,12 @@
   
   
   
-  <a class="product-card-item" href="/3897/lo-citanka-2/">
+  
+  <a class="product-card-item" href="/3897/lo-citanka-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ČITANKA 2" loading="lazy">
     
@@ -2220,7 +2776,12 @@
   
   
   
-  <a class="product-card-item" href="/3649/kl-zb-fizika-6/">
+  
+  <a class="product-card-item" href="/3649/kl-zb-fizika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="910.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB FIZIKA 6" loading="lazy">
     
@@ -2243,7 +2804,12 @@
   
   
   
-  <a class="product-card-item" href="/3648/kl-fizika-6/">
+  
+  <a class="product-card-item" href="/3648/kl-fizika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1070.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-FIZIKA 6" loading="lazy">
     
@@ -2266,7 +2832,12 @@
   
   
   
-  <a class="product-card-item" href="/3600/kl-fizika-6-m/">
+  
+  <a class="product-card-item" href="/3600/kl-fizika-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1070.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-FIZIKA 6/M" loading="lazy">
     
@@ -2289,7 +2860,12 @@
   
   
   
-  <a class="product-card-item" href="/3596/da-rl-prima-plus-a1-1/">
+  
+  <a class="product-card-item" href="/3596/da-rl-prima-plus-a1-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RL PRIMA PLUS A1.1" loading="lazy">
     
@@ -2312,7 +2888,12 @@
   
   
   
-  <a class="product-card-item" href="/3595/da-prima-plus-a1-1/">
+  
+  <a class="product-card-item" href="/3595/da-prima-plus-a1-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-PRIMA PLUS A1.1" loading="lazy">
     
@@ -2335,7 +2916,12 @@
   
   
   
-  <a class="product-card-item" href="/3457/lo-to-i-tehnologija-5-mat/">
+  
+  <a class="product-card-item" href="/3457/lo-to-i-tehnologija-5-mat/"
+     data-image="0"
+     data-stock="0"
+     data-price="1790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 5 MAT" loading="lazy">
     
@@ -2358,7 +2944,12 @@
   
   
   
-  <a class="product-card-item" href="/3452/kl-geografija-5/">
+  
+  <a class="product-card-item" href="/3452/kl-geografija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GEOGRAFIJA 5" loading="lazy">
     
@@ -2381,7 +2972,12 @@
   
   
   
-  <a class="product-card-item" href="/3435/kl-rl-playway-to-english-2/">
+  
+  <a class="product-card-item" href="/3435/kl-rl-playway-to-english-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="730.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL PLAYWAY TO ENGLISH 2" loading="lazy">
     
@@ -2404,7 +3000,12 @@
   
   
   
-  <a class="product-card-item" href="/3434/kl-playway-to-english-2/">
+  
+  <a class="product-card-item" href="/3434/kl-playway-to-english-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-PLAYWAY TO ENGLISH 2" loading="lazy">
     
@@ -2427,7 +3028,12 @@
   
   
   
-  <a class="product-card-item" href="/3430/ge-hemija-8/">
+  
+  <a class="product-card-item" href="/3430/ge-hemija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-HEMIJA 8" loading="lazy">
     
@@ -2450,7 +3056,12 @@
   
   
   
-  <a class="product-card-item" href="/3429/ge-rl-hemija-7/">
+  
+  <a class="product-card-item" href="/3429/ge-rl-hemija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="935.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL HEMIJA 7" loading="lazy">
     
@@ -2473,7 +3084,12 @@
   
   
   
-  <a class="product-card-item" href="/3428/ge-hemija-7/">
+  
+  <a class="product-card-item" href="/3428/ge-hemija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-HEMIJA 7" loading="lazy">
     
@@ -2496,7 +3112,12 @@
   
   
   
-  <a class="product-card-item" href="/3421/lo-to-i-tehnologija-8/">
+  
+  <a class="product-card-item" href="/3421/lo-to-i-tehnologija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 8" loading="lazy">
     
@@ -2519,7 +3140,12 @@
   
   
   
-  <a class="product-card-item" href="/3287/ge-matematika-6-m/">
+  
+  <a class="product-card-item" href="/3287/ge-matematika-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-MATEMATIKA 6/M" loading="lazy">
     
@@ -2542,7 +3168,12 @@
   
   
   
-  <a class="product-card-item" href="/3281/lo-to-i-tehnologija-6/">
+  
+  <a class="product-card-item" href="/3281/lo-to-i-tehnologija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 6" loading="lazy">
     
@@ -2565,7 +3196,12 @@
   
   
   
-  <a class="product-card-item" href="/3067/lo-muzicko-6/">
+  
+  <a class="product-card-item" href="/3067/lo-muzicko-6/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MUZICKO 6" loading="lazy">
     
@@ -2589,7 +3225,12 @@
   
   
   
-  <a class="product-card-item" href="/3064/ge-rl-matematika-7/">
+  
+  <a class="product-card-item" href="/3064/ge-rl-matematika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL MATEMATIKA 7" loading="lazy">
     
@@ -2612,7 +3253,12 @@
   
   
   
-  <a class="product-card-item" href="/3061/ge-rl-matematika-6/">
+  
+  <a class="product-card-item" href="/3061/ge-rl-matematika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL MATEMATIKA 6" loading="lazy">
     
@@ -2635,7 +3281,12 @@
   
   
   
-  <a class="product-card-item" href="/3060/ge-matematika-6/">
+  
+  <a class="product-card-item" href="/3060/ge-matematika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-MATEMATIKA 6" loading="lazy">
     
@@ -2658,7 +3309,12 @@
   
   
   
-  <a class="product-card-item" href="/2087/ge-biologija-8/">
+  
+  <a class="product-card-item" href="/2087/ge-biologija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1485.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-BIOLOGIJA 8" loading="lazy">
     
@@ -2681,7 +3337,12 @@
   
   
   
-  <a class="product-card-item" href="/2078/lo-muzicko-2/">
+  
+  <a class="product-card-item" href="/2078/lo-muzicko-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="930.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MUZIČKO 2" loading="lazy">
     
@@ -2704,7 +3365,12 @@
   
   
   
-  <a class="product-card-item" href="/2051/lo-hemija-7/">
+  
+  <a class="product-card-item" href="/2051/lo-hemija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - HEMIJA 7" loading="lazy">
     
@@ -2727,7 +3393,12 @@
   
   
   
-  <a class="product-card-item" href="/1772/kl-biologija-6/">
+  
+  <a class="product-card-item" href="/1772/kl-biologija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1390.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-BIOLOGIJA 6" loading="lazy">
     
@@ -2750,7 +3421,12 @@
   
   
   
-  <a class="product-card-item" href="/1760/kl-biologija-5/">
+  
+  <a class="product-card-item" href="/1760/kl-biologija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1390.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-BIOLOGIJA 5" loading="lazy">
     
@@ -2773,7 +3449,12 @@
   
   
   
-  <a class="product-card-item" href="/1698/bg-biologija-7/">
+  
+  <a class="product-card-item" href="/1698/bg-biologija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1710.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-BIOLOGIJA 7" loading="lazy">
     
@@ -2796,7 +3477,12 @@
   
   
   
-  <a class="product-card-item" href="/1628/bg-rs-biologija-7/">
+  
+  <a class="product-card-item" href="/1628/bg-rs-biologija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="910.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RS BIOLOGIJA 7" loading="lazy">
     
@@ -2819,7 +3505,12 @@
   
   
   
-  <a class="product-card-item" href="/1564/kl-super-minds-2/">
+  
+  <a class="product-card-item" href="/1564/kl-super-minds-2/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL - SUPER MINDS 2" loading="lazy">
     
@@ -2840,7 +3531,12 @@
   
   
   
-  <a class="product-card-item" href="/1558/lo-istorija-7/">
+  
+  <a class="product-card-item" href="/1558/lo-istorija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - ISTORIJA 7" loading="lazy">
     
@@ -2863,7 +3559,12 @@
   
   
   
-  <a class="product-card-item" href="/1544/fr-likovno-3/">
+  
+  <a class="product-card-item" href="/1544/fr-likovno-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1750.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FR-LIKOVNO 3" loading="lazy">
     
@@ -2886,7 +3587,12 @@
   
   
   
-  <a class="product-card-item" href="/1543/lo-rl-family-and-friends-2/">
+  
+  <a class="product-card-item" href="/1543/lo-rl-family-and-friends-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - RL FAMILY AND FRIENDS 2" loading="lazy">
     
@@ -2909,7 +3615,12 @@
   
   
   
-  <a class="product-card-item" href="/1541/lo-family-and-friends-2/">
+  
+  <a class="product-card-item" href="/1541/lo-family-and-friends-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1360.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - FAMILY AND FRIENDS 2" loading="lazy">
     
@@ -2932,7 +3643,12 @@
   
   
   
-  <a class="product-card-item" href="/154/ge-rl-biologija-5/">
+  
+  <a class="product-card-item" href="/154/ge-rl-biologija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL BIOLOGIJA 5" loading="lazy">
     
@@ -2953,7 +3669,12 @@
   
   
   
-  <a class="product-card-item" href="/1473/kl-muzicka-kultura-7/">
+  
+  <a class="product-card-item" href="/1473/kl-muzicka-kultura-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL - MUZIČKA KULTURA 7" loading="lazy">
     
@@ -2976,7 +3697,12 @@
   
   
   
-  <a class="product-card-item" href="/1469/kl-matematika-5/">
+  
+  <a class="product-card-item" href="/1469/kl-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL - MATEMATIKA 5 " loading="lazy">
     
@@ -2999,7 +3725,12 @@
   
   
   
-  <a class="product-card-item" href="/1468/fr-likovna-kultura-4/">
+  
+  <a class="product-card-item" href="/1468/fr-likovna-kultura-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1750.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FR - LIKOVNA KULTURA 4" loading="lazy">
     
@@ -3022,7 +3753,12 @@
   
   
   
-  <a class="product-card-item" href="/1467/ed-3160-muzicko-3/">
+  
+  <a class="product-card-item" href="/1467/ed-3160-muzicko-3/"
+     data-image="0"
+     data-stock="0"
+     data-price=""
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-3160-MUZIČKO 3" loading="lazy">
     
@@ -3043,7 +3779,12 @@
   
   
   
-  <a class="product-card-item" href="/1465/ed-3076-rl-priroda-i-drustvo-3/">
+  
+  <a class="product-card-item" href="/1465/ed-3076-rl-priroda-i-drustvo-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1080.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-3076-RL PRIRODA I DRUŠTVO 3" loading="lazy">
     
@@ -3066,7 +3807,12 @@
   
   
   
-  <a class="product-card-item" href="/1463/ed-3342-matematika-3b/">
+  
+  <a class="product-card-item" href="/1463/ed-3342-matematika-3b/"
+     data-image="0"
+     data-stock="0"
+     data-price="1080.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-3342-MATEMATIKA 3B" loading="lazy">
     
@@ -3089,7 +3835,12 @@
   
   
   
-  <a class="product-card-item" href="/1462/ed-7125-informatika-7/">
+  
+  <a class="product-card-item" href="/1462/ed-7125-informatika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-7125-INFORMATIKA 7" loading="lazy">
     
@@ -3112,7 +3863,12 @@
   
   
   
-  <a class="product-card-item" href="/1458/ed-5141-citanka-5/">
+  
+  <a class="product-card-item" href="/1458/ed-5141-citanka-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-5141-ČITANKA 5" loading="lazy">
     
@@ -3135,7 +3891,12 @@
   
   
   
-  <a class="product-card-item" href="/1332/da-geografija-7/">
+  
+  <a class="product-card-item" href="/1332/da-geografija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1370.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-GEOGRAFIJA 7" loading="lazy">
     
@@ -3158,7 +3919,12 @@
   
   
   
-  <a class="product-card-item" href="/1331/da-biologija-5/">
+  
+  <a class="product-card-item" href="/1331/da-biologija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1490.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-BIOLOGIJA 5" loading="lazy">
     
@@ -3181,7 +3947,12 @@
   
   
   
-  <a class="product-card-item" href="/1330/da-prima-plus-a2-2/">
+  
+  <a class="product-card-item" href="/1330/da-prima-plus-a2-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-PRIMA PLUS A2.2" loading="lazy">
     
@@ -3204,7 +3975,12 @@
   
   
   
-  <a class="product-card-item" href="/1329/da-rs-prima-plus-a2-1/">
+  
+  <a class="product-card-item" href="/1329/da-rs-prima-plus-a2-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RS PRIMA PLUS A2.1" loading="lazy">
     
@@ -3227,7 +4003,12 @@
   
   
   
-  <a class="product-card-item" href="/1326/da-prima-plus-a2-1/">
+  
+  <a class="product-card-item" href="/1326/da-prima-plus-a2-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-PRIMA PLUS A2.1" loading="lazy">
     
@@ -3250,7 +4031,12 @@
   
   
   
-  <a class="product-card-item" href="/1324/da-rs-prima-plus-a1-2/">
+  
+  <a class="product-card-item" href="/1324/da-rs-prima-plus-a1-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RS PRIMA PLUS A1.2" loading="lazy">
     
@@ -3273,7 +4059,12 @@
   
   
   
-  <a class="product-card-item" href="/1323/da-prima-plus-a1-2/">
+  
+  <a class="product-card-item" href="/1323/da-prima-plus-a1-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-PRIMA PLUS A1.2" loading="lazy">
     
@@ -3296,7 +4087,12 @@
   
   
   
-  <a class="product-card-item" href="/1322/da-rs-to-the-top-plus-4/">
+  
+  <a class="product-card-item" href="/1322/da-rs-to-the-top-plus-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1090.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RS TO THE TOP PLUS 4" loading="lazy">
     
@@ -3319,7 +4115,12 @@
   
   
   
-  <a class="product-card-item" href="/1321/da-to-the-top-plus-4/">
+  
+  <a class="product-card-item" href="/1321/da-to-the-top-plus-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1590.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-TO THE TOP PLUS 4" loading="lazy">
     
@@ -3342,7 +4143,12 @@
   
   
   
-  <a class="product-card-item" href="/1320/da-rs-to-the-top-plus-3/">
+  
+  <a class="product-card-item" href="/1320/da-rs-to-the-top-plus-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1090.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RS TO THE TOP PLUS 3" loading="lazy">
     
@@ -3365,7 +4171,12 @@
   
   
   
-  <a class="product-card-item" href="/1317/da-to-the-top-plus-3/">
+  
+  <a class="product-card-item" href="/1317/da-to-the-top-plus-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1590.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-TO THE TOP PLUS 3" loading="lazy">
     
@@ -3388,7 +4199,12 @@
   
   
   
-  <a class="product-card-item" href="/1316/da-to-the-top-plus-1/">
+  
+  <a class="product-card-item" href="/1316/da-to-the-top-plus-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="1590.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-TO THE TOP PLUS 1" loading="lazy">
     
@@ -3411,7 +4227,12 @@
   
   
   
-  <a class="product-card-item" href="/1315/da-rs-smart-junior-4/">
+  
+  <a class="product-card-item" href="/1315/da-rs-smart-junior-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1090.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-RS SMART JUNIOR 4" loading="lazy">
     
@@ -3434,7 +4255,12 @@
   
   
   
-  <a class="product-card-item" href="/1313/da-smart-junior-4/">
+  
+  <a class="product-card-item" href="/1313/da-smart-junior-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-SMART JUNIOR 4" loading="lazy">
     
@@ -3457,7 +4283,12 @@
   
   
   
-  <a class="product-card-item" href="/1308/da-smart-junior-2/">
+  
+  <a class="product-card-item" href="/1308/da-smart-junior-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="DA-SMART JUNIOR 2" loading="lazy">
     
@@ -3480,7 +4311,12 @@
   
   
   
-  <a class="product-card-item" href="/1305/zavod-nas-klass-7-3/">
+  
+  <a class="product-card-item" href="/1305/zavod-nas-klass-7-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="739.2"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ZAVOD-NAŠ KLASS 7/3" loading="lazy">
     
@@ -3503,7 +4339,12 @@
   
   
   
-  <a class="product-card-item" href="/1304/lo-digitalni-svet-2/">
+  
+  <a class="product-card-item" href="/1304/lo-digitalni-svet-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO - DIGITALNI SVET 2" loading="lazy">
     
@@ -3526,7 +4367,12 @@
   
   
   
-  <a class="product-card-item" href="/1303/zavod-rs-nas-klass-7-3/">
+  
+  <a class="product-card-item" href="/1303/zavod-rs-nas-klass-7-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="495.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ZAVOD-RS NAŠ KLASS 7/3" loading="lazy">
     
@@ -3549,7 +4395,12 @@
   
   
   
-  <a class="product-card-item" href="/1302/zavod-muzicko-8/">
+  
+  <a class="product-card-item" href="/1302/zavod-muzicko-8/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ZAVOD-MUZIČKO 8" loading="lazy">
     
@@ -3573,7 +4424,12 @@
   
   
   
-  <a class="product-card-item" href="/1301/zavod-muzicko-6/">
+  
+  <a class="product-card-item" href="/1301/zavod-muzicko-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="847.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ZAVOD-MUZIČKO 6" loading="lazy">
     
@@ -3596,7 +4452,12 @@
   
   
   
-  <a class="product-card-item" href="/1300/teb-rs-project-5/">
+  
+  <a class="product-card-item" href="/1300/teb-rs-project-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="880.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEB-RS PROJECT 5" loading="lazy">
     
@@ -3619,7 +4480,12 @@
   
   
   
-  <a class="product-card-item" href="/1299/teb-project-5/">
+  
+  <a class="product-card-item" href="/1299/teb-project-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEB-PROJECT 5" loading="lazy">
     
@@ -3642,7 +4508,12 @@
   
   
   
-  <a class="product-card-item" href="/1298/teb-rs-project-4/">
+  
+  <a class="product-card-item" href="/1298/teb-rs-project-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="880.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEB-RS PROJECT 4" loading="lazy">
     
@@ -3665,7 +4536,12 @@
   
   
   
-  <a class="product-card-item" href="/1295/teb-project-4/">
+  
+  <a class="product-card-item" href="/1295/teb-project-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEB-PROJECT 4" loading="lazy">
     
@@ -3688,7 +4564,12 @@
   
   
   
-  <a class="product-card-item" href="/1294/teb-rs-project-3/">
+  
+  <a class="product-card-item" href="/1294/teb-rs-project-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="880.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEB-RS PROJECT 3" loading="lazy">
     
@@ -3711,7 +4592,12 @@
   
   
   
-  <a class="product-card-item" href="/1293/teb-project-3/">
+  
+  <a class="product-card-item" href="/1293/teb-project-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEB-PROJECT 3" loading="lazy">
     
@@ -3734,7 +4620,12 @@
   
   
   
-  <a class="product-card-item" href="/1292/teb-project-2/">
+  
+  <a class="product-card-item" href="/1292/teb-project-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1290.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEB-PROJECT 2" loading="lazy">
     
@@ -3757,7 +4648,12 @@
   
   
   
-  <a class="product-card-item" href="/1291/teb-rs-project-2/">
+  
+  <a class="product-card-item" href="/1291/teb-rs-project-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="880.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TEB-RS PROJECT 2" loading="lazy">
     
@@ -3780,7 +4676,12 @@
   
   
   
-  <a class="product-card-item" href="/1287/kc-zb-matematika-7/">
+  
+  <a class="product-card-item" href="/1287/kc-zb-matematika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1200.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KC-ZB MATEMATIKA 7" loading="lazy">
     
@@ -3803,7 +4704,12 @@
   
   
   
-  <a class="product-card-item" href="/1286/kc-matematika-7/">
+  
+  <a class="product-card-item" href="/1286/kc-matematika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1200.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KC-MATEMATIKA 7" loading="lazy">
     
@@ -3826,7 +4732,12 @@
   
   
   
-  <a class="product-card-item" href="/1284/kc-zb-matematika-6/">
+  
+  <a class="product-card-item" href="/1284/kc-zb-matematika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1200.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KC-ZB MATEMATIKA 6" loading="lazy">
     
@@ -3849,7 +4760,12 @@
   
   
   
-  <a class="product-card-item" href="/1283/kc-matematika-6/">
+  
+  <a class="product-card-item" href="/1283/kc-matematika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1200.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KC-MATEMATIKA 6" loading="lazy">
     
@@ -3872,7 +4788,12 @@
   
   
   
-  <a class="product-card-item" href="/1282/kc-zb-matematika-5/">
+  
+  <a class="product-card-item" href="/1282/kc-zb-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1200.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KC-ZB MATEMATIKA 5" loading="lazy">
     
@@ -3895,7 +4816,12 @@
   
   
   
-  <a class="product-card-item" href="/1281/kc-matematika-5/">
+  
+  <a class="product-card-item" href="/1281/kc-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1200.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KC-MATEMATIKA 5" loading="lazy">
     
@@ -3918,7 +4844,12 @@
   
   
   
-  <a class="product-card-item" href="/1280/lo-geografija-8-m/">
+  
+  <a class="product-card-item" href="/1280/lo-geografija-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1370.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GEOGRAFIJA 8/M" loading="lazy">
     
@@ -3941,7 +4872,12 @@
   
   
   
-  <a class="product-card-item" href="/1279/lo-to-i-tehnologija-8-m-mat/">
+  
+  <a class="product-card-item" href="/1279/lo-to-i-tehnologija-8-m-mat/"
+     data-image="0"
+     data-stock="0"
+     data-price="1790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 8/M MAT" loading="lazy">
     
@@ -3964,7 +4900,12 @@
   
   
   
-  <a class="product-card-item" href="/1277/lo-to-i-tehnologija-8-m/">
+  
+  <a class="product-card-item" href="/1277/lo-to-i-tehnologija-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 8/M" loading="lazy">
     
@@ -3987,7 +4928,12 @@
   
   
   
-  <a class="product-card-item" href="/1276/lo-geografija-7-m/">
+  
+  <a class="product-card-item" href="/1276/lo-geografija-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1370.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GEOGRAFIJA 7/M" loading="lazy">
     
@@ -4010,7 +4956,12 @@
   
   
   
-  <a class="product-card-item" href="/1275/lo-to-i-tehnologija-7-m-mat/">
+  
+  <a class="product-card-item" href="/1275/lo-to-i-tehnologija-7-m-mat/"
+     data-image="0"
+     data-stock="0"
+     data-price="2100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 7/M MAT" loading="lazy">
     
@@ -4033,7 +4984,12 @@
   
   
   
-  <a class="product-card-item" href="/1274/lo-to-i-tehnologija-7-m/">
+  
+  <a class="product-card-item" href="/1274/lo-to-i-tehnologija-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 7/M" loading="lazy">
     
@@ -4056,7 +5012,12 @@
   
   
   
-  <a class="product-card-item" href="/1273/lo-to-i-tehnologija-6-m-mat/">
+  
+  <a class="product-card-item" href="/1273/lo-to-i-tehnologija-6-m-mat/"
+     data-image="0"
+     data-stock="0"
+     data-price="1790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 6/M MAT" loading="lazy">
     
@@ -4079,7 +5040,12 @@
   
   
   
-  <a class="product-card-item" href="/1272/lo-geografija-5-m/">
+  
+  <a class="product-card-item" href="/1272/lo-geografija-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1260.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GEOGRAFIJA 5/M" loading="lazy">
     
@@ -4102,7 +5068,12 @@
   
   
   
-  <a class="product-card-item" href="/1271/lo-to-i-tehnologija-5-m/">
+  
+  <a class="product-card-item" href="/1271/lo-to-i-tehnologija-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 5/M" loading="lazy">
     
@@ -4125,7 +5096,12 @@
   
   
   
-  <a class="product-card-item" href="/1269/lo-to-i-tehnologija-5-m-mat/">
+  
+  <a class="product-card-item" href="/1269/lo-to-i-tehnologija-5-m-mat/"
+     data-image="0"
+     data-stock="0"
+     data-price="1790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 5/M MAT" loading="lazy">
     
@@ -4148,7 +5124,12 @@
   
   
   
-  <a class="product-card-item" href="/1267/lo-digitalni-svet-3-m/">
+  
+  <a class="product-card-item" href="/1267/lo-digitalni-svet-3-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-DIGITALNI SVET 3/M" loading="lazy">
     
@@ -4171,7 +5152,12 @@
   
   
   
-  <a class="product-card-item" href="/1266/lo-digitalni-svet-2-m/">
+  
+  <a class="product-card-item" href="/1266/lo-digitalni-svet-2-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-DIGITALNI SVET 2/M" loading="lazy">
     
@@ -4194,7 +5180,12 @@
   
   
   
-  <a class="product-card-item" href="/1262/kl-zb-fizika-8-m/">
+  
+  <a class="product-card-item" href="/1262/kl-zb-fizika-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="950.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB FIZIKA 8/M" loading="lazy">
     
@@ -4217,7 +5208,12 @@
   
   
   
-  <a class="product-card-item" href="/1260/kl-fizika-8-m/">
+  
+  <a class="product-card-item" href="/1260/kl-fizika-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1110.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-FIZIKA 8/M" loading="lazy">
     
@@ -4240,7 +5236,12 @@
   
   
   
-  <a class="product-card-item" href="/1259/kl-istorija-8-m/">
+  
+  <a class="product-card-item" href="/1259/kl-istorija-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ISTORIJA 8/M" loading="lazy">
     
@@ -4263,7 +5264,12 @@
   
   
   
-  <a class="product-card-item" href="/1258/kl-zb-matematika-8-m/">
+  
+  <a class="product-card-item" href="/1258/kl-zb-matematika-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB MATEMATIKA 8/M" loading="lazy">
     
@@ -4286,7 +5292,12 @@
   
   
   
-  <a class="product-card-item" href="/1256/kl-rl-srpski-nematernji-8-m/">
+  
+  <a class="product-card-item" href="/1256/kl-rl-srpski-nematernji-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="640.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL SRPSKI NEMATERNJI 8/M" loading="lazy">
     
@@ -4309,7 +5320,12 @@
   
   
   
-  <a class="product-card-item" href="/1255/kl-gramatika-nematernji-8-m/">
+  
+  <a class="product-card-item" href="/1255/kl-gramatika-nematernji-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="810.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GRAMATIKA NEMATERNJI 8/M" loading="lazy">
     
@@ -4332,7 +5348,12 @@
   
   
   
-  <a class="product-card-item" href="/1253/kl-citanka-nematernji-8-m/">
+  
+  <a class="product-card-item" href="/1253/kl-citanka-nematernji-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA NEMATERNJI 8/M" loading="lazy">
     
@@ -4355,7 +5376,12 @@
   
   
   
-  <a class="product-card-item" href="/1250/kl-informatika-7-m/">
+  
+  <a class="product-card-item" href="/1250/kl-informatika-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-INFORMATIKA 7/M" loading="lazy">
     
@@ -4378,7 +5404,12 @@
   
   
   
-  <a class="product-card-item" href="/1249/kl-zb-fizika-7-m/">
+  
+  <a class="product-card-item" href="/1249/kl-zb-fizika-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="950.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB FIZIKA 7/M" loading="lazy">
     
@@ -4401,7 +5432,12 @@
   
   
   
-  <a class="product-card-item" href="/1248/kl-fizika-7-m/">
+  
+  <a class="product-card-item" href="/1248/kl-fizika-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1110.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-FIZIKA 7/M" loading="lazy">
     
@@ -4424,7 +5460,12 @@
   
   
   
-  <a class="product-card-item" href="/1247/kl-istorija-7-m/">
+  
+  <a class="product-card-item" href="/1247/kl-istorija-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ISTORIJA 7/M" loading="lazy">
     
@@ -4447,7 +5488,12 @@
   
   
   
-  <a class="product-card-item" href="/1245/kl-rl-srpski-nematernji-3-m/">
+  
+  <a class="product-card-item" href="/1245/kl-rl-srpski-nematernji-3-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="610.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL SRPSKI NEMATERNJI 3/M" loading="lazy">
     
@@ -4470,7 +5516,12 @@
   
   
   
-  <a class="product-card-item" href="/1243/kl-gramatika-nematernji-7-m/">
+  
+  <a class="product-card-item" href="/1243/kl-gramatika-nematernji-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="810.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GRAMATIKA NEMATERNJI 7/M" loading="lazy">
     
@@ -4493,7 +5544,12 @@
   
   
   
-  <a class="product-card-item" href="/1240/kl-citanka-nematernji-7-m/">
+  
+  <a class="product-card-item" href="/1240/kl-citanka-nematernji-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA NEMATERNJI 7/M" loading="lazy">
     
@@ -4516,7 +5572,12 @@
   
   
   
-  <a class="product-card-item" href="/1239/kl-informatika-6-m/">
+  
+  <a class="product-card-item" href="/1239/kl-informatika-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-INFORMATIKA 6/M" loading="lazy">
     
@@ -4539,7 +5600,12 @@
   
   
   
-  <a class="product-card-item" href="/1238/kl-zb-fizika-6-m/">
+  
+  <a class="product-card-item" href="/1238/kl-zb-fizika-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="910.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB FIZIKA 6/M" loading="lazy">
     
@@ -4562,7 +5628,12 @@
   
   
   
-  <a class="product-card-item" href="/1237/kl-istorija-6-m/">
+  
+  <a class="product-card-item" href="/1237/kl-istorija-6-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1220.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ISTORIJA 6/M" loading="lazy">
     
@@ -4585,7 +5656,12 @@
   
   
   
-  <a class="product-card-item" href="/1236/kl-informatika-5-m/">
+  
+  <a class="product-card-item" href="/1236/kl-informatika-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-INFORMATIKA 5/M" loading="lazy">
     
@@ -4608,7 +5684,12 @@
   
   
   
-  <a class="product-card-item" href="/1235/kl-istorija-5-m/">
+  
+  <a class="product-card-item" href="/1235/kl-istorija-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ISTORIJA 5/M" loading="lazy">
     
@@ -4631,7 +5712,12 @@
   
   
   
-  <a class="product-card-item" href="/1234/kl-zb-matematika-5-m/">
+  
+  <a class="product-card-item" href="/1234/kl-zb-matematika-5-m/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB MATEMATIKA 5/M" loading="lazy">
     
@@ -4655,7 +5741,12 @@
   
   
   
-  <a class="product-card-item" href="/1233/kl-matematika-5-m/">
+  
+  <a class="product-card-item" href="/1233/kl-matematika-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-MATEMATIKA 5/M" loading="lazy">
     
@@ -4678,7 +5769,12 @@
   
   
   
-  <a class="product-card-item" href="/1229/kl-rs-nematernji-5-m/">
+  
+  <a class="product-card-item" href="/1229/kl-rs-nematernji-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="640.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RS NEMATERNJI 5/M" loading="lazy">
     
@@ -4701,7 +5797,12 @@
   
   
   
-  <a class="product-card-item" href="/1228/kl-gramatika-nematernji-5-m/">
+  
+  <a class="product-card-item" href="/1228/kl-gramatika-nematernji-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="810.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GRAMATIKA NEMATERNJI 5/M" loading="lazy">
     
@@ -4724,7 +5825,12 @@
   
   
   
-  <a class="product-card-item" href="/1227/kl-citanka-nematernji-5-m/">
+  
+  <a class="product-card-item" href="/1227/kl-citanka-nematernji-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA NEMATERNJI 5/M" loading="lazy">
     
@@ -4747,7 +5853,12 @@
   
   
   
-  <a class="product-card-item" href="/1226/kl-citanka-nematernji-3-m/">
+  
+  <a class="product-card-item" href="/1226/kl-citanka-nematernji-3-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1060.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA NEMATERNJI 3/M" loading="lazy">
     
@@ -4770,7 +5881,12 @@
   
   
   
-  <a class="product-card-item" href="/1225/kl-citanka-nematernji-2-m/">
+  
+  <a class="product-card-item" href="/1225/kl-citanka-nematernji-2-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA NEMATERNJI 2/M" loading="lazy">
     
@@ -4793,7 +5909,12 @@
   
   
   
-  <a class="product-card-item" href="/1223/lo-zb-fizika-8/">
+  
+  <a class="product-card-item" href="/1223/lo-zb-fizika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ZB FIZIKA 8" loading="lazy">
     
@@ -4816,7 +5937,12 @@
   
   
   
-  <a class="product-card-item" href="/1222/lo-fizika-8/">
+  
+  <a class="product-card-item" href="/1222/lo-fizika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1320.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-FIZIKA 8" loading="lazy">
     
@@ -4839,7 +5965,12 @@
   
   
   
-  <a class="product-card-item" href="/1221/lo-geografija-8/">
+  
+  <a class="product-card-item" href="/1221/lo-geografija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1370.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GEOGRAFIJA 8" loading="lazy">
     
@@ -4862,7 +5993,12 @@
   
   
   
-  <a class="product-card-item" href="/1220/lo-muzicko-8/">
+  
+  <a class="product-card-item" href="/1220/lo-muzicko-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MUZIČKO 8" loading="lazy">
     
@@ -4885,7 +6021,12 @@
   
   
   
-  <a class="product-card-item" href="/122/bg-rl-srpski-6/">
+  
+  <a class="product-card-item" href="/122/bg-rl-srpski-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="910.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RL SRPSKI 6" loading="lazy">
     
@@ -4908,7 +6049,12 @@
   
   
   
-  <a class="product-card-item" href="/1219/lo-rl-srpski-8/">
+  
+  <a class="product-card-item" href="/1219/lo-rl-srpski-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="810.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL SRPSKI 8" loading="lazy">
     
@@ -4931,7 +6077,12 @@
   
   
   
-  <a class="product-card-item" href="/1217/lo-gramatika-8/">
+  
+  <a class="product-card-item" href="/1217/lo-gramatika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1040.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GRAMATIKA 8" loading="lazy">
     
@@ -4954,7 +6105,12 @@
   
   
   
-  <a class="product-card-item" href="/1213/lo-citanka-8/">
+  
+  <a class="product-card-item" href="/1213/lo-citanka-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ČITANKA 8" loading="lazy">
     
@@ -4977,7 +6133,12 @@
   
   
   
-  <a class="product-card-item" href="/1212/lo-geografija-7/">
+  
+  <a class="product-card-item" href="/1212/lo-geografija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1370.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GEOGRAFIJA 7" loading="lazy">
     
@@ -5000,7 +6161,12 @@
   
   
   
-  <a class="product-card-item" href="/1211/lo-to-i-tehnologija-mat/">
+  
+  <a class="product-card-item" href="/1211/lo-to-i-tehnologija-mat/"
+     data-image="0"
+     data-stock="1"
+     data-price="2100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA MAT" loading="lazy">
     
@@ -5024,7 +6190,12 @@
   
   
   
-  <a class="product-card-item" href="/1210/lo-to-i-tehnologija-7/">
+  
+  <a class="product-card-item" href="/1210/lo-to-i-tehnologija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 7" loading="lazy">
     
@@ -5047,7 +6218,12 @@
   
   
   
-  <a class="product-card-item" href="/1209/lo-muzicko-7/">
+  
+  <a class="product-card-item" href="/1209/lo-muzicko-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MUZIČKO 7" loading="lazy">
     
@@ -5070,7 +6246,12 @@
   
   
   
-  <a class="product-card-item" href="/1207/lo-gramatika-7/">
+  
+  <a class="product-card-item" href="/1207/lo-gramatika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1040.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GRAMATIKA 7" loading="lazy">
     
@@ -5093,7 +6274,12 @@
   
   
   
-  <a class="product-card-item" href="/1203/lo-rl-srpski-7/">
+  
+  <a class="product-card-item" href="/1203/lo-rl-srpski-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL SRPSKI 7" loading="lazy">
     
@@ -5116,7 +6302,12 @@
   
   
   
-  <a class="product-card-item" href="/1202/lo-geografija-6/">
+  
+  <a class="product-card-item" href="/1202/lo-geografija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1260.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GEOGRAFIJA 6" loading="lazy">
     
@@ -5139,7 +6330,12 @@
   
   
   
-  <a class="product-card-item" href="/1201/lo-gramatika-6/">
+  
+  <a class="product-card-item" href="/1201/lo-gramatika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1040.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GRAMATIKA 6" loading="lazy">
     
@@ -5162,7 +6358,12 @@
   
   
   
-  <a class="product-card-item" href="/1198/lo-citanka-6/">
+  
+  <a class="product-card-item" href="/1198/lo-citanka-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ČITANKA 6" loading="lazy">
     
@@ -5185,7 +6386,12 @@
   
   
   
-  <a class="product-card-item" href="/1197/lo-geografija-5/">
+  
+  <a class="product-card-item" href="/1197/lo-geografija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1260.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GEOGRAFIJA 5" loading="lazy">
     
@@ -5208,7 +6414,12 @@
   
   
   
-  <a class="product-card-item" href="/1195/lo-to-i-tehnologija-5/">
+  
+  <a class="product-card-item" href="/1195/lo-to-i-tehnologija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-TO I TEHNOLOGIJA 5" loading="lazy">
     
@@ -5231,7 +6442,12 @@
   
   
   
-  <a class="product-card-item" href="/1194/lo-muzicko-5/">
+  
+  <a class="product-card-item" href="/1194/lo-muzicko-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MUZIČKO 5" loading="lazy">
     
@@ -5254,7 +6470,12 @@
   
   
   
-  <a class="product-card-item" href="/1193/lo-matematika-5/">
+  
+  <a class="product-card-item" href="/1193/lo-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MATEMATIKA 5" loading="lazy">
     
@@ -5277,7 +6498,12 @@
   
   
   
-  <a class="product-card-item" href="/1191/lo-gramatika-5/">
+  
+  <a class="product-card-item" href="/1191/lo-gramatika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="960.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GRAMATIKA 5" loading="lazy">
     
@@ -5300,7 +6526,12 @@
   
   
   
-  <a class="product-card-item" href="/1190/lo-citanka-5/">
+  
+  <a class="product-card-item" href="/1190/lo-citanka-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ČITANKA 5" loading="lazy">
     
@@ -5323,7 +6554,12 @@
   
   
   
-  <a class="product-card-item" href="/1189/lo-digitalni-svet-4/">
+  
+  <a class="product-card-item" href="/1189/lo-digitalni-svet-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-DIGITALNI SVET 4" loading="lazy">
     
@@ -5346,7 +6582,12 @@
   
   
   
-  <a class="product-card-item" href="/1186/lo-rl-priroda-i-drustvo-4/">
+  
+  <a class="product-card-item" href="/1186/lo-rl-priroda-i-drustvo-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL PRIRODA I DRUŠTVO 4" loading="lazy">
     
@@ -5369,7 +6610,12 @@
   
   
   
-  <a class="product-card-item" href="/1184/lo-priroda-i-drustvo-4/">
+  
+  <a class="product-card-item" href="/1184/lo-priroda-i-drustvo-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-PRIRODA I DRUŠTVO 4" loading="lazy">
     
@@ -5392,7 +6638,12 @@
   
   
   
-  <a class="product-card-item" href="/1181/lo-likovno-4/">
+  
+  <a class="product-card-item" href="/1181/lo-likovno-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="960.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-LIKOVNO 4" loading="lazy">
     
@@ -5415,7 +6666,12 @@
   
   
   
-  <a class="product-card-item" href="/1180/lo-muzicko-4/">
+  
+  <a class="product-card-item" href="/1180/lo-muzicko-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="930.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MUZIČKO 4" loading="lazy">
     
@@ -5438,7 +6694,12 @@
   
   
   
-  <a class="product-card-item" href="/1179/lo-ns-matematika-4/">
+  
+  <a class="product-card-item" href="/1179/lo-ns-matematika-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-NS MATEMATIKA 4" loading="lazy">
     
@@ -5461,7 +6722,12 @@
   
   
   
-  <a class="product-card-item" href="/1178/lo-matematika-4/">
+  
+  <a class="product-card-item" href="/1178/lo-matematika-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MATEMATIKA 4" loading="lazy">
     
@@ -5484,7 +6750,12 @@
   
   
   
-  <a class="product-card-item" href="/1175/lo-rl-srpski-4/">
+  
+  <a class="product-card-item" href="/1175/lo-rl-srpski-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL SRPSKI 4" loading="lazy">
     
@@ -5507,7 +6778,12 @@
   
   
   
-  <a class="product-card-item" href="/1174/lo-gramatika-4/">
+  
+  <a class="product-card-item" href="/1174/lo-gramatika-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GRAMATIKA 4" loading="lazy">
     
@@ -5530,7 +6806,12 @@
   
   
   
-  <a class="product-card-item" href="/1170/lo-citanka-4/">
+  
+  <a class="product-card-item" href="/1170/lo-citanka-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="1150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ČITANKA 4" loading="lazy">
     
@@ -5553,7 +6834,12 @@
   
   
   
-  <a class="product-card-item" href="/1169/lo-digitalni-svet-3/">
+  
+  <a class="product-card-item" href="/1169/lo-digitalni-svet-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-DIGITALNI SVET 3" loading="lazy">
     
@@ -5576,7 +6862,12 @@
   
   
   
-  <a class="product-card-item" href="/1168/lo-rl-priroda-i-drustvo-3/">
+  
+  <a class="product-card-item" href="/1168/lo-rl-priroda-i-drustvo-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL PRIRODA I DRUŠTVO 3" loading="lazy">
     
@@ -5599,7 +6890,12 @@
   
   
   
-  <a class="product-card-item" href="/1167/lo-priroda-i-drustvo-3/">
+  
+  <a class="product-card-item" href="/1167/lo-priroda-i-drustvo-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-PRIRODA I DRUŠTVO 3" loading="lazy">
     
@@ -5622,7 +6918,12 @@
   
   
   
-  <a class="product-card-item" href="/1165/lo-rl-family-and-friends-1/">
+  
+  <a class="product-card-item" href="/1165/lo-rl-family-and-friends-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="1150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL FAMILY AND FRIENDS 1" loading="lazy">
     
@@ -5645,7 +6946,12 @@
   
   
   
-  <a class="product-card-item" href="/1164/lo-family-and-friens-1/">
+  
+  <a class="product-card-item" href="/1164/lo-family-and-friens-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="1360.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-FAMILY AND FRIENS 1" loading="lazy">
     
@@ -5668,7 +6974,12 @@
   
   
   
-  <a class="product-card-item" href="/1161/lo-likovno-3/">
+  
+  <a class="product-card-item" href="/1161/lo-likovno-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="960.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-LIKOVNO 3" loading="lazy">
     
@@ -5691,7 +7002,12 @@
   
   
   
-  <a class="product-card-item" href="/1160/lo-muzicko-3/">
+  
+  <a class="product-card-item" href="/1160/lo-muzicko-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="930.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-MUZIČKO 3" loading="lazy">
     
@@ -5714,7 +7030,12 @@
   
   
   
-  <a class="product-card-item" href="/1159/lo-rl-srpski-3/">
+  
+  <a class="product-card-item" href="/1159/lo-rl-srpski-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-RL SRPSKI 3" loading="lazy">
     
@@ -5737,7 +7058,12 @@
   
   
   
-  <a class="product-card-item" href="/1158/lo-gramatika-3/">
+  
+  <a class="product-card-item" href="/1158/lo-gramatika-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="920.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-GRAMATIKA 3" loading="lazy">
     
@@ -5760,7 +7086,12 @@
   
   
   
-  <a class="product-card-item" href="/1157/lo-citanka-3/">
+  
+  <a class="product-card-item" href="/1157/lo-citanka-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1150.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-ČITANKA 3" loading="lazy">
     
@@ -5783,7 +7114,12 @@
   
   
   
-  <a class="product-card-item" href="/1156/lo-digitalni-svet-2/">
+  
+  <a class="product-card-item" href="/1156/lo-digitalni-svet-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-DIGITALNI SVET 2" loading="lazy">
     
@@ -5806,7 +7142,12 @@
   
   
   
-  <a class="product-card-item" href="/1154/lo-ns-matematika-2/">
+  
+  <a class="product-card-item" href="/1154/lo-ns-matematika-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="790.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="LO-NS MATEMATIKA 2" loading="lazy">
     
@@ -5829,7 +7170,12 @@
   
   
   
-  <a class="product-card-item" href="/1153/kl-informatika-8/">
+  
+  <a class="product-card-item" href="/1153/kl-informatika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-INFORMATIKA 8" loading="lazy">
     
@@ -5852,7 +7198,12 @@
   
   
   
-  <a class="product-card-item" href="/1151/kl-rl-messages-4/">
+  
+  <a class="product-card-item" href="/1151/kl-rl-messages-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="830.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL MESSAGES 4" loading="lazy">
     
@@ -5875,7 +7226,12 @@
   
   
   
-  <a class="product-card-item" href="/1150/kl-fizika-8/">
+  
+  <a class="product-card-item" href="/1150/kl-fizika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1110.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-FIZIKA 8" loading="lazy">
     
@@ -5898,7 +7254,12 @@
   
   
   
-  <a class="product-card-item" href="/1148/kl-biologija-8/">
+  
+  <a class="product-card-item" href="/1148/kl-biologija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1500.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-BIOLOGIJA 8" loading="lazy">
     
@@ -5921,7 +7282,12 @@
   
   
   
-  <a class="product-card-item" href="/1147/kl-istorija-8/">
+  
+  <a class="product-card-item" href="/1147/kl-istorija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ISTORIJA 8" loading="lazy">
     
@@ -5944,7 +7310,12 @@
   
   
   
-  <a class="product-card-item" href="/1146/kl-geografija-8/">
+  
+  <a class="product-card-item" href="/1146/kl-geografija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1260.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GEOGRAFIJA 8" loading="lazy">
     
@@ -5967,7 +7338,12 @@
   
   
   
-  <a class="product-card-item" href="/1145/kl-likovno-8/">
+  
+  <a class="product-card-item" href="/1145/kl-likovno-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-LIKOVNO 8" loading="lazy">
     
@@ -5990,7 +7366,12 @@
   
   
   
-  <a class="product-card-item" href="/1144/kl-zb-matematika-8/">
+  
+  <a class="product-card-item" href="/1144/kl-zb-matematika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB MATEMATIKA 8" loading="lazy">
     
@@ -6013,7 +7394,12 @@
   
   
   
-  <a class="product-card-item" href="/1143/kl-informatika-7/">
+  
+  <a class="product-card-item" href="/1143/kl-informatika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-INFORMATIKA 7" loading="lazy">
     
@@ -6036,7 +7422,12 @@
   
   
   
-  <a class="product-card-item" href="/1142/kl-rl-messages-3/">
+  
+  <a class="product-card-item" href="/1142/kl-rl-messages-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="830.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL MESSAGES 3" loading="lazy">
     
@@ -6059,7 +7450,12 @@
   
   
   
-  <a class="product-card-item" href="/1141/kl-messages-3/">
+  
+  <a class="product-card-item" href="/1141/kl-messages-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1170.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-MESSAGES 3" loading="lazy">
     
@@ -6082,7 +7478,12 @@
   
   
   
-  <a class="product-card-item" href="/1140/kl-fizika-7/">
+  
+  <a class="product-card-item" href="/1140/kl-fizika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1110.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-FIZIKA 7" loading="lazy">
     
@@ -6105,7 +7506,12 @@
   
   
   
-  <a class="product-card-item" href="/1139/kl-biologija-7/">
+  
+  <a class="product-card-item" href="/1139/kl-biologija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1470.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-BIOLOGIJA 7" loading="lazy">
     
@@ -6128,7 +7534,12 @@
   
   
   
-  <a class="product-card-item" href="/1138/kl-istorija-7/">
+  
+  <a class="product-card-item" href="/1138/kl-istorija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ISTORIJA 7" loading="lazy">
     
@@ -6151,7 +7562,12 @@
   
   
   
-  <a class="product-card-item" href="/1137/kl-geografija-7/">
+  
+  <a class="product-card-item" href="/1137/kl-geografija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1260.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GEOGRAFIJA 7" loading="lazy">
     
@@ -6174,7 +7590,12 @@
   
   
   
-  <a class="product-card-item" href="/1134/kl-likovno-7/">
+  
+  <a class="product-card-item" href="/1134/kl-likovno-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-LIKOVNO 7" loading="lazy">
     
@@ -6197,7 +7618,12 @@
   
   
   
-  <a class="product-card-item" href="/1133/kl-zb-matematika-7/">
+  
+  <a class="product-card-item" href="/1133/kl-zb-matematika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1070.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB MATEMATIKA 7" loading="lazy">
     
@@ -6220,7 +7646,12 @@
   
   
   
-  <a class="product-card-item" href="/1132/kl-matematika-7/">
+  
+  <a class="product-card-item" href="/1132/kl-matematika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-MATEMATIKA 7" loading="lazy">
     
@@ -6243,7 +7674,12 @@
   
   
   
-  <a class="product-card-item" href="/1131/kl-rl-srpski-7/">
+  
+  <a class="product-card-item" href="/1131/kl-rl-srpski-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL SRPSKI 7" loading="lazy">
     
@@ -6266,7 +7702,12 @@
   
   
   
-  <a class="product-card-item" href="/1130/kl-gramatika-7/">
+  
+  <a class="product-card-item" href="/1130/kl-gramatika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1040.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GRAMATIKA 7" loading="lazy">
     
@@ -6289,7 +7730,12 @@
   
   
   
-  <a class="product-card-item" href="/1129/kl-citanka-7/">
+  
+  <a class="product-card-item" href="/1129/kl-citanka-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA 7" loading="lazy">
     
@@ -6312,7 +7758,12 @@
   
   
   
-  <a class="product-card-item" href="/1128/kl-rl-wir-neu-2/">
+  
+  <a class="product-card-item" href="/1128/kl-rl-wir-neu-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="830.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL WIR NEU 2" loading="lazy">
     
@@ -6335,7 +7786,12 @@
   
   
   
-  <a class="product-card-item" href="/1126/kl-wir-neu-2/">
+  
+  <a class="product-card-item" href="/1126/kl-wir-neu-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1170.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-WIR NEU 2" loading="lazy">
     
@@ -6358,7 +7814,12 @@
   
   
   
-  <a class="product-card-item" href="/1125/kl-rl-messages-2/">
+  
+  <a class="product-card-item" href="/1125/kl-rl-messages-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="830.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL MESSAGES 2" loading="lazy">
     
@@ -6381,7 +7842,12 @@
   
   
   
-  <a class="product-card-item" href="/1122/kl-messages-2/">
+  
+  <a class="product-card-item" href="/1122/kl-messages-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1170.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-MESSAGES 2" loading="lazy">
     
@@ -6404,7 +7870,12 @@
   
   
   
-  <a class="product-card-item" href="/1119/kl-istorija-6/">
+  
+  <a class="product-card-item" href="/1119/kl-istorija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1220.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ISTORIJA 6" loading="lazy">
     
@@ -6427,7 +7898,12 @@
   
   
   
-  <a class="product-card-item" href="/1115/kl-zb-matematika-6/">
+  
+  <a class="product-card-item" href="/1115/kl-zb-matematika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1070.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB MATEMATIKA 6" loading="lazy">
     
@@ -6450,7 +7926,12 @@
   
   
   
-  <a class="product-card-item" href="/1114/kl-matematika-8-m/">
+  
+  <a class="product-card-item" href="/1114/kl-matematika-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-MATEMATIKA 8/M" loading="lazy">
     
@@ -6473,7 +7954,12 @@
   
   
   
-  <a class="product-card-item" href="/1113/kl-rl-srpski-6/">
+  
+  <a class="product-card-item" href="/1113/kl-rl-srpski-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL SRPSKI 6" loading="lazy">
     
@@ -6496,7 +7982,12 @@
   
   
   
-  <a class="product-card-item" href="/1110/kl-gramatika-6/">
+  
+  <a class="product-card-item" href="/1110/kl-gramatika-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1040.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GRAMATIKA 6" loading="lazy">
     
@@ -6519,7 +8010,12 @@
   
   
   
-  <a class="product-card-item" href="/1109/kl-citanka-6/">
+  
+  <a class="product-card-item" href="/1109/kl-citanka-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA 6" loading="lazy">
     
@@ -6542,7 +8038,12 @@
   
   
   
-  <a class="product-card-item" href="/1108/kl-informatika-5/">
+  
+  <a class="product-card-item" href="/1108/kl-informatika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-INFORMATIKA 5 " loading="lazy">
     
@@ -6565,7 +8066,12 @@
   
   
   
-  <a class="product-card-item" href="/1107/kl-rl-wir-neu-1/">
+  
+  <a class="product-card-item" href="/1107/kl-rl-wir-neu-1/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL WIR NEU 1" loading="lazy">
     
@@ -6589,7 +8095,12 @@
   
   
   
-  <a class="product-card-item" href="/1106/kl-wir-neu-1/">
+  
+  <a class="product-card-item" href="/1106/kl-wir-neu-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="1170.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-WIR NEU 1" loading="lazy">
     
@@ -6612,7 +8123,12 @@
   
   
   
-  <a class="product-card-item" href="/1105/kl-rl-messages-1/">
+  
+  <a class="product-card-item" href="/1105/kl-rl-messages-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="830.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL MESSAGES 1" loading="lazy">
     
@@ -6635,7 +8151,12 @@
   
   
   
-  <a class="product-card-item" href="/1103/kl-messages-1/">
+  
+  <a class="product-card-item" href="/1103/kl-messages-1/"
+     data-image="0"
+     data-stock="0"
+     data-price="1170.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-MESSAGES 1" loading="lazy">
     
@@ -6658,7 +8179,12 @@
   
   
   
-  <a class="product-card-item" href="/1102/kl-istorija-5/">
+  
+  <a class="product-card-item" href="/1102/kl-istorija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL- ISTORIJA 5" loading="lazy">
     
@@ -6681,7 +8207,12 @@
   
   
   
-  <a class="product-card-item" href="/1101/kl-likovno-5/">
+  
+  <a class="product-card-item" href="/1101/kl-likovno-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-LIKOVNO 5" loading="lazy">
     
@@ -6704,7 +8235,12 @@
   
   
   
-  <a class="product-card-item" href="/1100/kl-muzicko-5/">
+  
+  <a class="product-card-item" href="/1100/kl-muzicko-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-MUZIČKO 5" loading="lazy">
     
@@ -6727,7 +8263,12 @@
   
   
   
-  <a class="product-card-item" href="/1099/kl-zb-matematika-5/">
+  
+  <a class="product-card-item" href="/1099/kl-zb-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1140.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ZB MATEMATIKA 5" loading="lazy">
     
@@ -6750,7 +8291,12 @@
   
   
   
-  <a class="product-card-item" href="/1098/kl-rl-srpski-5/">
+  
+  <a class="product-card-item" href="/1098/kl-rl-srpski-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL SRPSKI 5" loading="lazy">
     
@@ -6773,7 +8319,12 @@
   
   
   
-  <a class="product-card-item" href="/1097/kl-gramatika-5/">
+  
+  <a class="product-card-item" href="/1097/kl-gramatika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="970.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-GRAMATIKA 5" loading="lazy">
     
@@ -6796,7 +8347,12 @@
   
   
   
-  <a class="product-card-item" href="/1096/kl-citanka-5/">
+  
+  <a class="product-card-item" href="/1096/kl-citanka-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-ČITANKA 5" loading="lazy">
     
@@ -6819,7 +8375,12 @@
   
   
   
-  <a class="product-card-item" href="/1093/kl-rl-playway-to-english-4/">
+  
+  <a class="product-card-item" href="/1093/kl-rl-playway-to-english-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="730.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL PLAYWAY TO ENGLISH 4" loading="lazy">
     
@@ -6842,7 +8403,12 @@
   
   
   
-  <a class="product-card-item" href="/1090/kl-playway-to-english-4/">
+  
+  <a class="product-card-item" href="/1090/kl-playway-to-english-4/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-PLAYWAY TO ENGLISH 4" loading="lazy">
     
@@ -6865,7 +8431,12 @@
   
   
   
-  <a class="product-card-item" href="/1086/kl-rl-playway-to-english-3/">
+  
+  <a class="product-card-item" href="/1086/kl-rl-playway-to-english-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="730.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-RL PLAYWAY TO ENGLISH 3" loading="lazy">
     
@@ -6888,7 +8459,12 @@
   
   
   
-  <a class="product-card-item" href="/1085/kl-playway-to-english-3/">
+  
+  <a class="product-card-item" href="/1085/kl-playway-to-english-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-PLAYWAY TO ENGLISH 3" loading="lazy">
     
@@ -6911,7 +8487,12 @@
   
   
   
-  <a class="product-card-item" href="/1084/kl-likovno-2/">
+  
+  <a class="product-card-item" href="/1084/kl-likovno-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1520.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KL-LIKOVNO 2" loading="lazy">
     
@@ -6934,7 +8515,12 @@
   
   
   
-  <a class="product-card-item" href="/1082/fr-rl-smiles-3/">
+  
+  <a class="product-card-item" href="/1082/fr-rl-smiles-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="960.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FR-RL SMILES 3" loading="lazy">
     
@@ -6957,7 +8543,12 @@
   
   
   
-  <a class="product-card-item" href="/1081/fr-smiles-3/">
+  
+  <a class="product-card-item" href="/1081/fr-smiles-3/"
+     data-image="0"
+     data-stock="0"
+     data-price="1060.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FR-SMILES 3" loading="lazy">
     
@@ -6980,7 +8571,12 @@
   
   
   
-  <a class="product-card-item" href="/1078/fr-smiles-2/">
+  
+  <a class="product-card-item" href="/1078/fr-smiles-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="1780.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="FR-SMILES 2" loading="lazy">
     
@@ -7003,7 +8599,12 @@
   
   
   
-  <a class="product-card-item" href="/1077/bg-rl-priroda-i-drustvo-3-m/">
+  
+  <a class="product-card-item" href="/1077/bg-rl-priroda-i-drustvo-3-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1050.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RL PRIRODA I DRUŠTVO 3/M" loading="lazy">
     
@@ -7026,7 +8627,12 @@
   
   
   
-  <a class="product-card-item" href="/1075/bg-priroda-i-drustvo-3-m/">
+  
+  <a class="product-card-item" href="/1075/bg-priroda-i-drustvo-3-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1300.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-PRIRODA I DRUŠTVO 3/M" loading="lazy">
     
@@ -7049,7 +8655,12 @@
   
   
   
-  <a class="product-card-item" href="/1072/bg-rl-matematika-3-m/">
+  
+  <a class="product-card-item" href="/1072/bg-rl-matematika-3-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RL MATEMATIKA 3/M" loading="lazy">
     
@@ -7072,7 +8683,12 @@
   
   
   
-  <a class="product-card-item" href="/1071/bg-matematika-2-deo-3-m/">
+  
+  <a class="product-card-item" href="/1071/bg-matematika-2-deo-3-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1050.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-MATEMATIKA 2 DEO 3/M" loading="lazy">
     
@@ -7095,7 +8711,12 @@
   
   
   
-  <a class="product-card-item" href="/1068/bg-matematika-1-deo-3-m/">
+  
+  <a class="product-card-item" href="/1068/bg-matematika-1-deo-3-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1050.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-MATEMATIKA 1 DEO 3/M" loading="lazy">
     
@@ -7118,7 +8739,12 @@
   
   
   
-  <a class="product-card-item" href="/1067/bg-rl-svet-oko-nas-2-m/">
+  
+  <a class="product-card-item" href="/1067/bg-rl-svet-oko-nas-2-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="990.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RL SVET OKO NAS 2/M" loading="lazy">
     
@@ -7141,7 +8767,12 @@
   
   
   
-  <a class="product-card-item" href="/1065/bg-svet-oko-nas-2-m/">
+  
+  <a class="product-card-item" href="/1065/bg-svet-oko-nas-2-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1300.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-SVET OKO NAS 2/M" loading="lazy">
     
@@ -7164,7 +8795,12 @@
   
   
   
-  <a class="product-card-item" href="/1063/bg-rl-matematika-1-deo-2-m/">
+  
+  <a class="product-card-item" href="/1063/bg-rl-matematika-1-deo-2-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="850.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RL MATEMATIKA 1 DEO 2/M" loading="lazy">
     
@@ -7187,7 +8823,12 @@
   
   
   
-  <a class="product-card-item" href="/1061/bg-matematika-2-m/">
+  
+  <a class="product-card-item" href="/1061/bg-matematika-2-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1130.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-MATEMATIKA 2/M" loading="lazy">
     
@@ -7210,7 +8851,12 @@
   
   
   
-  <a class="product-card-item" href="/1060/bg-gramatika-8/">
+  
+  <a class="product-card-item" href="/1060/bg-gramatika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1160.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-GRAMATIKA 8" loading="lazy">
     
@@ -7233,7 +8879,12 @@
   
   
   
-  <a class="product-card-item" href="/1058/bg-citanka-8/">
+  
+  <a class="product-card-item" href="/1058/bg-citanka-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1320.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-ČITANKA 8" loading="lazy">
     
@@ -7256,7 +8907,12 @@
   
   
   
-  <a class="product-card-item" href="/1055/bg-rl-nemacki-8/">
+  
+  <a class="product-card-item" href="/1055/bg-rl-nemacki-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="910.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RL NEMAČKI 8" loading="lazy">
     
@@ -7279,7 +8935,12 @@
   
   
   
-  <a class="product-card-item" href="/1054/bg-nemacki-8/">
+  
+  <a class="product-card-item" href="/1054/bg-nemacki-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1270.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-NEMAČKI 8" loading="lazy">
     
@@ -7302,7 +8963,12 @@
   
   
   
-  <a class="product-card-item" href="/1053/bg-istorija-8/">
+  
+  <a class="product-card-item" href="/1053/bg-istorija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1390.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-ISTORIJA 8" loading="lazy">
     
@@ -7325,7 +8991,12 @@
   
   
   
-  <a class="product-card-item" href="/1052/bg-rl-srpski-7/">
+  
+  <a class="product-card-item" href="/1052/bg-rl-srpski-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="910.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RL SRPSKI 7" loading="lazy">
     
@@ -7348,7 +9019,12 @@
   
   
   
-  <a class="product-card-item" href="/1051/bg-gramatika-7/">
+  
+  <a class="product-card-item" href="/1051/bg-gramatika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1160.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-GRAMATIKA 7" loading="lazy">
     
@@ -7371,7 +9047,12 @@
   
   
   
-  <a class="product-card-item" href="/1050/bg-citanka-7/">
+  
+  <a class="product-card-item" href="/1050/bg-citanka-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1320.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-ČITANKA 7" loading="lazy">
     
@@ -7394,7 +9075,12 @@
   
   
   
-  <a class="product-card-item" href="/1049/bg-rl-nemacki-7/">
+  
+  <a class="product-card-item" href="/1049/bg-rl-nemacki-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="910.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-RL NEMAČKI 7" loading="lazy">
     
@@ -7417,7 +9103,12 @@
   
   
   
-  <a class="product-card-item" href="/1048/bg-nemacki-7/">
+  
+  <a class="product-card-item" href="/1048/bg-nemacki-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1270.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG- NEMAČKI 7" loading="lazy">
     
@@ -7440,7 +9131,12 @@
   
   
   
-  <a class="product-card-item" href="/1047/bg-gramatika-5/">
+  
+  <a class="product-card-item" href="/1047/bg-gramatika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1160.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-GRAMATIKA 5" loading="lazy">
     
@@ -7463,7 +9159,12 @@
   
   
   
-  <a class="product-card-item" href="/1046/bg-citanka-5/">
+  
+  <a class="product-card-item" href="/1046/bg-citanka-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1320.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="BG-ČITANKA 5" loading="lazy">
     
@@ -7486,7 +9187,12 @@
   
   
   
-  <a class="product-card-item" href="/1045/vu-muzicko-7/">
+  
+  <a class="product-card-item" href="/1045/vu-muzicko-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="940.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-MUZIČKO 7" loading="lazy">
     
@@ -7509,7 +9215,12 @@
   
   
   
-  <a class="product-card-item" href="/1044/vu-zb-fizika-7/">
+  
+  <a class="product-card-item" href="/1044/vu-zb-fizika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="950.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-ZB FIZIKA 7" loading="lazy">
     
@@ -7532,7 +9243,12 @@
   
   
   
-  <a class="product-card-item" href="/1043/vu-fizika-7/">
+  
+  <a class="product-card-item" href="/1043/vu-fizika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1090.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-FIZIKA 7" loading="lazy">
     
@@ -7555,7 +9271,12 @@
   
   
   
-  <a class="product-card-item" href="/1042/vu-digitalni-svet-2/">
+  
+  <a class="product-card-item" href="/1042/vu-digitalni-svet-2/"
+     data-image="0"
+     data-stock="0"
+     data-price="980.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="VU-DIGITALNI SVET 2" loading="lazy">
     
@@ -7578,7 +9299,12 @@
   
   
   
-  <a class="product-card-item" href="/1040/ed-7152-istorija-7/">
+  
+  <a class="product-card-item" href="/1040/ed-7152-istorija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-7152-ISTORIJA 7" loading="lazy">
     
@@ -7601,7 +9327,12 @@
   
   
   
-  <a class="product-card-item" href="/1039/ed-7052-fizika-7/">
+  
+  <a class="product-card-item" href="/1039/ed-7052-fizika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1760.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-7052-FIZIKA 7" loading="lazy">
     
@@ -7624,7 +9355,12 @@
   
   
   
-  <a class="product-card-item" href="/1037/ed-6150-istorija-6/">
+  
+  <a class="product-card-item" href="/1037/ed-6150-istorija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-6150-ISTORIJA 6" loading="lazy">
     
@@ -7647,7 +9383,12 @@
   
   
   
-  <a class="product-card-item" href="/1036/ed-5151-istorija-5/">
+  
+  <a class="product-card-item" href="/1036/ed-5151-istorija-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1240.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-5151-ISTORIJA 5" loading="lazy">
     
@@ -7670,7 +9411,12 @@
   
   
   
-  <a class="product-card-item" href="/1034/ed-5142-zubor-jezika-5/">
+  
+  <a class="product-card-item" href="/1034/ed-5142-zubor-jezika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1080.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="ED-5142-ŽUBOR JEZIKA 5" loading="lazy">
     
@@ -7693,7 +9439,12 @@
   
   
   
-  <a class="product-card-item" href="/1033/ge-hemija-8-m/">
+  
+  <a class="product-card-item" href="/1033/ge-hemija-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-HEMIJA 8/M" loading="lazy">
     
@@ -7716,7 +9467,12 @@
   
   
   
-  <a class="product-card-item" href="/1032/ge-rl-hemija-7-m/">
+  
+  <a class="product-card-item" href="/1032/ge-rl-hemija-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="935.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL HEMIJA 7/M" loading="lazy">
     
@@ -7739,7 +9495,12 @@
   
   
   
-  <a class="product-card-item" href="/1031/ge-hemija-7-m/">
+  
+  <a class="product-card-item" href="/1031/ge-hemija-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1210.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-HEMIJA 7/M" loading="lazy">
     
@@ -7762,7 +9523,12 @@
   
   
   
-  <a class="product-card-item" href="/1030/ge-biologija-8-m/">
+  
+  <a class="product-card-item" href="/1030/ge-biologija-8-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1485.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-BIOLOGIJA 8/M" loading="lazy">
     
@@ -7785,7 +9551,12 @@
   
   
   
-  <a class="product-card-item" href="/1028/ge-biologija-7-m/">
+  
+  <a class="product-card-item" href="/1028/ge-biologija-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1485.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-BIOLOGIJA 7/M" loading="lazy">
     
@@ -7808,7 +9579,12 @@
   
   
   
-  <a class="product-card-item" href="/1027/ge-biologija-5-m/">
+  
+  <a class="product-card-item" href="/1027/ge-biologija-5-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1430.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-BIOLOGIJA 5/M" loading="lazy">
     
@@ -7831,7 +9607,12 @@
   
   
   
-  <a class="product-card-item" href="/1026/ge-rl-matematika-7-m/">
+  
+  <a class="product-card-item" href="/1026/ge-rl-matematika-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL MATEMATIKA 7/M" loading="lazy">
     
@@ -7854,7 +9635,12 @@
   
   
   
-  <a class="product-card-item" href="/1025/ge-matematika-7-m/">
+  
+  <a class="product-card-item" href="/1025/ge-matematika-7-m/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-MATEMATIKA 7/M" loading="lazy">
     
@@ -7877,7 +9663,12 @@
   
   
   
-  <a class="product-card-item" href="/1017/ge-rl-biologija-8/">
+  
+  <a class="product-card-item" href="/1017/ge-rl-biologija-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="935.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL BIOLOGIJA 8" loading="lazy">
     
@@ -7900,7 +9691,12 @@
   
   
   
-  <a class="product-card-item" href="/1014/ge-biologija-7/">
+  
+  <a class="product-card-item" href="/1014/ge-biologija-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1485.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-BIOLOGIJA 7" loading="lazy">
     
@@ -7923,7 +9719,12 @@
   
   
   
-  <a class="product-card-item" href="/1011/ge-biologija-6/">
+  
+  <a class="product-card-item" href="/1011/ge-biologija-6/"
+     data-image="0"
+     data-stock="0"
+     data-price="1430.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-BIOLOGIJA 6" loading="lazy">
     
@@ -7946,7 +9747,12 @@
   
   
   
-  <a class="product-card-item" href="/1010/ge-rl-matematika-8/">
+  
+  <a class="product-card-item" href="/1010/ge-rl-matematika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL MATEMATIKA 8" loading="lazy">
     
@@ -7969,7 +9775,12 @@
   
   
   
-  <a class="product-card-item" href="/1008/ge-matematika-8/">
+  
+  <a class="product-card-item" href="/1008/ge-matematika-8/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-MATEMATIKA 8 " loading="lazy">
     
@@ -7992,7 +9803,12 @@
   
   
   
-  <a class="product-card-item" href="/1005/ge-matematika-7/">
+  
+  <a class="product-card-item" href="/1005/ge-matematika-7/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-MATEMATIKA 7" loading="lazy">
     
@@ -8015,7 +9831,12 @@
   
   
   
-  <a class="product-card-item" href="/1002/ge-rl-matematika-5/">
+  
+  <a class="product-card-item" href="/1002/ge-rl-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-RL MATEMATIKA 5" loading="lazy">
     
@@ -8038,7 +9859,12 @@
   
   
   
-  <a class="product-card-item" href="/1001/ge-matematika-5/">
+  
+  <a class="product-card-item" href="/1001/ge-matematika-5/"
+     data-image="0"
+     data-stock="0"
+     data-price="1100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="GE-MATEMATIKA 5 " loading="lazy">
     
@@ -8061,7 +9887,12 @@
   
   
   
-  <a class="product-card-item" href="/1000/turija-8/">
+  
+  <a class="product-card-item" href="/1000/turija-8/"
+     data-image="0"
+     data-stock="1"
+     data-price="1.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="TURIJA - 8" loading="lazy">
     
@@ -8076,6 +9907,76 @@
   </a>
   
 </div>
+<p class="category-empty" data-category-empty hidden>Nema artikala koji odgovaraju izabranim filterima.</p>
+
+<script>
+(function () {
+  var form = document.querySelector("[data-category-toolbar]");
+  var grid = document.querySelector("[data-product-grid]");
+  if (!form || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card-item"));
+  var count = document.querySelector("[data-category-count]");
+  var empty = document.querySelector("[data-category-empty]");
+  var tabs = document.querySelectorAll("[data-category-tab]");
+  cards.forEach(function (card, index) { card.dataset.index = index; });
+
+  function num(card, key, fallback) {
+    var value = parseFloat(card.dataset[key]);
+    return isNaN(value) ? fallback : value;
+  }
+
+  function readState() {
+    var params = new URLSearchParams(window.location.search);
+    form.slika.checked = params.get("slika") === "1";
+    form.stanje.checked = params.get("stanje") === "1";
+    form.sort.value = params.get("sort") || "";
+    if (form.sort.selectedIndex < 0) form.sort.value = "";
+  }
+
+  function queryString() {
+    var params = new URLSearchParams();
+    if (form.slika.checked) params.set("slika", "1");
+    if (form.stanje.checked) params.set("stanje", "1");
+    if (form.sort.value) params.set("sort", form.sort.value);
+    var query = params.toString();
+    return query ? "?" + query : "";
+  }
+
+  function apply() {
+    var sort = form.sort.value;
+    var sorted = cards.slice().sort(function (a, b) {
+      if (sort === "cena") return num(a, "price", Infinity) - num(b, "price", Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "cena-desc") return num(b, "price", -Infinity) - num(a, "price", -Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "prodato") return num(b, "sold", 0) - num(a, "sold", 0) || a.dataset.index - b.dataset.index;
+      return a.dataset.index - b.dataset.index;
+    });
+
+    var visible = 0;
+    sorted.forEach(function (card) {
+      var show = (!form.slika.checked || card.dataset.image === "1") &&
+                 (!form.stanje.checked || card.dataset.stock === "1");
+      card.hidden = !show;
+      if (show) visible += 1;
+      grid.appendChild(card);
+    });
+
+    if (count) count.textContent = visible + " od " + cards.length + " artikala";
+    if (empty) empty.hidden = visible > 0 || cards.length === 0;
+
+    var query = queryString();
+    history.replaceState(null, "", window.location.pathname + query + window.location.hash);
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.search = query;
+    });
+  }
+
+  readState();
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  apply();
+})();
+</script>
 
   </div>
 

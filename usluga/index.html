@@ -230,7 +230,59 @@
   </header>
 
   <div class="post-content">
-    
+    <nav aria-label="Kategorije">
+  <ul class="category-tabs"><li>
+      <a href="/baloni/" data-category-tab>
+        Baloni <small>72</small>
+      </a>
+    </li><li>
+      <a href="/kancelarijski_materijal/" data-category-tab>
+        Kancelarijski materijal <small>423</small>
+      </a>
+    </li><li>
+      <a href="/komision/" data-category-tab>
+        Komision <small>2262</small>
+      </a>
+    </li><li>
+      <a href="/nakit/" data-category-tab>
+        Nakit <small>18</small>
+      </a>
+    </li><li>
+      <a href="/ostalo/" data-category-tab>
+        Ostalo <small>308</small>
+      </a>
+    </li><li>
+      <a href="/poslovne_knjige/" data-category-tab>
+        Poslovne knjige <small>66</small>
+      </a>
+    </li><li>
+      <a href="/rancevi_i_peratonice/" data-category-tab>
+        Rančevi i peratonice <small>59</small>
+      </a>
+    </li><li>
+      <a href="/skolski_pribor/" data-category-tab>
+        Školski pribor <small>274</small>
+      </a>
+    </li><li>
+      <a href="/sveska/" data-category-tab>
+        Sveska <small>31</small>
+      </a>
+    </li><li>
+      <a href="/udzbenici/" data-category-tab>
+        Udžbenici <small>343</small>
+      </a>
+    </li><li>
+      <a href="/ukrasni_papiri_i_kese/" data-category-tab>
+        Ukrasni papiri i kese <small>29</small>
+      </a>
+    </li><li>
+      <a href="/usluga/" data-category-tab aria-current="page">
+        Usluga <small>10</small>
+      </a>
+    </li></ul>
+</nav>
+
+
 
 
 <style>
@@ -311,15 +363,84 @@
     gap: 0.3rem;
     white-space: nowrap;
   }
+  .category-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+    border-bottom: 1px solid #e0e0e0;
+    scrollbar-width: thin;
+  }
+  .category-tabs li { margin: 0; flex-shrink: 0; }
+  .category-tabs a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    color: #333;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+  }
+  .category-tabs a:hover { border-color: #b9a46a; text-decoration: none; }
+  .category-tabs a[aria-current="page"] {
+    border-color: #292929;
+    background: #292929;
+    color: #fff;
+  }
+  .category-tabs small { color: inherit; opacity: 0.6; font-size: 0.72rem; }
+  .category-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+  .category-toolbar label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .category-toolbar select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  .category-count { margin-left: auto; color: #888; font-size: 0.8rem; }
+  .product-card-item[hidden] { display: none; }
+  .category-empty { margin-top: 1.5rem; color: #666; }
 </style>
 
-<div class="product-grid">
+<form class="category-toolbar" data-category-toolbar>
+  <label><input type="checkbox" name="slika" value="1"> Sa slikom</label>
+  <label><input type="checkbox" name="stanje" value="1"> Na stanju</label>
+  <label>
+    Redosled:
+    <select name="sort">
+      <option value="">Podrazumevano</option>
+      <option value="cena">Cena: od najniže</option>
+      <option value="cena-desc">Cena: od najviše</option>
+      <option value="prodato">Nedavno kupljeno</option>
+    </select>
+  </label>
+  <span class="category-count" data-category-count aria-live="polite"></span>
+</form>
+
+<div class="product-grid" data-product-grid>
   
   
   
   
   
-  <a class="product-card-item" href="/8/duvanje-balona/">
+  <a class="product-card-item" href="/8/duvanje-balona/"
+     data-image="1"
+     data-stock="1"
+     data-price="300.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/knjizara%20svrca%20srbobran%20futog%20helijum%20baloni%20punjenje.png" alt="DUVANJE BALONA" loading="lazy">
     
@@ -335,7 +456,12 @@
   
   
   
-  <a class="product-card-item" href="/7/skeniranje/">
+  
+  <a class="product-card-item" href="/7/skeniranje/"
+     data-image="0"
+     data-stock="1"
+     data-price="50.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="SKENIRANJE" loading="lazy">
     
@@ -351,7 +477,12 @@
   
   
   
-  <a class="product-card-item" href="/6/koricenje/">
+  
+  <a class="product-card-item" href="/6/koricenje/"
+     data-image="0"
+     data-stock="1"
+     data-price="100.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="KORIČENJE" loading="lazy">
     
@@ -367,7 +498,12 @@
   
   
   
-  <a class="product-card-item" href="/5/izdavanje-stalka/">
+  
+  <a class="product-card-item" href="/5/izdavanje-stalka/"
+     data-image="0"
+     data-stock="1"
+     data-price="500.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="IZDAVANJE STALKA" loading="lazy">
     
@@ -383,7 +519,12 @@
   
   
   
-  <a class="product-card-item" href="/4520/it-usluge-1h/">
+  
+  <a class="product-card-item" href="/4520/it-usluge-1h/"
+     data-image="0"
+     data-stock="1"
+     data-price="3000.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="IT USLUGE 1H" loading="lazy">
     
@@ -399,7 +540,12 @@
   
   
   
-  <a class="product-card-item" href="/4519/it-usluge-15min/">
+  
+  <a class="product-card-item" href="/4519/it-usluge-15min/"
+     data-image="0"
+     data-stock="1"
+     data-price="750.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="IT USLUGE 15MIN" loading="lazy">
     
@@ -415,7 +561,12 @@
   
   
   
-  <a class="product-card-item" href="/4/ocitavanje/">
+  
+  <a class="product-card-item" href="/4/ocitavanje/"
+     data-image="0"
+     data-stock="1"
+     data-price="30.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/book-placeholder.svg" alt="OČITAVANJE" loading="lazy">
     
@@ -431,7 +582,12 @@
   
   
   
-  <a class="product-card-item" href="/3/kopija-a-3-1-1/">
+  
+  <a class="product-card-item" href="/3/kopija-a-3-1-1/"
+     data-image="1"
+     data-stock="1"
+     data-price="20.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/17896357560165991255959562116210.jpg" alt="KOPIJA A/3 1/1" loading="lazy">
     
@@ -447,7 +603,12 @@
   
   
   
-  <a class="product-card-item" href="/2/kopija-a-4-1-2/">
+  
+  <a class="product-card-item" href="/2/kopija-a-4-1-2/"
+     data-image="1"
+     data-stock="1"
+     data-price="20.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/17896357560165991255959562116210.jpg" alt="KOPIJA A/4 1/2" loading="lazy">
     
@@ -463,7 +624,12 @@
   
   
   
-  <a class="product-card-item" href="/1/kopija-a-4-1-1/">
+  
+  <a class="product-card-item" href="/1/kopija-a-4-1-1/"
+     data-image="1"
+     data-stock="1"
+     data-price="15.0"
+     data-sold="0">
     
       <img class="product-card-img" src="/assets/images/17896357560165991255959562116210.jpg" alt="KOPIJA A/4 1/1" loading="lazy">
     
@@ -478,6 +644,76 @@
   </a>
   
 </div>
+<p class="category-empty" data-category-empty hidden>Nema artikala koji odgovaraju izabranim filterima.</p>
+
+<script>
+(function () {
+  var form = document.querySelector("[data-category-toolbar]");
+  var grid = document.querySelector("[data-product-grid]");
+  if (!form || !grid) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card-item"));
+  var count = document.querySelector("[data-category-count]");
+  var empty = document.querySelector("[data-category-empty]");
+  var tabs = document.querySelectorAll("[data-category-tab]");
+  cards.forEach(function (card, index) { card.dataset.index = index; });
+
+  function num(card, key, fallback) {
+    var value = parseFloat(card.dataset[key]);
+    return isNaN(value) ? fallback : value;
+  }
+
+  function readState() {
+    var params = new URLSearchParams(window.location.search);
+    form.slika.checked = params.get("slika") === "1";
+    form.stanje.checked = params.get("stanje") === "1";
+    form.sort.value = params.get("sort") || "";
+    if (form.sort.selectedIndex < 0) form.sort.value = "";
+  }
+
+  function queryString() {
+    var params = new URLSearchParams();
+    if (form.slika.checked) params.set("slika", "1");
+    if (form.stanje.checked) params.set("stanje", "1");
+    if (form.sort.value) params.set("sort", form.sort.value);
+    var query = params.toString();
+    return query ? "?" + query : "";
+  }
+
+  function apply() {
+    var sort = form.sort.value;
+    var sorted = cards.slice().sort(function (a, b) {
+      if (sort === "cena") return num(a, "price", Infinity) - num(b, "price", Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "cena-desc") return num(b, "price", -Infinity) - num(a, "price", -Infinity) || a.dataset.index - b.dataset.index;
+      if (sort === "prodato") return num(b, "sold", 0) - num(a, "sold", 0) || a.dataset.index - b.dataset.index;
+      return a.dataset.index - b.dataset.index;
+    });
+
+    var visible = 0;
+    sorted.forEach(function (card) {
+      var show = (!form.slika.checked || card.dataset.image === "1") &&
+                 (!form.stanje.checked || card.dataset.stock === "1");
+      card.hidden = !show;
+      if (show) visible += 1;
+      grid.appendChild(card);
+    });
+
+    if (count) count.textContent = visible + " od " + cards.length + " artikala";
+    if (empty) empty.hidden = visible > 0 || cards.length === 0;
+
+    var query = queryString();
+    history.replaceState(null, "", window.location.pathname + query + window.location.hash);
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.search = query;
+    });
+  }
+
+  readState();
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", function (event) { event.preventDefault(); });
+  apply();
+})();
+</script>
 
   </div>
 
