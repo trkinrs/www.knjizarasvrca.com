@@ -7724,7 +7724,7 @@
     "image": "/assets/images/1411/knjiga-primljenih-racuna-1.jpg",
     "price": 395.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -8044,7 +8044,7 @@
     "image": "/assets/images/143/tempera-42ml-1.jpg",
     "price": 210.0,
     "jeusluga": 0,
-    "srbobran": 22
+    "srbobran": 20
   }
     
   ,
@@ -9964,7 +9964,7 @@
     "image": "/assets/images/156/ho-of-easy-glide-1.jpg",
     "price": 60.0,
     "jeusluga": 0,
-    "srbobran": 52
+    "srbobran": 50
   }
     
   ,
@@ -11532,7 +11532,7 @@
     "image": null,
     "price": 620.0,
     "jeusluga": 0,
-    "srbobran": 5
+    "srbobran": 4
   }
     
   ,
@@ -12476,7 +12476,7 @@
     "image": null,
     "price": 290.0,
     "jeusluga": 0,
-    "srbobran": 16
+    "srbobran": 15
   }
     
   ,
@@ -54284,7 +54284,7 @@
     "image": null,
     "price": 165.0,
     "jeusluga": 0,
-    "srbobran": 15
+    "srbobran": 9
   }
     
   ,
@@ -54972,7 +54972,7 @@
     "image": null,
     "price": 50.0,
     "jeusluga": 0,
-    "srbobran": 20
+    "srbobran": 19
   }
     
   ,
@@ -58012,7 +58012,7 @@
     "image": null,
     "price": 210.0,
     "jeusluga": 0,
-    "srbobran": 5
+    "srbobran": 4
   }
     
   ,
