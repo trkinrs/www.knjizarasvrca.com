@@ -11450,7 +11450,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 635.0,
+    "price": 399.0,
     "jeusluga": 0,
     "srbobran": 1
   }
@@ -11930,7 +11930,7 @@
     "collection": "articles",
     "kind": "article",
     "image": null,
-    "price": 199.0,
+    "price": 149.0,
     "jeusluga": 0,
     "srbobran": 15
   }
@@ -12412,7 +12412,7 @@
     "image": "/assets/images/180/ukrasni-papir-2m-1.jpg",
     "price": 195.0,
     "jeusluga": 0,
-    "srbobran": 7
+    "srbobran": 6
   }
     
   ,
@@ -18924,7 +18924,7 @@
     "image": null,
     "price": 2145.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -51532,7 +51532,7 @@
     "image": "/assets/images/443/vizitar-post-1.jpg",
     "price": 1.0,
     "jeusluga": 0,
-    "srbobran": 14
+    "srbobran": 0
   }
     
   ,
