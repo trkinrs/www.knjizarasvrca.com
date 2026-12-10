@@ -7740,7 +7740,7 @@
     "image": null,
     "price": 1600.02,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -12060,7 +12060,7 @@
     "image": null,
     "price": 120.0,
     "jeusluga": 0,
-    "srbobran": 13
+    "srbobran": 9
   }
     
   ,
@@ -45116,7 +45116,7 @@
     "image": "/assets/images/3724/bojanka-b-5-1.jpg",
     "price": 210.0,
     "jeusluga": 0,
-    "srbobran": 9
+    "srbobran": 8
   }
     
   ,
