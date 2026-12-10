@@ -1,6 +1,7 @@
 // Korpa: čuva se u localStorage, plaćanje ide na checkout.knjizarasvrca.com.
 (function() {
   var STORAGE_KEY = 'svrca-cart';
+  var NOTE_KEY = 'svrca-cart-note';
   var config = window.SVRCA_CART || {};
 
   function load() {
@@ -40,12 +41,14 @@
     var existing = items.find(function(item) { return item.sku === product.sku; });
     if (existing) {
       existing.quantity = clampQuantity(existing.quantity + (quantity || 1), product.max);
+      if (product.image) existing.image = product.image;
     } else {
       items.push({
         sku: product.sku,
         name: product.name,
         price: product.price,
         url: product.url,
+        image: product.image || '',
         max: product.max || 0,
         quantity: clampQuantity(quantity || 1, product.max)
       });
@@ -65,7 +68,20 @@
     save(load().filter(function(item) { return item.sku !== sku; }));
   }
 
-  function clear() { save([]); }
+  function clear() {
+    setNote('');
+    save([]);
+  }
+
+  function getNote() {
+    try { return localStorage.getItem(NOTE_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  function setNote(note) {
+    try {
+      if (note) localStorage.setItem(NOTE_KEY, note); else localStorage.removeItem(NOTE_KEY);
+    } catch (e) {}
+  }
 
   function count() {
     return load().reduce(function(sum, item) { return sum + item.quantity; }, 0);
@@ -98,6 +114,8 @@
 
     field('amount', (totalCents(items) / 100).toFixed(2));
     field('return_url', location.origin + location.pathname);
+    var note = getNote().trim();
+    if (note) field('note', note);
     field('items', JSON.stringify(items.map(function(item) {
       return { name: item.name, sku: item.sku, quantity: item.quantity, price: (priceCents(item) / 100).toFixed(2) };
     })));
@@ -108,6 +126,7 @@
 
   window.SvrcaCart = {
     load: load, add: add, setQuantity: setQuantity, remove: remove, clear: clear, count: count,
+    getNote: getNote, setNote: setNote,
     totalCents: totalCents, priceCents: priceCents, formatMoney: formatMoney, checkout: checkout
   };
 
@@ -122,6 +141,7 @@
       name: button.getAttribute('data-name'),
       price: Number(button.getAttribute('data-price')),
       url: button.getAttribute('data-url'),
+      image: button.getAttribute('data-image') || '',
       max: parseInt(button.getAttribute('data-max'), 10) || 0
     }, quantityInput ? parseInt(quantityInput.value, 10) : 1);
 

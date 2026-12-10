@@ -1185,25 +1185,31 @@ body {
   color: #5c574c;
 }
 
-.sales-day + .sales-day {
-  margin-top: 2rem;
-}
-
-.sales-day h2 {
+.sales-filters {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.6rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid #e0d5bd;
-  font-size: 1.2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  margin: 1rem 0 0.75rem;
+  font-size: 0.88rem;
 }
 
-.sales-day h2 span {
-  color: #847c6c;
-  font-size: 0.85rem;
-  font-weight: 400;
+.sales-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.sales-count {
+  margin-left: auto;
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.sales-empty {
+  margin-top: 1.5rem;
+  color: #666;
 }
 
 .sales-list {
@@ -1214,10 +1220,14 @@ body {
 
 .sales-list li {
   display: grid;
-  grid-template-columns: 3rem 44px minmax(0, 1fr) auto;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
   gap: 0.75rem;
   align-items: center;
   padding: 0.4rem 0;
+}
+
+.sales-list li[hidden] {
+  display: none;
 }
 
 .sales-list li + li {
@@ -1232,22 +1242,11 @@ body {
   object-fit: cover;
 }
 
-.sales-time {
-  color: #847c6c;
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-}
-
 .sales-title a {
   color: inherit;
 }
 
-.sales-title small {
-  margin-left: 0.35rem;
-  color: #847c6c;
-}
-
-.sales-qty {
+.sales-stock {
   color: #5c574c;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
