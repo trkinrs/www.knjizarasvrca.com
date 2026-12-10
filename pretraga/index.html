@@ -232,13 +232,10 @@
   <div class="post-content">
     <p><input id="search-input" type="search" placeholder="Pretraži proizvode, objave i članke..." autofocus="" style="width:100%;padding:0.6rem 0.8rem;font-size:1.1rem;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;margin-bottom:1.5rem;" /></p>
 
-<p><label for="search-location" style="display:block;margin-bottom:1.5rem;">
-  Dostupnost:
-  <select id="search-location" style="margin-left:0.4rem;padding:0.45rem 0.6rem;font-size:1rem;border:1px solid #ccc;border-radius:6px;">
-    <option value="any">Nije važno</option>
-    <option value="srbobran">Samo na stanju</option>
-  </select>
-</label></p>
+<form id="search-filters" style="display:flex;flex-wrap:wrap;gap:0.6rem 1.25rem;margin-bottom:1.5rem;font-size:0.95rem;">
+  <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;"><input type="checkbox" name="slika" value="1" /> Sa slikom</label>
+  <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;"><input type="checkbox" name="stanje" value="1" /> Na stanju</label>
+</form>
 
 <div id="search-results"></div>
 
@@ -246,6 +243,7 @@
 
 <script>
   var idx, docs;
+  var filters = document.getElementById('search-filters');
 
   // Make search independent of Serbian diacritics and script. This lets, for
   // example, "cep", "čep" and "чеп" find the same products.
@@ -289,10 +287,9 @@
       });
       var params = new URLSearchParams(window.location.search);
       var q = params.get('q');
-      var location = params.get('dostupnost');
-      if (location === 'srbobran') {
-        document.getElementById('search-location').value = location;
-      }
+      filters.slika.checked = params.get('slika') === '1';
+      // `dostupnost=srbobran` je stari oblik linka za "Na stanju".
+      filters.stanje.checked = params.get('stanje') === '1' || params.get('dostupnost') === 'srbobran';
       if (q) {
         document.getElementById('search-input').value = q;
         renderResults(q);
@@ -305,7 +302,7 @@
     renderResults(q);
   });
 
-  document.getElementById('search-location').addEventListener('change', function() {
+  filters.addEventListener('change', function() {
     var q = document.getElementById('search-input').value.trim();
     updateSearchUrl(q);
     renderResults(q);
@@ -314,8 +311,8 @@
   function updateSearchUrl(q) {
     var params = new URLSearchParams();
     if (q) params.set('q', q);
-    var location = document.getElementById('search-location').value;
-    if (location !== 'any') params.set('dostupnost', location);
+    if (filters.slika.checked) params.set('slika', '1');
+    if (filters.stanje.checked) params.set('stanje', '1');
     var query = params.toString();
     history.replaceState(null, '', query ? '?' + query : window.location.pathname);
   }
@@ -331,16 +328,15 @@
     var map = {};
     docs.forEach(function(d) { map[d.url] = d; });
 
-    var selectedLocation = document.getElementById('search-location').value;
     results = results.filter(function(r) {
       var d = map[r.ref];
-      if (d.kind === 'post') { return true; }
-      var locationStock = Number(d[selectedLocation] || 0);
-      return d.jeusluga == 1 || selectedLocation === 'any' || locationStock !== 0;
+      if (filters.slika.checked && !d.image) { return false; }
+      if (!filters.stanje.checked || d.kind === 'post') { return true; }
+      return d.jeusluga == 1 || Number(d.srbobran || 0) > 0;
     });
 
     if (!results.length) {
-      el.innerHTML = '<p>Nema rezultata za izabranu dostupnost.</p>';
+      el.innerHTML = '<p>Nema rezultata za izabrane filtere.</p>';
       return;
     }
 

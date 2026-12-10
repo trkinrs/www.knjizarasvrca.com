@@ -745,34 +745,42 @@ body {
 }
 
 /* Naslovna strana */
-.home-intro {
+.home-categories ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   margin: 0 0 2.25rem;
-  padding: 1.8rem 2rem;
-  border-radius: 14px;
-  background: linear-gradient(125deg, #f5c800 0%, #ffdc3d 70%, #ffe982 100%);
-  box-shadow: 0 8px 24px rgba(111, 83, 0, 0.12);
+  padding: 0;
+  list-style: none;
 }
 
-.home-intro h1 {
-  margin: 0.2rem 0 0.35rem;
-  color: #28230d;
-  font-size: clamp(1.8rem, 4vw, 2.65rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-}
-
-.home-intro p {
+.home-categories li {
   margin: 0;
-  color: #5d4c06;
-  font-size: 1.05rem;
 }
 
-.home-eyebrow {
-  color: #755e00;
+.home-categories a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-categories a:hover {
+  border-color: #b9a46a;
+  text-decoration: none;
+}
+
+.home-categories small {
+  color: inherit;
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  opacity: 0.6;
 }
 
 .recently-sold {
@@ -1168,9 +1176,6 @@ body {
   }
 }
 @media screen and (max-width: 480px) {
-  .home-intro {
-    padding: 1.4rem 1.25rem;
-  }
   .home-product-grid,
   .home-post-list,
   .recently-sold-grid {
@@ -1220,7 +1225,7 @@ body {
 
 .sales-list li {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
   gap: 0.75rem;
   align-items: center;
   padding: 0.4rem 0;
@@ -1235,9 +1240,9 @@ body {
 }
 
 .sales-list img {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
+  width: 96px;
+  height: 96px;
+  border-radius: 8px;
   background: #eeeae1;
   object-fit: cover;
 }
@@ -1246,10 +1251,46 @@ body {
   color: inherit;
 }
 
-.sales-stock {
-  color: #5c574c;
+.sales-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  text-align: right;
+}
+
+.sales-price {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.sales-stock {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.sales-stock.in-stock {
+  color: #258b4a;
+}
+
+.sales-stock.out-of-stock {
+  color: #8a8172;
+}
+
+@media screen and (max-width: 480px) {
+  .sales-list li {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .sales-list img {
+    width: 72px;
+    height: 72px;
+  }
+  .sales-meta {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */
