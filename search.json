@@ -14428,7 +14428,7 @@
     "image": "/assets/images/1943/rukavice-koza-1.jpg",
     "price": 999.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -28716,7 +28716,7 @@
     "image": "/assets/images/2801/organizer-13-pregrada-1.jpg",
     "price": 499.0,
     "jeusluga": 0,
-    "srbobran": 2
+    "srbobran": 0
   }
     
   ,
@@ -36924,7 +36924,7 @@
     "image": "/assets/images/3263/globus-svetleci-1.jpg",
     "price": 2999.0,
     "jeusluga": 0,
-    "srbobran": 1
+    "srbobran": 0
   }
     
   ,
@@ -61692,7 +61692,7 @@
     "image": null,
     "price": 60.0,
     "jeusluga": 0,
-    "srbobran": 35
+    "srbobran": 33
   }
     
   ,
@@ -62508,7 +62508,7 @@
     "image": "/assets/images/989/set-za-beleske-codex-1.jpg",
     "price": 299.0,
     "jeusluga": 0,
-    "srbobran": 4
+    "srbobran": 2
   }
     
   ,
